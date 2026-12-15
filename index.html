@@ -72,6 +72,22 @@ h3.mh{margin:22px 0 4px;font-size:17px}
 .hero{display:none}
 @media(min-width:900px){.ed{position:relative;padding-right:250px}.hero{display:grid;grid-template-columns:repeat(2,92px);gap:12px 18px;position:absolute;right:10px;top:4px}.hero svg:nth-child(2n){transform:translateY(22px)}}
 .edmeta{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:6px}
+/* 号の見出しの写真背景（砂糖・天然ガス・原油・金） */
+.ed{position:relative;color:#fff;border:0;border-radius:14px;padding:22px 20px 20px;margin:4px 0 14px;overflow:hidden;background:#1d2530;isolation:isolate}
+.ed>.ph{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(4,1fr)}
+.ed>.ph i{background:#2a3340 center/cover no-repeat}
+.ed>.ph i:nth-child(1){background-image:url("https://pd.w.org/2025/04/91968009cc4516a71.83541993-1536x1152.jpeg")}
+.ed>.ph i:nth-child(2){background-image:url("https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_ship2187.jpg")}
+.ed>.ph i:nth-child(3){background-image:url("https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/media/images/Pumpjack_ActiveSite_Farmington_NM_5.22.2019_Duniway_SBSC_USGS.jpg?itok=gR9IJZUt")}
+.ed>.ph i:nth-child(4){background-image:url("https://images.unsplash.com/photo-1762463176312-1757d5125c85?w=1000&q=70&auto=format&fit=crop")}
+.ed>.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,18,.60),rgba(8,12,18,.80))}
+@media(max-width:700px){.ed>.ph{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.ed{padding:18px 16px}}
+.ed h1{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.ed .lead{color:rgba(255,255,255,.93);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ed .edmeta{color:rgba(255,255,255,.85)}
+.ed .gl{color:inherit}
+.ed .hero{display:none!important}
+@media(min-width:900px){.ed{padding:34px 36px 30px}}
 .latest{background:var(--red);color:#fff;font-weight:700;font-size:12px;border-radius:4px;padding:1px 8px}
 .chips{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,52px));z-index:10;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -320,7 +336,7 @@ ol.buys>li{padding-left:30px}
 
 <main class="g"><div class="w" id="view"><div class="empty"><b>読み込み中</b>記事を取得している</div></div></main>
 
-<footer class="g"><div class="w">砂糖・天然ガス・原油・金の市況のまとめ。投資の勧誘を目的としたものではない。数字と見通しは各号の作成時点のもので、各材料の下に出典と日付を記し、元記事が確認できるものはリンクを付けた。</div></footer>
+<footer class="g"><div class="w">砂糖・天然ガス・原油・金の市況のまとめ。投資の勧誘を目的としたものではない。数字と見通しは各号の作成時点のもので、各材料の下に出典と日付を記し、元記事が確認できるものはリンクを付けた。<br><small>見出しの写真：WordPress Photo Directory（CC0）、米海洋大気庁（NOAA）、米地質調査所（USGS・パブリックドメイン）、Unsplash（Scottsdale Mint）</small></div></footer>
 
 <script>
 {
@@ -529,7 +545,7 @@ function daily(){
     <div id="ares">${AL.map(x=>isM(x)?`<button class="row" data-open="m:${esc(mkey(x))}" aria-current="${'m:'+mkey(x)===cur}"><span class="d">${mLong(mkey(x))}のまとめ</span><span class="t">${esc(x.title||'')}</span></button>`:`<button class="row" data-open="${esc(x.id)}" aria-current="${x.id===cur}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')||'<div class="empty">該当する号はない</div>'}</div></section>`;
 }
 function dayBody(p,latest){const items=p.items||[];
-  return `<div class="ed"><div class="hero" aria-hidden="true">${['砂糖','天然ガス','原油','金'].map(n=>ico(n,92)).join('')}</div><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div><h1>${esc(p.title)}</h1>${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}</div>
+  return `<div class="ed"><div class="ph" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero" aria-hidden="true">${['砂糖','天然ガス','原油','金'].map(n=>ico(n,92)).join('')}</div><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div><h1>${esc(p.title)}</h1>${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}</div>
   <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`).join('')}</div>
   ${(p.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${p.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
   <nav class="chips" aria-label="銘柄へ移動">${items.map(x=>`<a href="#" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,22)}${esc(x.name)}</a>`).join('')}</nav>
@@ -539,7 +555,7 @@ function monthBody(mk){
   const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk),N=[];
   (e?.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name));D.forEach(p=>(p.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name)));
   const it=n=>(e?.items||[]).find(x=>x.name===n)||{name:n};
-  return `<div class="ed"><div class="hero" aria-hidden="true">${['砂糖','天然ガス','原油','金'].map(n=>ico(n,92)).join('')}</div><div class="edmeta"><span class="latest">月のまとめ</span><span>${mLong(mk)}</span></div><h1>${esc(e?.title||mLabel(mk)+'のまとめ')}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}</div>
+  return `<div class="ed"><div class="ph" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero" aria-hidden="true">${['砂糖','天然ガス','原油','金'].map(n=>ico(n,92)).join('')}</div><div class="edmeta"><span class="latest">月のまとめ</span><span>${mLong(mk)}</span></div><h1>${esc(e?.title||mLabel(mk)+'のまとめ')}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}</div>
   <div class="pts" aria-label="この月の要点">${N.map(n=>{const x=it(n);return x.one||x.summary?`<a href="#" class="pt" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,48)}<div><b>${esc(n)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`:''}).join('')}</div>
   <nav class="chips" aria-label="銘柄へ移動">${N.map(n=>`<a href="#" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,22)}${esc(n)}</a>`).join('')}</nav>
   ${N.map(n=>monthSec(it(n),D)).join('')}
