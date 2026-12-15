@@ -294,7 +294,7 @@ ol.buys>li{padding-left:30px}
 .otx>.mv{display:flex;width:fit-content}
 .flash{background:var(--card);border-bottom:1px solid var(--line)}
 .fl{display:flex;gap:10px 14px;align-items:flex-start;padding-block:6px}
-.flh{flex:none;font:900 13px/1 "Noto Sans JP",sans-serif;color:#fff;background:var(--red);padding:6px 9px;border-radius:4px;margin-top:8px;letter-spacing:.12em}
+.flh{flex:none;font:900 13px/1 "Noto Sans JP",sans-serif;color:#fff;background:var(--red);padding:6px 9px;border-radius:4px;margin-top:8px;letter-spacing:.06em;white-space:nowrap}
 .fll{list-style:none;margin:0;padding:0;flex:1}
 .fll li+li{border-top:1px solid var(--line)}
 .fll summary{cursor:pointer;list-style:none;display:flex;gap:2px 10px;flex-wrap:wrap;align-items:baseline;padding:7px 0;font-size:15px;line-height:1.5}
@@ -316,7 +316,7 @@ ol.buys>li{padding-left:30px}
   </nav>
 </div></header>
 
-<section class="g flash" id="flash" aria-label="速報" hidden><div class="w fl"><span class="flh">速報</span><div style="flex:1;width:100%"><ul class="fll" id="fll"></ul></div></div></section>
+<section class="g flash" id="flash" aria-label="注目ニュース" hidden><div class="w fl"><span class="flh">注目ニュース</span><div style="flex:1;width:100%"><ul class="fll" id="fll"></ul></div></div></section>
 
 <main class="g"><div class="w" id="view"><div class="empty"><b>読み込み中</b>記事を取得している</div></div></main>
 
@@ -762,11 +762,11 @@ const flD=s=>{const d=new Date(s);return isNaN(d)?null:d};
 const flF=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const flT=s=>{const d=flD(s);if(!d)return '';const p=flF.formatToParts(d),g=t=>(p.find(x=>x.type===t)||{}).value||'';return `${g('month')}/${g('day')} ${g('hour')}:${g('minute')}`};
 function flPaint(){const el=$('flash'),ul=$('fll');if(!el||!ul)return;const now=Date.now();
-  const xs=FL.filter(x=>x&&typeof x==='object'&&x.title&&flD(x.t)&&now-flD(x.t)<72*3600e3&&flD(x.t)-now<3600e3).sort((a,b)=>flD(b.t)-flD(a.t));
+  const xs=FL.filter(x=>x&&typeof x==='object'&&x.title&&flD(x.t)&&now-flD(x.t)<96*3600e3&&flD(x.t)-now<3600e3).sort((a,b)=>flD(b.t)-flD(a.t)).slice(0,1);
   if(!xs.length){el.hidden=true;return}
   const open=new Set([...ul.querySelectorAll('details[open]')].map(d=>d.dataset.k));
-  const show=flAll?xs.slice(0,15):xs.slice(0,4);
-  ul.innerHTML=show.map(x=>{const k=esc(x.id||x.t+x.title);return `<li><details data-k="${k}"${open.has(k)?' open':''}><summary><span class="ft num">${flT(x.t)}</span>${x.tag?`<span class="ftag">${esc(x.tag)}</span>`:''}<span class="fti">${esc(x.title)}</span></summary><div class="fb">${x.body?`<p>${fmt(x.body,true)}</p>`:''}${x.rel?`<p class="note">関係する銘柄：${esc(x.rel)}</p>`:''}${x.src?`<span class="src">出典 ${A(x.url,x.src)}</span>`:''}</div></details></li>`}).join('')+(xs.length>4?`<li><a href="#" class="fmore" id="flmore">${flAll?'少なく表示':`ほかの速報を見る（${Math.min(xs.length,15)-4}件）`}</a></li>`:'');
+  const show=xs;
+  ul.innerHTML=show.map(x=>{const k=esc(x.id||x.t+x.title);return `<li><details data-k="${k}"${open.has(k)?' open':''}><summary><span class="ft num">${flT(x.t)}</span>${x.tag?`<span class="ftag">${esc(x.tag)}</span>`:''}<span class="fti">${esc(x.title)}</span></summary><div class="fb">${x.body?`<p>${fmt(x.body,true)}</p>`:''}${x.rel?`<p class="note">関係する銘柄：${esc(x.rel)}</p>`:''}${x.src?`<span class="src">出典 ${A(x.url,x.src)}</span>`:''}</div></details></li>`}).join('');
   el.hidden=false;setHH()}
 document.addEventListener('click',e=>{if(e.target.id==='flmore'){e.preventDefault();flAll=!flAll;flPaint()}});
 async function flLoad(){try{const r=await fetch('flash.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();FL=Array.isArray(j&&j.items)?j.items:[];flPaint()}catch(e){}}
