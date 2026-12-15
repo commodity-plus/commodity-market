@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://idan8823-ui.github.io/commodity-market/sitemap.xml

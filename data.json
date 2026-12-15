@@ -1,0 +1,562 @@
+{
+ "updated": "2026-12-14",
+ "stocks": [
+  {
+   "id": "ng",
+   "name": "天然ガス",
+   "title": "米国の天然ガス在庫（EIA週間統計）",
+   "unit": "億立方フィート",
+   "hue": "var(--gas)",
+   "note": "前週からの増減。マイナスは取り崩し。予想は investing.com の市場予想。12/4週の総量は3兆8,110億立方フィートで、5年平均を4.6%、前年を1.1%上回る。",
+   "next": "次回 12/17(木) 10:30 ET（日本時間 12/18(金) 0:30）",
+   "rows": [
+    {
+     "rel": "11/05(木)",
+     "wk": "10/30",
+     "a": 770,
+     "f": 810,
+     "p": 800
+    },
+    {
+     "rel": "11/13(金)",
+     "wk": "11/6",
+     "a": 610,
+     "f": 650,
+     "p": 770
+    },
+    {
+     "rel": "11/19(木)",
+     "wk": "11/13",
+     "a": 200,
+     "f": 250,
+     "p": 610
+    },
+    {
+     "rel": "11/25(水)",
+     "wk": "11/20",
+     "a": -240,
+     "f": -190,
+     "p": 200
+    },
+    {
+     "rel": "12/03(木)",
+     "wk": "11/27",
+     "a": -240,
+     "f": -220,
+     "p": -240,
+     "lv": "3兆8,340億"
+    },
+    {
+     "rel": "12/10(木)",
+     "wk": "12/4",
+     "a": -230,
+     "f": -270,
+     "p": -240,
+     "lv": "3兆8,110億"
+    }
+   ],
+   "check": "結果は、12/4週（−230億、総量3兆8,110億）と11/27週（−240億、総量3兆8,340億）をEIAの数字を伝える報道と照合して一致。",
+   "sources": [
+    {
+     "label": "investing.com 米天然ガス貯蔵量（結果・予想・前回）",
+     "url": "https://jp.investing.com/economic-calendar/natural-gas-storage-386"
+    },
+    {
+     "label": "EIA 週間天然ガス在庫統計（元の発表）",
+     "url": "https://ir.eia.gov/ngs/ngs.html"
+    },
+    {
+     "label": "照合：12/4週の在庫（EIAの数字の報道）",
+     "url": "https://gsmglobalnews.com/article/d20261210-gap0757-eiagas1.html"
+    },
+    {
+     "label": "照合：11/27週の在庫",
+     "url": "https://www.oilandgas360.com/weekly-gas-storage-11-27/"
+    }
+   ]
+  },
+  {
+   "id": "oil",
+   "name": "原油",
+   "title": "米国の原油在庫（EIA週間石油統計、戦略備蓄を除く）",
+   "unit": "万バレル",
+   "hue": "var(--oil)",
+   "note": "前週からの増減。予想は investing.com の市場予想。12/4週の在庫は4億2,460万バレルで、6週連続の積み増し。",
+   "next": "次回 12/16(水) 10:30 ET（日本時間 12/17(木) 0:30）",
+   "rows": [
+    {
+     "rel": "11/04(水)",
+     "wk": "10/30",
+     "a": -86.5,
+     "f": -170,
+     "p": -189.2
+    },
+    {
+     "rel": "11/12(木)",
+     "wk": "11/6",
+     "a": 465.7,
+     "f": -60,
+     "p": -86.5
+    },
+    {
+     "rel": "11/18(水)",
+     "wk": "11/13",
+     "a": 338,
+     "f": 40,
+     "p": 465.7
+    },
+    {
+     "rel": "11/25(水)",
+     "wk": "11/20",
+     "a": 110.9,
+     "f": 200,
+     "p": 338,
+     "lv": "4億1,890万"
+    },
+    {
+     "rel": "12/02(水)",
+     "wk": "11/27",
+     "a": 328.8,
+     "f": 100,
+     "p": 110.9,
+     "lv": "4億2,220万"
+    },
+    {
+     "rel": "12/09(水)",
+     "wk": "12/4",
+     "a": 236,
+     "f": 150,
+     "p": 328.8,
+     "lv": "4億2,460万"
+    }
+   ],
+   "check": "結果は、12/4週（+236万、在庫4億2,460万）・11/27週（+330万、4億2,220万）・11/20週（+110万、4億1,890万）をEIAの数字を伝える報道と照合して一致。予想は媒体で差があり、12/4週はinvesting.comが+150万、別の集計では+131万。",
+   "sources": [
+    {
+     "label": "investing.com 米EIA原油在庫（結果・予想・前回）",
+     "url": "https://ca.investing.com/economic-calendar/eia-crude-oil-inventories-75"
+    },
+    {
+     "label": "EIA 週間石油統計（元の発表）",
+     "url": "https://www.eia.gov/petroleum/supply/weekly/"
+    },
+    {
+     "label": "照合：12/4週の在庫（EIAの数字の報道）",
+     "url": "https://gsmglobalnews.com/article/d20261209-gap1757-eiawpsr1.html"
+    },
+    {
+     "label": "照合：11/27週の在庫",
+     "url": "https://www.oilandgas360.com/crude-inventories-11-27/"
+    },
+    {
+     "label": "照合：11/20週の在庫",
+     "url": "https://www.morningstar.com/news/dow-jones/202611255350/us-crude-oil-stockpiles-rise-for-third-straight-week"
+    }
+   ]
+  }
+ ],
+ "sugar": {
+  "title": "砂糖の生産速報・需給見通し",
+  "note": "主な機関の最新の数字。新しい速報や見通しが出たら上に追加する。",
+  "rows": [
+   {
+    "date": "12/10",
+    "who": "インド政府筋",
+    "what": "インドの2026/27年度の生産推計",
+    "val": "2,700万〜2,750万トン",
+    "cmp": "国内需要は約2,900万トン",
+    "src": "コモディティ・ボード",
+    "url": "https://commodity-board.com/sugar-prices-ease-on-ice-while-brazil-fob-values-edge-higher"
+   },
+   {
+    "date": "12/1",
+    "who": "ISMA（インド製糖協会）",
+    "what": "インドの10/1〜11/30の生産",
+    "val": "571万トン",
+    "cmp": "前年同期 411万トン（39%増）",
+    "src": "ナスダック（バーチャート）",
+    "url": "https://nasdaq.com/articles/sugar-prices-tumble-supply-concerns-ease"
+   },
+   {
+    "date": "11月",
+    "who": "グリーン・プール",
+    "what": "2026/27年度の世界の需給",
+    "val": "約690万トンの供給不足",
+    "cmp": "前回 約630万トンの不足",
+    "src": "ナスダック（バーチャート）",
+    "url": "https://nasdaq.com/articles/sugar-prices-tumble-supply-concerns-ease"
+   },
+   {
+    "date": "11月",
+    "who": "ISO（国際砂糖機関）",
+    "what": "2026/27年度の世界の需給",
+    "val": "約100万トンの供給不足",
+    "cmp": "世界の生産は1億8,010万トン（前年比1%減）",
+    "src": "ナスダック（バーチャート）",
+    "url": "https://nasdaq.com/articles/sugar-prices-tumble-supply-concerns-ease"
+   },
+   {
+    "date": "11/17",
+    "who": "USDA（米農務省）",
+    "what": "2026/27年度の世界の生産・期末在庫",
+    "val": "生産 1億7,808万トン／期末在庫 3,979万トン",
+    "cmp": "生産は5月時点 1億8,485万トン、在庫は前年比11.7%減",
+    "src": "ナスダック（バーチャート）",
+    "url": "https://nasdaq.com/articles/sugar-prices-tumble-supply-concerns-ease"
+   }
+  ]
+ },
+ "outlooks": [
+  {
+   "org": "EIA（米エネルギー情報局）",
+   "name": "短期エネルギー見通し（STEO）12月版",
+   "date": "2026年12月8日発表",
+   "next": "次回 2027年1月12日",
+   "hue": "var(--ok)",
+   "points": [
+    [
+     "世界の石油消費",
+     "2026年は日量230万バレル減、2027年は190万バレル増"
+    ],
+    [
+     "世界の在庫",
+     "2026年10〜12月は日量120万バレル超の積み増し（その前の2四半期は200万バレル超の取り崩し）。2027年1〜6月は340万バレルの積み増し"
+    ],
+    [
+     "中東の減産",
+     "11月は日量320万バレル（10月180万バレル、5月のピーク1,090万バレル）。うちサウジ130万バレル、イラン110万バレル"
+    ],
+    [
+     "前提",
+     "イラン以外の中東の生産は2027年6月末までに戦前並みに戻る想定。イランの輸出は予測期間を通じて制約が続く"
+    ],
+    [
+     "米国の原油生産",
+     "2026年 日量1,390万バレル → 2027年 1,430万バレル"
+    ],
+    [
+     "米国の天然ガス",
+     "LNG輸出は2026年 日量177億立方フィート → 2027年 192億。国内消費は2027年に約3%増"
+    ]
+   ],
+   "chart": {
+    "title": "中東の減産は5月のピークから大きく縮小",
+    "note": "中東の産油国の生産停止量（日量）",
+    "unit": "万バレル",
+    "bars": [
+     {
+      "l": "5月",
+      "v": 1090
+     },
+     {
+      "l": "10月",
+      "v": 180
+     },
+     {
+      "l": "11月",
+      "v": 320,
+      "hl": true
+     }
+    ]
+   },
+   "sources": [
+    {
+     "label": "EIA 短期エネルギー見通し（元の発表）",
+     "url": "https://www.eia.gov/outlooks/steo/"
+    },
+    {
+     "label": "OGJ：EIA 12月の見通しの記事（12/8）",
+     "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build"
+    }
+   ]
+  },
+  {
+   "org": "IEA（国際エネルギー機関）",
+   "name": "石油市場報告（OMR）12月版",
+   "date": "2026年12月11日発表",
+   "next": "次回 2027年1月中旬※未確定",
+   "hue": "var(--gas)",
+   "points": [
+    [
+     "世界の需要",
+     "2026年は日量270万バレル減。2027年は220万バレル増の1億440万バレルに戻るが、2025年の水準を下回る"
+    ],
+    [
+     "世界の供給",
+     "11月は前月比230万バレル減の日量1億310万バレル。2027年は1億690万バレルと、前回から130万バレル下方修正"
+    ],
+    [
+     "在庫",
+     "11月の世界の観測在庫は3,800万バレル減。洋上の在庫が9,500万バレル減り、陸上は5,700万バレル増えたが、戦前を4億1,900万バレル下回る"
+    ],
+    [
+     "湾岸の輸出",
+     "11月は約100万バレル減の日量1,780万バレルと、戦前を28%下回る。ホルムズ海峡経由1,180万バレル、迂回ルート600万バレル"
+    ],
+    [
+     "需給",
+     "2026年10〜12月と2027年は供給過剰の見通し。ただし在庫の補充や新たな緊急備蓄が余剰の多くを吸収し得る"
+    ],
+    [
+     "精製",
+     "11月の処理量は140万バレル増の日量8,300万バレル"
+    ]
+   ],
+   "chart": {
+    "title": "2027年は供給が需要を上回る見通し",
+    "note": "2027年の世界の供給と需要（日量）",
+    "unit": "万バレル",
+    "base": 10000,
+    "bars": [
+     {
+      "l": "供給",
+      "v": 10690,
+      "hl": true,
+      "t": "1億690万バレル"
+     },
+     {
+      "l": "需要",
+      "v": 10440,
+      "t": "1億440万バレル"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "label": "IEA 石油市場報告 12月版（元の発表）",
+     "url": "https://www.iea.org/reports/oil-market-report-december-2026"
+    },
+    {
+     "label": "OGJ：IEA 12月の報告の記事（12/11）",
+     "url": "https://www.ogj.com/general-interest/economics-markets/news/55424614/iea-cuts-2027-oil-supply-forecast-as-disruptions-intensify"
+    }
+   ]
+  }
+ ],
+ "wars": {
+  "note": "原油・天然ガスに関わる主な出来事。新しい続報があれば上に追加する。",
+  "tracks": [
+   {
+    "id": "iran",
+    "name": "イラン戦争",
+    "hue": "var(--red)",
+    "now": "開戦から9カ月半。ホルムズ海峡の通航は制限が続き、11月の湾岸からの輸出は戦前を28%下回る。12/10にイスラエルの政権交代と米下院の決議があり、緊張緩和への期待が出ている。",
+    "ev": [
+     {
+      "d": "2026-02-28",
+      "t": "米国とイスラエルがイランを攻撃して開戦。最高指導者ハメネイ師が死亡し、イランはイスラエル・湾岸諸国・米軍基地に報復",
+      "tag": "供給不安",
+      "src": "ウィキペディア（2026年イラン戦争）",
+      "url": "https://en.wikipedia.org/wiki/2026_Iran_war"
+     },
+     {
+      "d": "2026-03-01",
+      "t": "イランの攻撃でホルムズ海峡の通航が止まり、約150隻の貨物船が足止め",
+      "tag": "供給不安",
+      "src": "ウィキペディア（2026年イラン戦争）",
+      "url": "https://en.wikipedia.org/wiki/2026_Iran_war"
+     },
+     {
+      "d": "2026-03-04",
+      "t": "カタールのラスラファンとメサイードのガス施設にイランのドローンが着弾",
+      "tag": "LNG",
+      "src": "ウィキペディア（2026年イラン戦争）",
+      "url": "https://en.wikipedia.org/wiki/2026_Iran_war"
+     },
+     {
+      "d": "2026-03-18",
+      "t": "イスラエルがイランのサウスパース・ガス田を攻撃し、イランはカタールのLNG施設に報復",
+      "tag": "LNG",
+      "src": "ウィキペディア（2026年イラン戦争）",
+      "url": "https://en.wikipedia.org/wiki/2026_Iran_war"
+     },
+     {
+      "d": "2026-04-08",
+      "t": "パキスタンの仲介で米国とイランが2週間の停戦",
+      "tag": "緊張緩和",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-04-13",
+      "t": "米国がイランの港に出入りする船の海上封鎖を開始",
+      "tag": "供給不安",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-05-05",
+      "t": "イランが海峡の通航許可と通航料を管理する機関を設立",
+      "tag": "供給不安",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-05-31",
+      "t": "5月、中東の産油国の生産停止が日量1,090万バレルとピークに",
+      "tag": "供給不安",
+      "src": "OGJ（EIA 12月の見通し）",
+      "url": "https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build",
+      "dl": "5月"
+     },
+     {
+      "d": "2026-06-17",
+      "t": "「イスラマバード覚書」に署名し60日間の交渉期間へ。翌18日に米国が封鎖を解除",
+      "tag": "緊張緩和",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-07-08",
+      "t": "イランが海峡で商船3隻を攻撃し、暫定停戦が崩壊",
+      "tag": "供給不安",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-07-14",
+      "t": "米国がイランの港の封鎖を再開",
+      "tag": "供給不安",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-08-25",
+      "t": "米海軍が航路の機雷の除去を発表",
+      "tag": "緊張緩和",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-09-26",
+      "t": "イランが示した「7日間で海峡を再開する」案を、トランプ大統領が拒否",
+      "tag": "供給不安",
+      "src": "アルジャジーラ（9/26）",
+      "url": "https://www.aljazeera.com/news/2026/9/26/trump-reportedly-rejects-irans-seven-day-ceasefire-proposal-whats-next"
+     },
+     {
+      "d": "2026-10-27",
+      "t": "カタールエナジーがLNGの不可抗力（フォースマジュール）を12月末まで延長",
+      "tag": "LNG",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-10-31",
+      "t": "イランの外相が、条件付きで再開までの期間を2日間に縮める案を示す",
+      "tag": "緊張緩和",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-11-11",
+      "t": "IMOの集計で、確認された船への攻撃などの事案が136件、船員の死者が25人に",
+      "tag": "供給不安",
+      "src": "ホルムズ・ナウ（年表）",
+      "url": "https://hormuz.now/timeline"
+     },
+     {
+      "d": "2026-12-05",
+      "t": "フジャイラ沖などで停泊中のタンカーへの攻撃が相次ぐ。革命防衛隊は海峡東部でタンカー5隻が炎上したと発表",
+      "tag": "供給不安",
+      "src": "アルジャジーラ（12/5）",
+      "url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says"
+     },
+     {
+      "d": "2026-12-07",
+      "t": "4日間でタンカー6隻が攻撃され、海事情報センター（JMIC）がオマーン湾の脅威レベルを引き上げ",
+      "tag": "供給不安",
+      "src": "gキャプテン（12/7）",
+      "url": "https://gcaptain.com/six-tankers-attacked-in-four-days-as-u-s-disables-blockade-runner-and-loses-f-16-near-hormuz/"
+     },
+     {
+      "d": "2026-12-10",
+      "t": "イスラエルでアイゼンコット政権が発足（議会の信任58対50）。米国とともにイラン攻撃を再開する差し迫った必要はないとの立場",
+      "tag": "緊張緩和",
+      "src": "アルジャジーラ（12/10）",
+      "url": "https://aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm"
+     },
+     {
+      "d": "2026-12-10",
+      "t": "米下院が、議会の承認なしに対イラン戦争を続けることを止める決議を僅差で可決",
+      "tag": "緊張緩和",
+      "src": "ロイター（12/11）",
+      "url": "https://virginiabusiness.com/oil-falls-after-us-house-vote-iran-war-netanyahu-ouster/"
+     },
+     {
+      "d": "2026-12-11",
+      "t": "IEAの月報：11月の湾岸からの輸出は日量1,780万バレルと戦前を28%下回る。原油は地政学プレミアムがはげて急落",
+      "tag": "供給不安",
+      "src": "IEA 石油市場報告",
+      "url": "https://www.iea.org/reports/oil-market-report-december-2026"
+     }
+    ]
+   },
+   {
+    "id": "ru",
+    "name": "ロシア・ウクライナ戦争",
+    "hue": "var(--gas)",
+    "now": "協議は年内の日程が決まらず、プーチン大統領はドネツク州全域を要求。ウクライナはロシアの製油所や輸出港への攻撃を続け、ロシアもウクライナのガス施設を攻撃している。",
+    "ev": [
+     {
+      "d": "2026-04-05",
+      "t": "ウクライナがバルト海のプリモルスク港とNORSI製油所をドローンで攻撃",
+      "tag": "ロシアの輸出減",
+      "src": "アルジャジーラ（4/6）",
+      "url": "https://www.aljazeera.com/news/2026/4/6/ukraine-strikes-russian-black-sea-energy-hub-novorossiysk"
+     },
+     {
+      "d": "2026-04-06",
+      "t": "ウクライナが黒海最大の石油輸出港ノボロシースクを攻撃。カザフ産原油を積み出すCPCターミナル（世界の石油供給の約1.5%）も損傷。米国はイラン戦争のさなか、ロシアに一時的な制裁の免除を与えていた",
+      "tag": "ロシアの輸出減",
+      "src": "アルジャジーラ（4/6）",
+      "url": "https://www.aljazeera.com/news/2026/4/6/ukraine-strikes-russian-black-sea-energy-hub-novorossiysk"
+     },
+     {
+      "d": "2026-11-30",
+      "t": "11月、ウクライナがロシアの製油所17カ所を攻撃（精製能力の約6割）。ロシアの精製量は10月下旬から11月中旬に約45%減り、ガソリン不足は11%超、軽油は18%に",
+      "tag": "ロシアの輸出減",
+      "src": "ミリタルヌイ（12/2）",
+      "url": "https://militarnyi.com/en/articles/deep-strikes-in-november-17-russian-refineries-airfields-and-ships-targeted/",
+      "dl": "11月"
+     },
+     {
+      "d": "2026-11-30",
+      "t": "ゼレンスキー大統領が今の前線で戦闘を止める用意を示す。同日、ロシアはウクライナのエネルギー施設を攻撃",
+      "tag": "緊張緩和",
+      "src": "オイルプライス（RFE/RL、12/1）",
+      "url": "https://oilprice.com/Geopolitics/Europe/Russia-Targets-Ukraines-Energy-Grid-as-Ceasefire-Diplomacy-Continues.html"
+     },
+     {
+      "d": "2026-12-07",
+      "t": "ロシアがウクライナのナフトガスのガス生産施設を攻撃。クレムリンは年内の協議の日程は決まっていないと表明",
+      "tag": "ウクライナのガス",
+      "src": "HNGN（12/7）",
+      "url": "https://www.hngn.com/articles/274065/20261206/kremlin-spurns-western-talks-push-strikes-hit-zaporizhzhia.htm"
+     },
+     {
+      "d": "2026-12-09",
+      "t": "ウクライナ・米国・欧州がオンラインで協議。安全の保証などで共通の立場を確認したが、終戦の合意はなし",
+      "tag": "緊張緩和",
+      "src": "フォーブス（12/11）",
+      "url": "https://www.forbes.com/sites/katyasoldak/2026/12/11/friday-december-11-russias-war-on-ukraine-news-and-information-from-ukraine/"
+     },
+     {
+      "d": "2026-12-10",
+      "t": "プーチン大統領がドネツク州の残り全域の支配を改めて要求し、終戦の時期は示さず",
+      "tag": "長期化",
+      "src": "フォーブス（12/11）",
+      "url": "https://www.forbes.com/sites/katyasoldak/2026/12/11/friday-december-11-russias-war-on-ukraine-news-and-information-from-ukraine/"
+     },
+     {
+      "d": "2026-12-11",
+      "t": "ウクライナがバルト海のウスチ・ルガ港をドローンで攻撃し火災。精製・ポンプ施設を狙ったとしている（被害の程度は未確認）",
+      "tag": "ロシアの輸出減",
+      "src": "フォーブス（12/11）",
+      "url": "https://www.forbes.com/sites/katyasoldak/2026/12/11/friday-december-11-russias-war-on-ukraine-news-and-information-from-ukraine/"
+     }
+    ]
+   }
+  ]
+ }
+}
