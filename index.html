@@ -514,7 +514,7 @@ function section(x,pid){
   return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
     <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
     ${x.one?`<div class="one"><span class="ol">ひとことで言うと</span><p>${fmt(x.one,true)}</p></div>`:''}
-    <p class="sum">${fmt(x.summary)}</p>
+    ${x.summary?`<p class="sum">${fmt(x.summary)}</p>`:''}
     <div class="cols"><div><h3>買い材料</h3><ol class="buys">${buys||'<li>目立った新規の買い材料なし</li>'}</ol></div>
     <div>${warns?`<div class="warn"><h3>注意</h3><ul>${warns}</ul></div>`:''}${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></div></section>`;
 }
