@@ -330,7 +330,7 @@ ol.buys>li{padding-left:30px}
 <header class="g" id="hdr"><div class="w hd">
   <a class="brand" href="#">商品市況まとめ</a>
   <nav class="views" aria-label="ページ">
-    <a href="#" data-v="daily"><span class="lg">日々の</span>市況</a><a href="#stock" data-v="stock"><span class="lg">過去の</span>材料</a><a href="#data" data-v="data"><span class="lg">在庫・</span>需給<span class="lg">データ</span></a><a href="#war" data-v="war">戦争<span class="lg">の続報</span></a><a href="#gloss" data-v="gloss">用語集</a>
+    <a href="#" data-v="daily"><span class="lg">日々の</span>市況</a><a href="#kabu" data-v="kabu">株式</a><a href="#stock" data-v="stock"><span class="lg">過去の</span>材料</a><a href="#data" data-v="data"><span class="lg">在庫・</span>需給<span class="lg">データ</span></a><a href="#war" data-v="war">戦争<span class="lg">の続報</span></a><a href="#gloss" data-v="gloss">用語集</a>
   </nav>
 </div></header>
 
@@ -338,7 +338,7 @@ ol.buys>li{padding-left:30px}
 
 <main class="g"><div class="w" id="view"><div class="empty"><b>読み込み中</b>記事を取得している</div></div></main>
 
-<footer class="g"><div class="w">砂糖・天然ガス・原油・金の市況のまとめ。投資の勧誘を目的としたものではない。数字と見通しは各号の作成時点のもので、各材料の下に出典と日付を記し、元記事が確認できるものはリンクを付けた。</div></footer>
+<footer class="g"><div class="w">砂糖・天然ガス・原油・金と株式の市況のまとめ。投資の勧誘を目的としたものではない。数字と見通しは各号の作成時点のもので、各材料の下に出典と日付を記し、元記事が確認できるものはリンクを付けた。</div></footer>
 
 <script>
 {
@@ -348,7 +348,7 @@ const WD='日月火水木金土';
 const ymd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
 const fmtDate=s=>{const d=ymd(s);return d?`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}）`:esc(s)};
 const md=s=>{const d=ymd(s);return d?`${d.getMonth()+1}/${d.getDate()}`:esc(s)};
-const HUE={'砂糖':'var(--sugar)','天然ガス':'var(--gas)','原油':'var(--oil)','金':'var(--gold)'};
+const HUE={'砂糖':'var(--sugar)','天然ガス':'var(--gas)','原油':'var(--oil)','金':'var(--gold)','日経平均':'var(--red)','米国株':'var(--ok)'};
 const hue=n=>HUE[n]||'var(--link)';
 const TINT='color-mix(in srgb,var(--c) 22%,var(--card))',TINT2='color-mix(in srgb,var(--c) 55%,var(--card))';
 const cube=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0 12-7 24 0 12 7Z" fill="var(--card)" stroke="var(--c)" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0 12 7V21L0 14Z" fill="${TINT}" stroke="var(--c)" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 0 12 7V21L24 14Z" fill="${TINT2}" stroke="var(--c)" stroke-width="1.6" stroke-linejoin="round"/></g>`;
@@ -357,7 +357,9 @@ const ICON={
 '砂糖':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/>${cube(8,30)}${cube(32,30)}${cube(20,16)}<circle cx="52" cy="16" r="2" fill="var(--c)"/><circle cx="46" cy="10" r="1.4" fill="var(--c)"/><circle cx="56" cy="24" r="1.2" fill="var(--c)"/>`,
 '天然ガス':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/><path d="M32 6C38 16 48 22 48 37C48 48 41 55 32 55S16 48 16 37C16 29 21 24 24 16C27 23 29 25 31 27C31 19 29 13 32 6Z" fill="var(--c)"/><path d="M32 30C37 37 40 40 40 45C40 50 36.5 54 32 54S24 50 24 45C24 40 28 37 32 30Z" fill="var(--card)" opacity=".85"/><rect x="14" y="56" width="36" height="4" rx="2" fill="var(--c)" opacity=".5"/>`,
 '原油':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/><rect x="17" y="10" width="30" height="46" rx="6" fill="var(--c)"/><path d="M17 21H47M17 45H47" stroke="var(--card)" stroke-width="2" opacity=".45"/><path d="M32 25C36 31 39 34 39 38.5C39 42.6 35.9 45.5 32 45.5S25 42.6 25 38.5C25 34 28 31 32 25Z" fill="var(--card)"/><ellipse cx="32" cy="10" rx="15" ry="3" fill="var(--c)"/>`,
-'金':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/>${bar(6,42)}${bar(32,42)}${bar(19,30)}<path d="M48 10l1.6 4.4L54 16l-4.4 1.6L48 22l-1.6-4.4L42 16l4.4-1.6Z" fill="var(--c)"/><path d="M14 18l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1Z" fill="var(--c)" opacity=".7"/>`};
+'金':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/>${bar(6,42)}${bar(32,42)}${bar(19,30)}<path d="M48 10l1.6 4.4L54 16l-4.4 1.6L48 22l-1.6-4.4L42 16l4.4-1.6Z" fill="var(--c)"/><path d="M14 18l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1Z" fill="var(--c)" opacity=".7"/>`,
+'日経平均':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/><path d="M18 14V50M32 10V44M46 20V52" stroke="var(--c)" stroke-width="2"/><rect x="13" y="22" width="10" height="18" rx="2" fill="var(--c)"/><rect x="27" y="16" width="10" height="20" rx="2" fill="var(--card)" stroke="var(--c)" stroke-width="2"/><rect x="41" y="28" width="10" height="16" rx="2" fill="var(--c)"/>`,
+'米国株':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/><path d="M10 50H54" stroke="var(--c)" stroke-width="2" opacity=".5"/><path d="M12 42L22 32L30 37L42 22L52 26" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="22" r="3.5" fill="var(--c)"/>`};
 const ico=(n,sz)=>ICON[n]?`<svg class="ic" viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true" style="--c:${hue(n)}">${ICON[n]}</svg>`:'';
 
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
@@ -624,7 +626,7 @@ function stockFig(el,st){
     el.innerHTML=`<svg role="img" aria-label="${esc(st.title)}の結果と予想" style="color:var(--ink)">${g}</svg>`};
   draw();new ResizeObserver(draw).observe(el);
 }
-let TONE=null;
+let TONE=null,KB;
 const oneBox=t=>t?`<div class="one tone"><span class="ol">ひとことで言うと</span><p>${fmt(t,true)}</p></div>`:'';
 const tOne=(g,k)=>TONE&&TONE[g]&&typeof TONE[g][k]==='string'?TONE[g][k]:'';
 const oKey=o=>String(o.org||'').split(/[（(\s]/)[0].toLowerCase();
@@ -732,14 +734,24 @@ function glossView(){
 }
 document.addEventListener('input',e=>{if(e.target.id!=='gq')return;const q=e.target.value.trim().toLowerCase();let n=0;
   document.querySelectorAll('.gi').forEach(d=>{const h=!q||d.dataset.k.includes(q);d.hidden=!h;if(h)n++});$('gc').textContent=n+'語'});
-const viewName=()=>({'#stock':'stock','#data':'data','#war':'war','#gloss':'gloss'})[location.hash]||'daily';
+function kabuView(){
+  if(!KB||!Array.isArray(KB.items))return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
+  const items=KB.items;
+  return `<div class="ed"><div class="edmeta"><span class="latest">株式</span><span>${fmtDate(KB.date)}</span></div><h1>${esc(KB.title)}</h1>${KB.lead?`<p class="lead">${fmt(KB.lead)}</p>`:''}</div>
+  <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b> ${mvHtml(x.move)}<span>${fmt(x.one,false,'',false)}</span></div></a>`).join('')}</div>
+  ${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
+  ${items.map(x=>section(x,'kabu')).join('')}
+  ${calHtml(KB)}`;
+}
+const viewName=()=>({'#kabu':'kabu','#stock':'stock','#data':'data','#war':'war','#gloss':'gloss'})[location.hash]||'daily';
 function render(keepFocus){
   const v=viewName();document.querySelectorAll('nav.views a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
   const el=$('view');
   if((v==='daily'||v==='stock')&&!loaded){el.innerHTML='<div class="empty"><b>読み込み中</b>記事を取得している</div>';return}
+  if(v==='kabu'&&KB===undefined){el.innerHTML='<div class="empty"><b>読み込み中</b>データを取得している</div>';return}
   if((v==='data'||v==='war')&&data===undefined){el.innerHTML='<div class="empty"><b>読み込み中</b>データを取得している</div>';return}
   const ae=document.activeElement,f=keepFocus&&ae&&ae.id,pos=f?ae.selectionStart:0;
-  el.innerHTML=v==='stock'?stock():v==='data'?dataView():v==='war'?war():v==='gloss'?glossView():daily();
+  el.innerHTML=v==='kabu'?kabuView():v==='stock'?stock():v==='data'?dataView():v==='war'?war():v==='gloss'?glossView():daily();
   if(v==='data')el.querySelectorAll('[data-st]').forEach(s=>{const x=(data.stocks||[]).find(y=>y.id===s.dataset.st);if(x)stockFig(s,x)});
   if(v==='daily'){const d=el.querySelector('.day[aria-current=true]'),box=el.querySelector('.days');if(d&&box){const r=d.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.left<q.left||r.right>q.right)box.scrollLeft+=r.left-q.left-8;else if(d===box.firstElementChild)box.scrollLeft=0}}
   if(f&&$(f)){const n=$(f);n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}
@@ -761,6 +773,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='fItem'){fItem
 
 let filePosts=[],dbPosts=null;
 const merge=()=>{const m=new Map();(dbPosts||[]).forEach(p=>p&&p.id&&m.set(p.id,p));filePosts.forEach(p=>p&&p.id&&m.set(p.id,p));posts=[...m.values()];loaded=true;render()};
+(async()=>{try{const r=await fetch('kabu.json',{cache:'no-store'});KB=r.ok?await r.json():null}catch(e){KB=null}if(viewName()==='kabu')render()})();
 (async()=>{try{const r=await fetch('data.json',{cache:'no-store'});data=r.ok?await r.json():null}catch(e){data=null}const v=viewName();if(v==='data'||v==='war')render()})();
 (async()=>{try{const r=await fetch('glossary.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const t=j&&j.terms;if(!t||typeof t!=='object')return;let n=0;
   for(const [k,v] of Object.entries(t)){if(typeof k!=='string'||typeof v!=='string')continue;const kk=k.trim(),vv=v.trim();if(!kk||kk.length>20||!vv||vv.length>200||/[<>"'&\u0000-\u001f]/.test(kk)||/^\d+$/.test(kk)||GL[kk])continue;GL[kk]=vv;n++}
