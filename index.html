@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://commodity-plus.github.io/commodity-market/">
 <link rel="canonical" href="https://commodity-plus.github.io/commodity-market/">
-<meta name="claude:search" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載するサイト。日付を選んで銘柄ごとの要約・買い材料・注意・予備知識を読み、新しい材料にはnewの印が付き、前日の日米株・仮想通貨・為替・債券の動きも一言ずつ載る。材料ストックでは過去の買い材料を銘柄ごとに検索でき、在庫・需給データでは米国の在庫と予想や EIA・IEA の見通しを表とグラフで、戦争の続報ではイランとロシア・ウクライナの出来事を時系列で見られる。マーケットレポート、相場ニュースレター。">
+<meta name="claude:search" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載するサイト。日付を選んで銘柄ごとの要約・買い材料・注意・予備知識を読み、新しい材料にはnewの印が付き、前日の日米株・仮想通貨・為替・債券の動きも一言ずつ載る。過去の材料のタブでは、これまでの買い材料を銘柄ごとに検索でき、在庫・需給データでは米国の在庫と予想や EIA・IEA の見通しを表とグラフで、戦争の続報ではイランとロシア・ウクライナの出来事を時系列で見られる。マーケットレポート、相場ニュースレター。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Libre+Franklin:wght@500;700;800&display=swap">
@@ -330,7 +330,7 @@ ol.buys>li{padding-left:30px}
 <header class="g" id="hdr"><div class="w hd">
   <a class="brand" href="#">商品市況まとめ</a>
   <nav class="views" aria-label="ページ">
-    <a href="#" data-v="daily"><span class="lg">日々の</span>市況</a><a href="#stock" data-v="stock">材料<span class="lg">ストック</span></a><a href="#data" data-v="data"><span class="lg">在庫・</span>需給<span class="lg">データ</span></a><a href="#war" data-v="war">戦争<span class="lg">の続報</span></a><a href="#gloss" data-v="gloss">用語集</a>
+    <a href="#" data-v="daily"><span class="lg">日々の</span>市況</a><a href="#stock" data-v="stock"><span class="lg">過去の</span>材料</a><a href="#data" data-v="data"><span class="lg">在庫・</span>需給<span class="lg">データ</span></a><a href="#war" data-v="war">戦争<span class="lg">の続報</span></a><a href="#gloss" data-v="gloss">用語集</a>
   </nav>
 </div></header>
 
@@ -591,7 +591,7 @@ function stockDetail(){
   const all=stockList(),N=names(),latest=sorted()[0]?.date;
   const L=all.filter(e=>(!sItem||e.name===sItem)&&(!sQ||[e.h,e.t,e.src].join(' ').includes(sQ)));
   const by=n=>L.filter(e=>e.name===n).sort((a,b)=>b.last.localeCompare(a.last)||b.dates.length-a.dates.length);
-  return `<div id="shead"><h1>材料ストック</h1><p class="lead">これまでの号の買い材料を銘柄ごとに集めた。同じ見出しの材料は1つにまとめ、初めて載った日と載った日数を付けた。新しく載った順。</p></div>
+  return `<div id="shead"><h1>過去の材料</h1><p class="lead">これまでの号の買い材料を銘柄ごとに集めた。同じ見出しの材料は1つにまとめ、初めて載った日と載った日数を付けた。新しく載った順。</p></div>
     <div class="tools"><input id="sQ" type="search" placeholder="材料を検索（例：インド、LNG、中銀）" value="${esc(sQ)}"><select id="sItem" aria-label="銘柄"><option value="">すべての銘柄</option>${N.map(n=>`<option ${n===sItem?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
     <div id="sres">${(sItem?[sItem]:N).map(n=>{const rs=by(n);if(!rs.length)return '';return `<section class="box top" style="--c:${hue(n)}"><h2 style="color:var(--c);display:flex;align-items:center;gap:10px">${ico(n,40)}${esc(n)} <span class="note num" style="font-size:15px">${rs.length}件</span></h2>${rs.map(e=>`<div class="mt"><b>${fmt(us(e.h||''))}${e.nw&&e.last===latest?NW:''}</b><div class="bd">${fmt(e.t,true)}</div><div class="m2"><span class="k">${e.dates.length}日掲載</span><span>初出 ${md(e.first)}</span>${e.last!==e.first?`<span>最新 ${md(e.last)}</span>`:''}${e.src?`<span>出典 ${linkSrc(e.src,e.refs)}</span>`:''}</div></div>`).join('')}</section>`}).join('')||'<div class="empty">該当する材料はない</div>'}</div>`;
 }
@@ -604,7 +604,7 @@ function stock(){
   const sec=n=>{const rs=P.map(p=>({p,x:(p.items||[]).find(y=>y.name===n)})).filter(r=>r.x&&(r.x.one||r.x.summary));if(!rs.length)return '';
     return `<section class="box top" style="--c:${hue(n)}"><h2 style="color:var(--c);display:flex;align-items:center;gap:10px">${ico(n,40)}${esc(n)} <span class="note num" style="font-size:15px">${rs.length}件</span></h2>
     <ol class="ones">${rs.map(({p,x})=>isM(p)?`<li><button class="od" data-openday="m:${esc(mkey(p))}"><b>${mLabel(mkey(p))}</b><span>まとめ</span></button><div class="otx">${mvHtml(x.move)}${x.one?'':'<span class="osm">要約</span>'}${fmt(x.one||x.summary,true)}</div></li>`:oneRow(p,x)).join('')}</ol></section>`};
-  return `<div id="shead"><h1>材料ストック</h1><p class="lead">銘柄ごとに、その日の「ひとことで言うと」を新しい順に並べた。前の月の分は月のまとめ1件にまとめてある。日付を押すとその日の号が開き、細かい材料はそこで読める。材料を探すときは検索に言葉を入れると、過去の買い材料から当てはまるものが出る。</p></div>
+  return `<div id="shead"><h1>過去の材料</h1><p class="lead">銘柄ごとに、その日の「ひとことで言うと」を新しい順に並べた。前の月の分は月のまとめ1件にまとめてある。日付を押すとその日の号が開き、細かい材料はそこで読める。材料を探すときは検索に言葉を入れると、過去の買い材料から当てはまるものが出る。</p></div>
     ${tools}<div id="sres">${(sItem?[sItem]:N).map(sec).join('')}</div>`;
 }
 function hbars(c){const bars=(c.bars||[]).filter(b=>isFinite(Number(b.v)));if(!bars.length)return '';
