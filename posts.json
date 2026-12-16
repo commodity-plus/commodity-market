@@ -2370,9 +2370,11 @@
     "buys": [
      "タンカー4隻炎上との主張：イランの革命防衛隊は、ホルムズ海峡で爆発の後タンカー4隻が燃えていると主張しました（未確認）。サウジのラス・アル・ハフジ沖でもタンカーが被弾し、ブレントは**11/5以来の大きな上げ**でした。（12/16 ロイター）",
      "米国の原油在庫が予想外に減少：12/11までの週の原油在庫は210万バレル減って4億2,250万バレルになりました。市場は**86万バレルの増加を予想**しており、予想外の減少でした。（12/16 ロイター）",
+     "サウジの11月の生産が1割超の減少：OPEC（石油輸出国機構）の月報によると、サウジの11月の生産は日量930万バレルと、10月の1,056万バレルから**約12%減りました**。中東の海上輸送の混乱が響いています。（12/15 エナジーナウ、12/16 ファイナンスフィーズ）",
      "継続：来年の余り見通しが縮小：IEA（国際エネルギー機関）は2027年の世界の原油の余り見通しを、日量380万バレルから250万バレルへ引き下げました。（12/11 IEA）"
     ],
     "buysNew": [
+     true,
      true,
      true,
      false
@@ -2388,7 +2390,9 @@
     "tip": "米エネルギー情報局の毎週の在庫統計では、原油だけでなくガソリンと軽油などの在庫、製油所の稼働率もあわせて見る。原油が減ってもガソリンが大きく増えていれば、原油が製品に回っただけで、需要が強いとは言い切れない。WTIの受け渡し地であるオクラホマ州クッシングの在庫は、WTIの値段に特に直結しやすい。",
     "refs": {
      "12/16 ロイター": "https://www.investing.com/news/commodities-news/oil-prices-edge-higher-on-us-inventory-draw-5088737",
-     "12/11 IEA": "https://www.iea.org/reports/oil-market-report-december-2026"
+     "12/11 IEA": "https://www.iea.org/reports/oil-market-report-december-2026",
+     "12/15 エナジーナウ": "https://energynow.com/2026/12/oil-prices-edge-lower-as-global-supply-surplus-concerns-outweigh-saudi-production-cuts/",
+     "12/16 ファイナンスフィーズ": "https://financefeeds.com/oil-price-today-brent-85-wednesday-rebounds-after-surprise-us-stock-draw-bull-90-bear-82/"
     },
     "ex": [
      null,
@@ -2426,6 +2430,7 @@
       ],
       "talk": "米国の原油在庫が、増える予想に反して減りました。"
      },
+     null,
      null
     ]
    },
