@@ -325,6 +325,15 @@ ol.buys>li{padding-left:30px}
 .fb{padding:0 0 10px;font-size:15px;line-height:1.75}.fb p{margin:0 0 4px}
 .fmore{display:block;font-size:13px;color:var(--mute);padding:2px 0 6px}
 @media(max-width:700px){.fl{flex-direction:column;gap:0}.flh{margin-top:8px}}
+@media(max-width:700px){
+nav.views{position:fixed;left:0;right:0;bottom:0;z-index:30;width:auto;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1.5px solid var(--line);box-shadow:0 -4px 14px rgb(0 0 0/.08);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+nav.views a{border-bottom:0;border-top:3px solid transparent;padding:11px 2px 12px;font-size:14px;min-height:48px}
+nav.views a[aria-current=page]{border-top-color:var(--ink);color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--card))}
+.hd{padding-block:8px}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+header.away{transform:none}
+body:has(header.away) .chips{top:calc(env(safe-area-inset-top,0px) + var(--hh,52px))}
+}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
