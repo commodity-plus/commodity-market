@@ -30,9 +30,9 @@
   },
   {
    "k": "債券",
-   "t": "米10年債の金利は上昇。エネルギー高で物価への警戒が続いた。",
-   "src": "12/17 キトコ",
-   "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-rebound-us-dollar-eases-wall-street-surges-despite-elevated"
+   "t": "米10年債の金利は上昇。株高で米国債が売られ、利上げが当面続くとの見方も重しになった。",
+   "src": "12/18 DZHフィナンシャルリサーチ",
+   "url": "https://www.oanda.jp/lab-education/market_news/mn_1049603_202612180716/"
   }
  ],
  "items": [
@@ -85,7 +85,7 @@
    "one": "S&P500は12/17に3.2%上がり、今年2番目に大きな上げになった。AIへの投資は割に合わないという心配で売られていた半導体株に、まとめて買い戻しが入った。**売られすぎていた所への買い戻しは、続くと上げ幅が大きくなりやすい**。",
    "summary": "",
    "buys": [
-    "半導体株がそろって反発：エヌビディアは11.9%、オラクルは6.8%、マイクロンは決算の前に7.2%上がりました。売り込まれていたAI関連株が中心です。（12/17 キトコ）",
+    "半導体株がそろって反発：フィラデルフィア半導体株指数は8%を超えて上がりました。エヌビディアは商務長官の議会証言で経営の混乱が長引くとの警戒が和らぎ、**11.9%高**となりました。（12/17 キトコ、12/18 DZHフィナンシャルリサーチ）",
     "英国の中央銀行が利上げを見送り：8割以上の確率で利上げが見込まれていましたが、英中銀は金利を据え置きました。世界の利上げの流れに一服の兆しが出れば、株の支えになります。（12/17 キトコ）",
     "マイクロンの売上が過去最高：9〜11月期の売上は636億ドルと過去最高で、市場の予想を上回りました。AI向けの記憶用半導体の需要は強いままです。（12/17 インベスティング・ドットコム）"
    ],
@@ -106,7 +106,8 @@
    "refs": {
     "12/17 キトコ": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-rebound-us-dollar-eases-wall-street-surges-despite-elevated",
     "12/17 インベスティング・ドットコム": "https://investing.com/news/stock-market-news/micron-shares-slip-5-despite-record-quarter-strong-outlook-5093542",
-    "12/18 ソウル経済": "https://en.sedaily.com/world/2026/12/18/micron-beats-estimates-but-shares-slide-as-investors-want"
+    "12/18 ソウル経済": "https://en.sedaily.com/world/2026/12/18/micron-beats-estimates-but-shares-slide-as-investors-want",
+    "12/18 DZHフィナンシャルリサーチ": "https://www.oanda.jp/lab-education/market_news/mn_1049603_202612180716/"
    },
    "ex": [
     null,
