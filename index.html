@@ -334,6 +334,17 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 header.away{transform:none}
 body:has(header.away) .chips{top:calc(env(safe-area-inset-top,0px) + var(--hh,52px))}
 }
+
+/* TradingView chart side panel */
+#tvside{background:var(--card);border-bottom:1px solid var(--line)}
+#tvside>summary{cursor:pointer;list-style:none;padding:10px 16px;font-weight:700;color:var(--ink)}
+#tvside>summary::-webkit-details-marker{display:none}
+#tvside>summary::before{content:"▸ ";color:var(--mute)}#tvside[open]>summary::before{content:"▾ "}
+#tvside .tvb{padding:0 12px 12px}
+#tvside .tvn{font-size:12px;color:var(--mute);line-height:1.6;margin:6px 4px 0}
+#tvside .tvw{height:420px}
+#tvside .tradingview-widget-copyright{font-size:12px;color:var(--mute);margin:4px 4px 0}
+@media(min-width:1200px){body{padding-left:360px}#tvside{position:fixed;left:0;top:0;bottom:0;width:360px;box-sizing:border-box;overflow-y:auto;border-bottom:0;border-right:1px solid var(--line);z-index:30;padding-top:env(safe-area-inset-top,0px)}#tvside>summary{pointer-events:none}#tvside>summary::before,#tvside[open]>summary::before{content:""}#tvside .tvw{height:calc(100vh - 120px);min-height:420px}}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -344,6 +355,8 @@ body:has(header.away) .chips{top:calc(env(safe-area-inset-top,0px) + var(--hh,52
 </div></header>
 
 <section class="g flash" id="flash" aria-label="注目ニュース" hidden><div class="w fl"><span class="flh">注目ニュース</span><div style="flex:1;width:100%"><ul class="fll" id="fll"></ul></div></div></section>
+
+<details class="g" id="tvside"><summary>チャート</summary><div class="tvb"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget tvw" id="tvw"></div><div class="tradingview-widget-copyright"><a href="https://jp.tradingview.com/" rel="noopener nofollow" target="_blank">TradingView</a>のチャート</div></div><p class="tvn">チャートはCFDの参考値で、取引所の先物の終値とは一致しないことがある。</p></div></details>
 
 <main class="g"><div class="w" id="view"><div class="empty"><b>読み込み中</b>記事を取得している</div></div></main>
 
@@ -812,6 +825,17 @@ async function flLoad(){try{const r=await fetch('flash.json',{cache:'no-store'})
 flLoad();setInterval(flLoad,5*60e3);
 render();
 }
+</script>
+<script>
+(()=>{const d=document.getElementById('tvside');if(!d)return;let done=false;
+const wide=matchMedia('(min-width:1200px)');
+function load(){if(done)return;done=true;const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';sc.async=true;
+sc.text=JSON.stringify({symbols:[["砂糖","CAPITALCOM:SUGAR|3M"],["天然ガス","CAPITALCOM:NATURALGAS|3M"],["原油","CAPITALCOM:OIL_CRUDE|3M"],["金","CAPITALCOM:GOLD|3M"],["日経平均","CAPITALCOM:J225|3M"],["ダウ","CAPITALCOM:US30|3M"]],chartOnly:false,width:"100%",height:"100%",locale:"ja",colorTheme:dark?"dark":"light",autosize:true,showVolume:false,hideDateRanges:false,scalePosition:"right",scaleMode:"Normal",fontSize:"10",noTimeScale:false,valuesTracking:"1",changeMode:"price-and-percent",chartType:"area",dateRanges:["1d|15","1m|30","3m|60","12m|1D"]});
+document.getElementById('tvw').after(sc)}
+function sync(){if(wide.matches){d.open=true}}
+sync();wide.addEventListener('change',sync);
+d.addEventListener('toggle',()=>{if(d.open)load()});if(d.open)load();})();
 </script>
 
 </body></html>
