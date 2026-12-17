@@ -2699,7 +2699,7 @@
      "攻撃は湾岸の広い範囲に及ぶ：UAE（アラブ首長国連邦）のフジャイラ沖で3隻、イラクのバスラ港で積み込み中の2隻などが被害を受け、8隻のうち**6隻が原油を積んでいました**。イランの革命防衛隊は海峡の「新たな段階の管理」を表明しています（ロイターは未確認）。（12/17 ロイター、12/17 CNBC）",
      "2日で約7%の反発：ブレントは今週つけた4カ月ぶりの安値から2日で約7%戻しました。値下がりを見込んで売っていた人たちの買い戻しが上げを後押ししました。（12/17 ロイター）",
      "湾岸の輸出は戦前に届かず：アナリストの見方では、湾岸の産油国の輸出は戦争前の8〜9割の水準にとどまります。米国はイランへの石油の封鎖も続けています。（12/17 ロイター）",
-     "イランは米国との交渉を否定：イランの外相は、米国との合意は近く見込めないと述べました。話し合いで戦争が落ち着くとの期待はしぼみ、供給の不安が残ります。（12/17 サーキットリー、12/17 グローバルアイ24）",
+     "イランは強硬な姿勢：イランの外相は米国との合意は近く見込めないと述べ、軍に近い研究機関の責任者は、封鎖を行う米国の艦船への先制攻撃にも言及しました。話し合いで落ち着くとの期待はしぼんでいます。（12/17 サーキットリー、12/17 グローバルアイ24、12/18 サーズデー・タイムズ）",
      "継続：サウジの11月の生産が1割超の減少：OPEC（石油輸出国機構）の月報によると、サウジの11月の生産は日量930万バレルと、10月の1,056万バレルから約12%減りました。（12/15 エナジーナウ）"
     ],
     "buysNew": [
@@ -2725,7 +2725,8 @@
      "12/11 ロイター": "https://www.investing.com/news/commodities-news/oil-prices-edge-higher-on-us-inventory-draw-5088737",
      "12/17 オイルプライス": "https://oilprice.com/Energy/Crude-Oil/Brent-Buckles-Under-the-Weight-of-2027-Oversupply-Fears.html",
      "12/17 サーキットリー": "https://thecircuitry.to/article/brent-settles-at-8966-and-wti-at-8151-as-tanker-attacks-widen-mxs2s51t",
-     "12/17 グローバルアイ24": "https://globaleye24.com/news/us-crude-jumps-4-pct-to-81-51-as-iran-denies-serious-talks-with-washington-5861"
+     "12/17 グローバルアイ24": "https://globaleye24.com/news/us-crude-jumps-4-pct-to-81-51-as-iran-denies-serious-talks-with-washington-5861",
+     "12/18 サーズデー・タイムズ": "https://thursdaytimes.com/2026/12/18/news/international/iran-record-eight-oil-tankers-hit-one-day/"
     },
     "ex": [
      null,
@@ -2816,7 +2817,7 @@
   ],
   "next": "12/23(水) 米PCE物価指数・7〜9月期GDP※／12/25(金) 米国はクリスマスで休場",
   "at": 1797549017022,
-  "edited": 1797549316030,
+  "edited": 1797551430112,
   "src": "スケジュールタスク「商品市況」より"
  }
 ]
