@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "stocks": [
   {
    "id": "ng",
@@ -7,8 +7,8 @@
    "title": "米国の天然ガス在庫（EIA週間統計）",
    "unit": "億立方フィート",
    "hue": "var(--gas)",
-   "note": "前週からの増減。マイナスは取り崩し。予想は investing.com の市場予想。12/4週の総量は3兆8,110億立方フィートで、5年平均を4.6%、前年を1.1%上回る。",
-   "next": "次回 12/17(木) 10:30 ET（日本時間 12/18(金) 0:30）",
+   "note": "前週からの増減。マイナスは取り崩し。予想は investing.com の市場予想。12/11週の総量は3兆7,560億立方フィートで、5年平均を6.2%、前年を4.2%上回る。",
+   "next": "次回 12/23(水)〜12/24(木)ごろ（年末の祝日で日程が変わる可能性あり。eia.gov で確認）",
    "rows": [
     {
      "rel": "11/05(木)",
@@ -53,25 +53,37 @@
      "f": -270,
      "p": -240,
      "lv": "3兆8,110億"
+    },
+    {
+     "rel": "12/17(木)",
+     "wk": "12/11",
+     "a": -550,
+     "f": -430,
+     "p": -230,
+     "lv": "3兆7,560億"
     }
    ],
-   "check": "結果は、12/4週（−230億、総量3兆8,110億）と11/27週（−240億、総量3兆8,340億）をEIAの数字を伝える報道と照合して一致。",
+   "check": "12/11週は結果−550億・総量3兆7,560億をトレーディング・エコノミクス、NGI、インデックスボックスで照合して一致。予想−430億と前回−230億は investing.com の12/17の記事。5年平均との差（+2,190億・+6.2%）と前年との差（+1,530億・+4.2%）は2つの報道で一致。",
    "sources": [
     {
-     "label": "investing.com 米天然ガス貯蔵量（結果・予想・前回）",
-     "url": "https://jp.investing.com/economic-calendar/natural-gas-storage-386"
+     "label": "investing.com 12/17 天然ガス在庫（結果・予想・前回）",
+     "url": "https://www.investing.com/news/economic-indicators/natural-gas-storage-sees-unexpected-decline-impacting-market-dynamics-93CH-5093065"
     },
     {
      "label": "EIA 週間天然ガス在庫統計（元の発表）",
      "url": "https://ir.eia.gov/ngs/ngs.html"
     },
     {
-     "label": "照合：12/4週の在庫（EIAの数字の報道）",
-     "url": "https://gsmglobalnews.com/article/d20261210-gap0757-eiagas1.html"
+     "label": "照合：12/11週の在庫（トレーディング・エコノミクス）",
+     "url": "https://tradingeconomics.com/united-states/natural-gas-stocks-change"
     },
     {
-     "label": "照合：11/27週の在庫",
-     "url": "https://www.oilandgas360.com/weekly-gas-storage-11-27/"
+     "label": "照合：12/11週の在庫（NGI）",
+     "url": "https://naturalgasintel.com/news/natural-gas-futures-in-free-fall-as-bullish-storage-surprise-fails-to-impress/"
+    },
+    {
+     "label": "照合：5年平均・前年との差（インデックスボックス）",
+     "url": "https://www.indexbox.io/blog/us-natural-gas-stocks-fall-55-bcf-to-3756-bcf/"
     }
    ]
   },
