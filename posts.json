@@ -2545,13 +2545,13 @@
    },
    {
     "k": "為替",
-    "t": "ドル指数は前日の21か月ぶりの高値から反落。ロンドン時間からドル売りが続き、ドル円も一時161円台に下げた。",
+    "t": "ドル指数は前日の21か月ぶりの高値から反落。株高で投資家が危険をとりやすくなり、ドルの買いが一服した。",
     "src": "12/17 キトコ",
     "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-rebound-us-dollar-eases-wall-street-surges-despite-elevated"
    },
    {
     "k": "債券",
-    "t": "米10年債の金利は上昇。原油高で物価への警戒が続き、株高で安全資産の米国債も売られた。",
+    "t": "米10年債の金利は上昇。エネルギー高で物価への警戒が続いた。",
     "src": "12/17 キトコ",
     "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-rebound-us-dollar-eases-wall-street-surges-despite-elevated"
    }
@@ -2593,7 +2593,13 @@
      "12/12 PTI通信": "https://theprint.in/economy/govt-allows-duty-free-raw-sugar-imports-without-volume-cap-until-july-2027/3125044/",
      "12/16 コモディティ・ボード": "https://commodity-board.com/sugar-prices-ease-as-india-s-early-output-surges-on-ethanol-curbs",
      "12/1 チニマンディ": "https://www.chinimandi.com/indias-sugar-production-reaches-57-06-lakh-tonnes-as-on-30th-november-2026-isma/"
-    }
+    },
+    "ex": [
+     null,
+     null,
+     null,
+     null
+    ]
    },
    {
     "name": "天然ガス",
@@ -2616,7 +2622,7 @@
      false
     ],
     "warns": [
-     "生産は12月に入り日量1,154億立方フィートと過去最高の水準。1/1まで平年より暖かい予報も重なり、12/17は1月が期限の先物が約6%下げてほぼ1週間ぶりの安値となった（12/17 ロイター）",
+     "生産は12月に入り日量1,154億立方フィートと過去最高に近い水準。1/1まで平年より暖かい予報も重なり、12/17は1月が期限の先物が約6%下げてほぼ1週間ぶりの安値となった（12/17 ロイター）",
      "在庫は5年平均を2,190億立方フィート上回る。取り崩しの季節の始まりが16年ぶりの遅さで、冬の値上がりへの備えの買いがはげた（12/17 カンパニー・クロニクル、12/17 NGI）"
     ],
     "warnsNew": [
@@ -2629,7 +2635,57 @@
      "12/17 カンパニー・クロニクル": "https://thecompanychronicle.com/story/natural-gas-storage-55-bcf-draw-futures-fall-december-17-2026",
      "12/17 NGI": "https://naturalgasintel.com/news/why-natural-gas-prices-plunged-7-despite-a-storage-surprise/",
      "12/16 リグゾーン": "https://www.rigzone.com/news/another_8_per_mmbtu_january_cannot_be_dismissed-16-dec-2026-185332-article/"
-    }
+    },
+    "ex": [
+     {
+      "title": "予想より多い在庫減",
+      "summary": "在庫は予想より多く減り、ガスが思った以上に使われていることを示した。この流れが寒さと重なれば、値段の支えになる。",
+      "flow": [
+       {
+        "icon": "stock",
+        "label": "在庫減の予想",
+        "note": "市場は420億立方フィートを予想"
+       },
+       {
+        "icon": "drop",
+        "label": "実際は550億減",
+        "note": "予想より約3割多く減った"
+       },
+       {
+        "icon": "ship",
+        "label": "輸出向けも過去最高",
+        "note": "LNGの基地へのガス供給が高水準"
+       },
+       {
+        "icon": "up",
+        "label": "寒さで上げやすい",
+        "note": "使う量が増えれば値段の支えに"
+       }
+      ],
+      "numbers": [
+       {
+        "label": "市場の予想",
+        "value": 420,
+        "display": "420億立方フィート減"
+       },
+       {
+        "label": "実際の減少",
+        "value": 550,
+        "display": "550億立方フィート減"
+       }
+      ],
+      "terms": [
+       {
+        "term": "5年平均",
+        "desc": "過去5年の同じ時期の在庫の平均。在庫の多い少ないを測る物差し。"
+       }
+      ],
+      "talk": "在庫が予想より多く減り、ガスがよく使われていることがわかりました。"
+     },
+     null,
+     null,
+     null
+    ]
    },
    {
     "name": "原油",
@@ -2653,7 +2709,7 @@
     ],
     "warns": [
      "継続注意（重要）：米下院が議会の承認なしの対イラン戦争の継続を止める決議を可決し、イスラエルではアイゼンコット政権が発足。戦争による上乗せ分がはげ、12/11はWTIが5.75%急落して8月以来の安値（12/11 ロイター、12/14 ガルフ・ニュース）",
-     "2027年は世界の原油が余るとの見方が根強く、ブレントは今週いったん4カ月ぶりの安値まで下げていた（12/17 ロイター）"
+     "2027年は世界の原油が余るとの見方が根強く、ブレントは今週いったん4カ月ぶりの安値まで下げていた（12/17 オイルプライス、12/17 ロイター）"
     ],
     "warnsNew": [
      false,
@@ -2664,8 +2720,15 @@
      "12/17 ロイター": "https://www.fxbrokertrust.com/insights/oil-jumps-4-after-at-least-eight-tankers-attacked-in-24-hours",
      "12/17 CNBC": "https://cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
      "12/15 エナジーナウ": "https://energynow.com/2026/12/oil-prices-edge-lower-as-global-supply-surplus-concerns-outweigh-saudi-production-cuts/",
-     "12/11 ロイター": "https://www.investing.com/news/commodities-news/oil-prices-edge-higher-on-us-inventory-draw-5088737"
-    }
+     "12/11 ロイター": "https://www.investing.com/news/commodities-news/oil-prices-edge-higher-on-us-inventory-draw-5088737",
+     "12/17 オイルプライス": "https://oilprice.com/Energy/Crude-Oil/Brent-Buckles-Under-the-Weight-of-2027-Oversupply-Fears.html"
+    },
+    "ex": [
+     null,
+     null,
+     null,
+     null
+    ]
    },
    {
     "name": "金",
@@ -2678,7 +2741,7 @@
     "buys": [
      "英国・ノルウェーが利上げを見送り：市場の大半が利上げを予想する中、英中銀は11月以降の経済の数字は続けての利上げを正当化しないと判断しました。ノルウェーの中央銀行も据え置きました。（12/17 キトコ）",
      "ドルが高値から反落：ドル指数は前日の21か月ぶりの高値から下げ、金は値下がりした場面での買いで**約1%反発**しました。（12/17 キトコ）",
-     "米国の工場の景況感が今年最低：12月のフィラデルフィア連銀の景況指数は2.3と前月の6.3から下がりました。仕入れ値の指数も58.2から51.3へ下がり、物価の勢いが和らぐ兆しです。（12/17 キトコ）",
+     "米国の工場の景況感が5月以来の低さ：12月のフィラデルフィア連銀の景況指数は2.3と前月の6.3から下がりました。仕入れ値の指数も58.2から51.3へ下がり、物価の勢いが和らぐ兆しです。（12/17 キトコ）",
      "中東のタンカー攻撃が激化：1日で少なくとも8隻が攻撃され、戦争が始まってから最多となりました。緊張の高まりはお金の逃げ場としての金の支えになります。（12/17 ロイター）"
     ],
     "buysNew": [
@@ -2699,7 +2762,13 @@
     "refs": {
      "12/17 キトコ": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-rebound-us-dollar-eases-wall-street-surges-despite-elevated",
      "12/17 ロイター": "https://www.fxbrokertrust.com/insights/oil-jumps-4-after-at-least-eight-tankers-attacked-in-24-hours"
-    }
+    },
+    "ex": [
+     null,
+     null,
+     null,
+     null
+    ]
    }
   ],
   "cal": [
