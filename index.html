@@ -356,7 +356,7 @@ body:has(header.away) .chips{top:calc(env(safe-area-inset-top,0px) + var(--hh,52
 
 <section class="g flash" id="flash" aria-label="注目ニュース" hidden><div class="w fl"><span class="flh">注目ニュース</span><div style="flex:1;width:100%"><ul class="fll" id="fll"></ul></div></div></section>
 
-<details class="g" id="tvside"><summary>チャート</summary><div class="tvb"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget tvw" id="tvw"></div><div class="tradingview-widget-copyright"><a href="https://jp.tradingview.com/" rel="noopener nofollow" target="_blank">TradingView</a>のチャート</div></div><p class="tvn">チャートは期限がいちばん近い先物（砂糖ICE・天然ガスNYMEX・WTI原油NYMEX・金COMEX）で、値段は遅れて表示されることがある。</p></div></details>
+<details class="g" id="tvside"><summary>チャート</summary><div class="tvb"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget tvw" id="tvw"></div><div class="tradingview-widget-copyright"><a href="https://jp.tradingview.com/" rel="noopener nofollow" target="_blank">TradingView</a>のチャート</div></div><p class="tvn">チャートはCFDの参考値で、取引所の先物の終値とは一致しないことがある。</p></div></details>
 
 <main class="g"><div class="w" id="view"><div class="empty"><b>読み込み中</b>記事を取得している</div></div></main>
 
@@ -831,7 +831,7 @@ render();
 const wide=matchMedia('(min-width:1200px)');
 function load(){if(done)return;done=true;const dark=matchMedia('(prefers-color-scheme: dark)').matches;
 const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';sc.async=true;
-sc.text=JSON.stringify({symbols:[["砂糖","ICEUS:SB1!|3M"],["天然ガス","NYMEX:NG1!|3M"],["WTI原油","NYMEX:CL1!|3M"],["金","COMEX:GC1!|3M"]],chartOnly:false,width:"100%",height:"100%",locale:"ja",colorTheme:dark?"dark":"light",autosize:true,showVolume:false,hideDateRanges:false,scalePosition:"right",scaleMode:"Normal",fontSize:"10",noTimeScale:false,valuesTracking:"1",changeMode:"price-and-percent",chartType:"area",dateRanges:["1d|15","1m|30","3m|60","12m|1D"]});
+sc.text=JSON.stringify({symbols:[["砂糖","CAPITALCOM:SUGAR|3M"],["天然ガス","CAPITALCOM:NATURALGAS|3M"],["原油","CAPITALCOM:OIL_CRUDE|3M"],["金","CAPITALCOM:GOLD|3M"],["日経平均","CAPITALCOM:J225|3M"],["ダウ","CAPITALCOM:US30|3M"]],chartOnly:false,width:"100%",height:"100%",locale:"ja",colorTheme:dark?"dark":"light",autosize:true,showVolume:false,hideDateRanges:false,scalePosition:"right",scaleMode:"Normal",fontSize:"10",noTimeScale:false,valuesTracking:"1",changeMode:"price-and-percent",chartType:"area",dateRanges:["1d|15","1m|30","3m|60","12m|1D"]});
 document.getElementById('tvw').after(sc)}
 function sync(){if(wide.matches){d.open=true}}
 sync();wide.addEventListener('change',sync);
