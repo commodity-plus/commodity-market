@@ -2891,7 +2891,49 @@
      "12/12 PTI通信": "https://theprint.in/economy/govt-allows-duty-free-raw-sugar-imports-without-volume-cap-until-july-2027/3125044/",
      "12/15 インド製糖協会": "https://www.chinimandi.com/indias-sugar-production-reaches-97-75-lakh-tonnes-as-on-15th-december-2026/",
      "12/15 アグロスペクトラム": "https://agrospectrumindia.com/news/24/35348/early-crushing-higher-mill-operations-push-indias-sugar-output-to-97-75-lakh-tonnes-isma.html"
-    }
+    },
+    "ex": [
+     null,
+     null,
+     {
+      "title": "インドが輸入の上限をなくした",
+      "summary": "インド政府は粗糖を量の上限なしで無関税で輸入できるようにしました。世界有数の産地が買い手にも回ることで、世界の砂糖の取り合いが起きやすくなります。",
+      "flow": [
+       {
+        "icon": "policy",
+        "label": "輸入の上限を撤廃",
+        "note": "2027年7月末まで量の制限なしで無関税"
+       },
+       {
+        "icon": "ship",
+        "label": "インドが外から買う",
+        "note": "業界は約400万トンの輸入が必要とみる"
+       },
+       {
+        "icon": "globe",
+        "label": "世界の砂糖が減る",
+        "note": "ほかの国に回る分がそれだけ少なくなる"
+       },
+       {
+        "icon": "up",
+        "label": "値段の支え",
+        "note": "取り合いになれば値段は上がりやすい"
+       }
+      ],
+      "numbers": [],
+      "terms": [
+       {
+        "term": "粗糖",
+        "desc": "精製する前の茶色い砂糖。ニューヨークの先物で取引される"
+       },
+       {
+        "term": "無関税",
+        "desc": "輸入するときにかかる税金がかからないこと"
+       }
+      ],
+      "talk": "インドは自分の国で作るだけでなく、外からも砂糖を買い始めています。世界の砂糖の取り合いにつながります。"
+     }
+    ]
    },
    {
     "name": "天然ガス",
@@ -2920,7 +2962,11 @@
      "12/16 リグゾーン": "https://www.rigzone.com/news/another_8_per_mmbtu_january_cannot_be_dismissed-16-dec-2026-185332-article/",
      "12/18 ダウ・ジョーンズ": "https://energynewsbeat.co/enb-publisher-picks/natural-gas-storage-hits-a-10-year-mid-december-high-as-january-futures-drop-7-44/",
      "12/18 トレーディング・ニュース": "https://www.tradingnews.com/news/natural-gas-holds-3-606-after-6-98-storage-plunge-record-lng-feedgas-keeps-3-92-usd-target"
-    }
+    },
+    "ex": [
+     null,
+     null
+    ]
    },
    {
     "name": "原油",
@@ -2953,7 +2999,46 @@
      "12/18 ロイター": "https://boereport.com/2026/12/18/oil-heads-for-5-weekly-gain-as-middle-east-tanker-attacks-reboot-risk-premium/amp/",
      "12/11 ロイター": "https://www.investing.com/news/commodities-news/oil-prices-edge-higher-on-us-inventory-draw-5088737",
      "12/18 ブルームバーグ": "https://www.energyconnects.com/news/oil/2026/december/oil-steadies-after-two-day-jump-as-iran-steps-up-gulf-attacks/"
-    }
+    },
+    "ex": [
+     null,
+     null,
+     {
+      "title": "ロシアの製油所が半分しか動かない",
+      "summary": "ウクライナの無人機の攻撃で、ロシアの製油所は能力の約半分しか動いていません。原油の生産も減り、世界の石油の供給の細りにつながります。",
+      "flow": [
+       {
+        "icon": "fire",
+        "label": "製油所を攻撃",
+        "note": "ウクライナの無人機がロシアの製油所を狙う"
+       },
+       {
+        "icon": "factory",
+        "label": "処理量が半減",
+        "note": "12月前半は能力の約半分で旧ソ連崩壊後の最低"
+       },
+       {
+        "icon": "drop",
+        "label": "原油生産も減少",
+        "note": "11月の生産は10月より約9%減"
+       },
+       {
+        "icon": "up",
+        "label": "供給の細りが支え",
+        "note": "ロシアの石油の供給減が値段を支える"
+       }
+      ],
+      "numbers": [],
+      "terms": [
+       {
+        "term": "製油所",
+        "desc": "原油を加熱して分け、ガソリンや軽油などの燃料をつくる工場"
+       }
+      ],
+      "talk": "ロシアでは攻撃で製油所が半分しか動かず、原油の生産も減っています。供給の細りは値段の支えになります。"
+     },
+     null
+    ]
    },
    {
     "name": "金",
@@ -2985,7 +3070,11 @@
      "12/17 ロイター": "https://political.org/2026/12/17/gold-heads-for-second-straight-weekly-loss-as-fed-rate-hike-bets-build/",
      "12/18 時事通信": "https://s.minkabu.jp/news/4686682",
      "12/18 CEOエコノミー": "https://ceoeconomy.com/article/markets-wrap-2026-12-18"
-    }
+    },
+    "ex": [
+     null,
+     null
+    ]
    }
   ],
   "cal": [
