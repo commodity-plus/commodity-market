@@ -3179,7 +3179,7 @@
     ],
     "warns": [
      "継続注意（重要）：インド政府は2026/27年度、砂糖をエタノール（燃料用アルコール）に回すことを認めず、その分が砂糖になる。インド製糖協会によると12/15までの生産は977.5万トンと前年同期より約25%多い（12/15 インド製糖協会）",
-     "ブラジル中南部の11月後半の砂糖の生産は160万トンと前年同期の2倍超。圧搾の期間が延びている（12/16 トレーディング・エコノミクス）"
+     "12/21はブラジルの生産が好調なことが重しとなり、3月が期限の先物は取引中に約1%下げた（1媒体のみ）。ブラジル中南部の11月後半の生産も160万トンと前年同期の2倍超（12/21 バーチャート、12/16 トレーディング・エコノミクス）"
     ],
     "warnsNew": [
      false,
@@ -3191,7 +3191,8 @@
      "12/17 コモディティ・ボード": "https://commodity-board.com/sugar-prices-edge-higher-on-ice-as-brazil-cane-weather-tightens",
      "12/12 PTI通信": "https://theprint.in/economy/govt-allows-duty-free-raw-sugar-imports-without-volume-cap-until-july-2027/3125044/",
      "12/15 インド製糖協会": "https://www.chinimandi.com/indias-sugar-production-reaches-97-75-lakh-tonnes-as-on-15th-december-2026/",
-     "12/16 トレーディング・エコノミクス": "https://tradingeconomics.com/commodity/sugar/news/610197"
+     "12/16 トレーディング・エコノミクス": "https://tradingeconomics.com/commodity/sugar/news/610197",
+     "12/21 バーチャート": "https://newsagentdata.com/news/a/1455785715-sugar-prices-fall-on-robust-brazil-sugar-production"
     },
     "ex": [
      null,
@@ -3402,7 +3403,7 @@
   ],
   "next": "12/22 日銀10月会合の議事要旨／12/30 FOMC（米連邦公開市場委員会）議事要旨※／12/31 0:30 米EIA原油在庫",
   "at": 1797894688445,
-  "edited": 1797894915144,
+  "edited": 1797894963653,
   "src": "スケジュールタスク「商品市況」より"
  }
 ]
