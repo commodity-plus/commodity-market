@@ -3689,7 +3689,7 @@
     ],
     "warns": [
      "国際エネルギー機関（IEA）は2027年の世界の生産が需要を1日約250万バレル上回ると予想し、供給が余る見通しが値上がりの重しになっている（12/21 ネーション）",
-     "攻撃の多くは独立した確認が取れておらず、被害が限られたと分かれば上げた分が戻りやすい（12/22 グローバル・オイル・ショック）"
+     "民間の米国石油協会（API）の集計では、12/18までの週の原油在庫は250万バレル増と、30万バレル減の予想に反して増えた。ガソリンも410万バレル増で、今夜の政府統計で確認されれば重しになる（12/22 インベスティングライブ）"
     ],
     "warnsNew": [
      false,
@@ -3703,7 +3703,8 @@
      "12/22 ブルームバーグ": "https://www.cornerstonefuturesllc.com/post/morning-highlights-tankers-hit-off-faw-and-at-jazan-s-oil-terminal-as-brent-reaches-a-two-week-high",
      "12/23 JKN": "https://news.jkn.co.kr/editions/english/post/1187880",
      "12/23 OANDA証券": "https://www.oanda.jp/lab-education/market_news/mn_1050266_202612230715/",
-     "12/23 共同": "https://www.oanda.jp/lab-education/market_news/kn_2026122301000124/"
+     "12/23 共同": "https://www.oanda.jp/lab-education/market_news/kn_2026122301000124/",
+     "12/22 インベスティングライブ": "https://investinglive.com/commodities/private-survey-of-oil-inventories-shows-a-headline-crude-oil-build-vs-small-draw-expected/"
     },
     "ex": [
      null,
@@ -3794,7 +3795,7 @@
   ],
   "next": "12/24 8:30 東京都区部12月CPI／12/30 ブレント2月が期限の先物の最終日／12/30 FOMC（米連邦公開市場委員会）議事要旨※",
   "at": 1797980708856,
-  "edited": 1797982068443,
+  "edited": 1797983221366,
   "src": "スケジュールタスク「商品市況」より"
  }
 ]
