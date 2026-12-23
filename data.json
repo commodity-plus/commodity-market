@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "stocks": [
   {
    "id": "ng",
@@ -7,8 +7,8 @@
    "title": "米国の天然ガス在庫（EIA週間統計）",
    "unit": "億立方フィート",
    "hue": "var(--gas)",
-   "note": "前週からの増減。マイナスは取り崩し。予想は investing.com の市場予想。12/11週の総量は3兆7,560億立方フィートで、5年平均を6.2%、前年を4.2%上回る。",
-   "next": "12/23(水) 12:00 ET（日本時間 12/24(木) 2:00。クリスマスの祝日のため前倒し）",
+   "note": "前週からの増減。マイナスは取り崩し。予想は investing.com の市場予想。12/18週は今冬初めて1,000億立方フィートを超える取り崩しで、総量は3兆6,550億立方フィート。5年平均を2,270億立方フィート上回る。",
+   "next": "12/31(木) 12:00 ET※（日本時間 1/1(金) 2:00ごろ。年末の祝日で日程が変わる可能性）",
    "rows": [
     {
      "rel": "11/05(木)",
@@ -61,29 +61,33 @@
      "f": -430,
      "p": -230,
      "lv": "3兆7,560億"
+    },
+    {
+     "rel": "12/23(水)",
+     "wk": "12/18",
+     "a": -1010,
+     "f": -1000,
+     "p": -550,
+     "lv": "3兆6,550億"
     }
    ],
-   "check": "12/11週は結果−550億・総量3兆7,560億をトレーディング・エコノミクス、NGI、インデックスボックスで照合して一致。予想−430億と前回−230億は investing.com の12/17の記事。5年平均との差（+2,190億・+6.2%）と前年との差（+1,530億・+4.2%）は2つの報道で一致。",
+   "check": "12/18週の結果−1,010億・総量3兆6,550億はNGIとinvesting.comの記事で一致。予想−1,000億と前回−550億は investing.com の12/23の記事。5年平均との差+2,270億はNGIとウォール・ストリート・ジャーナルを引く記事で確認。",
    "sources": [
     {
-     "label": "investing.com 12/17 天然ガス在庫（結果・予想・前回）",
-     "url": "https://www.investing.com/news/economic-indicators/natural-gas-storage-sees-unexpected-decline-impacting-market-dynamics-93CH-5093065"
+     "label": "investing.com 12/23 天然ガス在庫（結果・予想・前回）",
+     "url": "https://www.investing.com/news/economic-indicators/natural-gas-storage-dips-below-forecast-signals-rising-demand-93CH-5102674"
     },
     {
      "label": "EIA 週間天然ガス在庫統計（元の発表）",
      "url": "https://ir.eia.gov/ngs/ngs.html"
     },
     {
-     "label": "照合：12/11週の在庫（トレーディング・エコノミクス）",
-     "url": "https://tradingeconomics.com/united-states/natural-gas-stocks-change"
+     "label": "照合：12/18週の在庫（NGI）",
+     "url": "https://naturalgasintel.com/news/natural-gas-bulls-find-no-gift-in-winters-biggest-storage-draw/"
     },
     {
-     "label": "照合：12/11週の在庫（NGI）",
-     "url": "https://naturalgasintel.com/news/natural-gas-futures-in-free-fall-as-bullish-storage-surprise-fails-to-impress/"
-    },
-    {
-     "label": "照合：5年平均・前年との差（インデックスボックス）",
-     "url": "https://www.indexbox.io/blog/us-natural-gas-stocks-fall-55-bcf-to-3756-bcf/"
+     "label": "照合：5年平均との差（ウォール・ストリート・ジャーナルの転載）",
+     "url": "https://www.archynewsy.com/natural-gas-futures-settle-lower-first-triple-digit-storage-draw/"
     }
    ]
   },
@@ -93,8 +97,8 @@
    "title": "米国の原油在庫（EIA週間石油統計、戦略備蓄を除く）",
    "unit": "万バレル",
    "hue": "var(--oil)",
-   "note": "前週からの増減。予想はロイターの集計。12/11週の在庫は4億2,250万バレルで、増加の予想に反して7週ぶりに減った。",
-   "next": "次回 12/23(水) 10:30 ET（日本時間 12/24(木) 0:30）※祝日の週のため変更の可能性",
+   "note": "前週からの増減。予想はロイターの集計。12/18週の在庫は4億2,330万バレルで、減少の予想に反して82.8万バレル増えた。",
+   "next": "次回 12/30(水) 10:30 ET（日本時間 12/31(木) 0:30）※年末の祝日で変更の可能性",
    "rows": [
     {
      "rel": "11/04(水)",
@@ -148,13 +152,21 @@
      "f": 86,
      "p": 236,
      "lv": "4億2,250万"
+    },
+    {
+     "rel": "12/23(水)",
+     "wk": "12/18",
+     "a": 82.8,
+     "f": -76.4,
+     "p": -210,
+     "lv": "4億2,330万"
     }
    ],
-   "check": "12/11週（−210万、在庫4億2,250万、予想+86万）はロイターの記事で確認し、前週の在庫4億2,460万からの差とも一致。12/4週（+236万、4億2,460万）・11/27週（+330万、4億2,220万）は前回までに報道と照合済み。",
+   "check": "12/18週（+82.8万、在庫4億2,330万、予想−76.4万）はロイターの集計を引くインベズの記事で確認し、前週の在庫4億2,250万からの差とも一致（investing.com の予想は未確認）。12/11週以前は前回までに照合済み。",
    "sources": [
     {
-     "label": "ロイター 12/16 原油在庫の減少（結果・予想）",
-     "url": "https://www.investing.com/news/commodities-news/oil-prices-edge-higher-on-us-inventory-draw-5088737"
+     "label": "インベズ 12/23 原油在庫（結果・予想、ロイター集計）",
+     "url": "https://invezz.com/news/2026/12/23/evening-digest-oil-prices-slide-china-plans-rare-earth-restrictions/"
     },
     {
      "label": "investing.com 米EIA原油在庫（結果・予想・前回）",
@@ -379,7 +391,7 @@
     "id": "iran",
     "name": "イラン戦争",
     "hue": "var(--red)",
-    "now": "12月中旬からタンカーへの攻撃が激しくなり、12/22にはイラク沖やUAE沖、ホルムズ海峡付近で船の被弾が相次ぎ、イランはクウェートの米軍拠点へのミサイル発射も表明した。米国によるイランの港の封鎖も続く。ブレントは93ドル台と12/2以来の高値。",
+    "now": "12月中旬からタンカーへの攻撃が激しくなり、12/22にはイラク沖やUAE沖、ホルムズ海峡付近で船の被弾が相次いだ。12/23はトランプ大統領が早急な軍事行動の予定はないと述べ、原油は大きく下げた。米国によるイランの港の封鎖は続く。",
     "ev": [
      {
       "d": "2026-02-28",
@@ -591,6 +603,13 @@
       "tag": "供給不安",
       "src": "グローバル・オイル・ショック（12/22）／みんかぶ（12/23）",
       "url": "https://globaloilshock.com/en/news/brent-crude-price-tankers-hit-iraq-uae-22-december-2026/"
+     },
+     {
+      "d": "2026-12-23",
+      "t": "トランプ米大統領がイランへの早急な軍事行動の予定はないと述べ、WTIは3.66%安の81.25ドルと前日の上げを打ち消した。米政府は中国との貿易休戦の6か月延長も発表",
+      "tag": "緊張緩和",
+      "src": "フィスコ（12/24）",
+      "url": "https://www.zaikei.co.jp/article/20261224/884100.html"
      }
     ]
    },
