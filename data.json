@@ -184,6 +184,15 @@
   "note": "主な機関の最新の数字。新しい速報や見通しが出たら上に追加する。",
   "rows": [
    {
+    "date": "12/22",
+    "who": "CONAB（ブラジル国家食料供給公社）",
+    "what": "ブラジルの2026/27年度の砂糖の生産予想",
+    "val": "4,223.5万トン",
+    "cmp": "前回予想 4,288.7万トンから下方修正",
+    "src": "チニマンディ（12/23）",
+    "url": "https://www.chinimandi.com/global-sugar-prices-decline-on-higher-brazil-output-india-imports-weather-risks-limit-losses/"
+   },
+   {
     "date": "12/15",
     "who": "ISMA（インド製糖協会）",
     "what": "インドの10/1〜12/15の砂糖の生産",
