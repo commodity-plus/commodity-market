@@ -3847,12 +3847,14 @@
     "buys": [
      "植え付けは30%を下回る水準：パティル氏はサトウキビの植え付けの落ち込みを理由に挙げています（1媒体のみ）。インド製糖協会も今年度の生産を前年度比1.8%減の2,747万トンと見込んでいます。（12/22 チニマンディ、12/21 バーチャート）",
      "年度後半は前年を下回る計算：12月半ばまでの生産は前年を約25%上回っていますが、年度全体で減るなら、残りの期間は前年より大きく少なくなります。（12/21 バーチャート）",
+     "ブラジルの生産予想も下方修正：ブラジルの国家食料供給公社（CONAB）は12/22、2026/27年度のブラジルの砂糖の生産予想を4,288.7万トンから4,223.5万トンに引き下げました。最大の輸出国の減産見通しは、世界の品薄の心配を強めます。（12/23 チニマンディ）",
      "米農務省も世界の生産を引き下げ：米農務省は2026/27年度の世界の砂糖の生産を1億7,808万トン、年度末の在庫を3,979万トンに下方修正しました。（12/21 バーチャート）",
      "継続：インドが買い手に：インドは粗糖の無関税での輸入を2027年7月まで認め、食料次官は今年度の輸入が200万〜300万トンに達し得ると話しています。（12/21 バーチャート）"
     ],
     "buysNew": [
      false,
      false,
+     true,
      false,
      false
     ],
@@ -3868,7 +3870,8 @@
     "refs": {
      "12/22 チニマンディ": "https://www.chinimandi.com/english-news/",
      "12/21 バーチャート": "https://www.nasdaq.com/articles/sugar-prices-fall-robust-brazil-sugar-production",
-     "12/15 インド製糖協会": "https://www.chinimandi.com/indias-sugar-production-reaches-97-75-lakh-tonnes-as-on-15th-december-2026/"
+     "12/15 インド製糖協会": "https://www.chinimandi.com/indias-sugar-production-reaches-97-75-lakh-tonnes-as-on-15th-december-2026/",
+     "12/23 チニマンディ": "https://www.chinimandi.com/global-sugar-prices-decline-on-higher-brazil-output-india-imports-weather-risks-limit-losses/"
     }
    },
    {
@@ -4016,7 +4019,7 @@
   ],
   "next": "12/29ごろ 天然ガス1月が期限の先物の最終日※／12/30 FOMC（米連邦公開市場委員会）議事要旨※／12/31 米天然ガス在庫※",
   "at": 1798067418646,
-  "edited": 1798068004849,
+  "edited": 1798068031354,
   "src": "スケジュールタスク「商品市況」より"
  }
 ]
