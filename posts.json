@@ -3976,8 +3976,8 @@
      false
     ],
     "warns": [
-     "トランプ大統領がイランへの早急な軍事行動の予定はないと述べ、2月が期限のWTIは**3.66%安の81.25ドル**と前日の上げを打ち消した（12/24 フィスコ）",
-     "米EIA（エネルギー情報局）によると12/18までの週の原油在庫は82.8万バレル増と、76.4万バレル減の予想に反して増えた（12/23 インベズ）"
+     "トランプ大統領はイスラエルの新首相との会談の後、イランを巡って直ちに何らかの行動を取る考えはないと述べた。2月が期限のWTIは**3.66%安の81.25ドル**と前日の上げを打ち消した（12/24 フィスコ、12/24 OANDA証券）",
+     "米EIA（エネルギー情報局）によると12/18までの週の原油在庫は82.8万バレル増と、76.4万バレル減の予想に反して増えた。受け渡し拠点のクッシングも121.8万バレル増えた（12/23 インベズ、12/24 OANDA証券）"
     ],
     "warnsNew": [
      true,
@@ -3990,7 +3990,8 @@
      "12/23 JKN": "https://news.jkn.co.kr/editions/english/post/1187880",
      "12/23 共同": "https://www.oanda.jp/lab-education/market_news/kn_2026122301000124/",
      "12/24 フィスコ": "https://www.zaikei.co.jp/article/20261224/884100.html",
-     "12/23 インベズ": "https://invezz.com/news/2026/12/23/evening-digest-oil-prices-slide-china-plans-rare-earth-restrictions/"
+     "12/23 インベズ": "https://invezz.com/news/2026/12/23/evening-digest-oil-prices-slide-china-plans-rare-earth-restrictions/",
+     "12/24 OANDA証券": "https://www.oanda.jp/lab-education/market_news/mn_1050487_202612240716/"
     },
     "ex": [
      null,
@@ -4076,7 +4077,7 @@
   ],
   "next": "12/29ごろ 天然ガス1月が期限の先物の最終日※／12/30 FOMC（米連邦公開市場委員会）議事要旨※／12/31 米天然ガス在庫※",
   "at": 1798067418646,
-  "edited": 1798068031354,
+  "edited": 1798068679932,
   "src": "スケジュールタスク「商品市況」より"
  }
 ]
