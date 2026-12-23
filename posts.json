@@ -3872,7 +3872,47 @@
      "12/21 バーチャート": "https://www.nasdaq.com/articles/sugar-prices-fall-robust-brazil-sugar-production",
      "12/15 インド製糖協会": "https://www.chinimandi.com/indias-sugar-production-reaches-97-75-lakh-tonnes-as-on-15th-december-2026/",
      "12/23 チニマンディ": "https://www.chinimandi.com/global-sugar-prices-decline-on-higher-brazil-output-india-imports-weather-risks-limit-losses/"
-    }
+    },
+    "ex": [
+     null,
+     {
+      "title": "出だしは増産でも年度は減産",
+      "summary": "インドの生産は今は前年より多いものの、年度全体では減る予想です。その分、年度の後半は前年を大きく下回り、品薄が意識されやすくなります。",
+      "flow": [
+       {
+        "icon": "plant",
+        "label": "出だしは約25%増",
+        "note": "12月半ばまでの生産は前年を上回る"
+       },
+       {
+        "icon": "chart",
+        "label": "年度全体は1.8%減",
+        "note": "インド製糖協会の年度の予想"
+       },
+       {
+        "icon": "drop",
+        "label": "後半は大幅減",
+        "note": "残りの期間は前年より少なくなる計算"
+       },
+       {
+        "icon": "up",
+        "label": "値段の支え",
+        "note": "年明け以降の品薄が意識されやすい"
+       }
+      ],
+      "numbers": [],
+      "terms": [
+       {
+        "term": "インド製糖協会",
+        "desc": "インドの民間の製糖会社の団体。半月ごとに生産の速報を出す"
+       }
+      ],
+      "talk": "今は増産の数字が目立ちますが、年度全体では減産の予想で、後半の品薄に注目です。"
+     },
+     null,
+     null,
+     null
+    ]
    },
    {
     "name": "天然ガス",
@@ -3909,7 +3949,13 @@
     "move": {
      "dir": "下落",
      "chg": ""
-    }
+    },
+    "ex": [
+     null,
+     null,
+     null,
+     null
+    ]
    },
    {
     "name": "原油",
@@ -3945,7 +3991,12 @@
      "12/23 共同": "https://www.oanda.jp/lab-education/market_news/kn_2026122301000124/",
      "12/24 フィスコ": "https://www.zaikei.co.jp/article/20261224/884100.html",
      "12/23 インベズ": "https://invezz.com/news/2026/12/23/evening-digest-oil-prices-slide-china-plans-rare-earth-restrictions/"
-    }
+    },
+    "ex": [
+     null,
+     null,
+     null
+    ]
    },
    {
     "name": "金",
@@ -3984,7 +4035,13 @@
      "12/23 CNBC": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
      "12/24 外為どっとコム": "https://www.gaitame.com/media/entry/2026/12/24/061912",
      "12/24 みんかぶ": "https://fx.minkabu.jp/news/387999"
-    }
+    },
+    "ex": [
+     null,
+     null,
+     null,
+     null
+    ]
    }
   ],
   "cal": [
