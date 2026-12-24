@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>チャート試作｜商品市況</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f1ee;--card:#fff;--ink:#141414;--mute:#5c5a56;--line:#e3e0da;--sugar:#9a5b1e;--gas:#1f63b0;--oil:#2b2b2b;--gold:#a07a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+header a{color:var(--ink);font-weight:800;text-decoration:none;font-size:17px}
+header span{font-size:12px;color:var(--mute)}
+.tape{background:var(--card);border-bottom:1px solid var(--line);min-height:46px}
+main{max-width:900px;margin:0 auto;padding:12px}
+.note{font-size:12.5px;color:var(--mute);margin:0 0 10px;line-height:1.6}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.b{border:0;border-radius:12px;padding:12px 4px;font:800 16px "Noto Sans JP",sans-serif;color:#fff;background:var(--c);opacity:.45;cursor:pointer;transition:transform .08s}
+.b[aria-pressed=true]{opacity:1;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.b:active{transform:translateY(2px)}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center;font-size:12.5px;color:var(--mute)}
+.s{border:1.5px solid var(--c);background:var(--card);color:var(--c);border-radius:8px;padding:4px 10px;font:700 12.5px "Noto Sans JP",sans-serif;cursor:pointer}
+.s[aria-pressed=true]{background:var(--c);color:#fff}
+.chart{background:var(--card);border-radius:14px;overflow:hidden;height:min(70vh,520px)}
+.chart>div{height:100%}
+h2{font-size:15px;margin:18px 0 8px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini>div{background:var(--card);border-radius:12px;overflow:hidden;height:220px}
+@media(max-width:600px){.mini{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="./">商品市況</a><span>チャートの試作（TradingView）</span></header>
+<div class="tape" id="tape"></div>
+<main>
+<p class="note">試作ページです。本番のサイトには出ていません。表示されるのはTradingViewの無料チャートで、取引所の先物ではなくCFDや指数の値段の場合や、遅れて表示される場合があります。「データ元」を切り替えて、表示されるものを確かめてください。</p>
+<div class="btns" id="btns"></div>
+<div class="srcs" id="srcs"></div>
+<div class="chart"><div id="chart"></div></div>
+<h2>4銘柄を並べて（ミニチャート）</h2>
+<div class="mini" id="mini"></div>
+</main>
+<script>
+const C=[
+ {k:'原油',c:'var(--oil)',hex:'#2b2b2b',s:[['TVC:USOIL','WTI（指数）'],['NYMEX:CL1!','WTI先物'],['TVC:UKOIL','ブレント（指数）']]},
+ {k:'天然ガス',c:'var(--gas)',hex:'#1f63b0',s:[['CAPITALCOM:NATURALGAS','天然ガス（CFD）'],['NYMEX:NG1!','天然ガス先物'],['PEPPERSTONE:NATGAS','天然ガス（CFD2）']]},
+ {k:'砂糖',c:'var(--sugar)',hex:'#9a5b1e',s:[['CAPITALCOM:SUGAR','粗糖（CFD）'],['ICEUS:SB1!','粗糖先物'],['PEPPERSTONE:SUGAR','粗糖（CFD2）']]},
+ {k:'金',c:'var(--gold)',hex:'#a07a00',s:[['TVC:GOLD','金（指数）'],['COMEX:GC1!','金先物'],['OANDA:XAUUSD','金スポット']]}
+];
+let cur=0,si=[0,0,0,0];
+function widget(el,file,cfg){el.innerHTML='';const w=document.createElement('div');w.className='tradingview-widget-container';w.style.height='100%';const d=document.createElement('div');d.className='tradingview-widget-container__widget';d.style.height='100%';w.appendChild(d);const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/'+file;s.async=true;s.text=JSON.stringify(cfg);w.appendChild(s);el.appendChild(w)}
+function chart(){const x=C[cur];widget(document.getElementById('chart'),'embed-widget-advanced-chart.js',{autosize:true,symbol:x.s[si[cur]][0],interval:'D',timezone:'Asia/Tokyo',theme:'light',style:'1',locale:'ja',allow_symbol_change:false,hide_side_toolbar:true,withdateranges:true,calendar:false,support_host:'https://www.tradingview.com'})}
+function paint(){document.getElementById('btns').innerHTML=C.map((x,i)=>`<button class="b" style="--c:${x.c}" aria-pressed="${i===cur}" data-i="${i}">${x.k}</button>`).join('');
+ const x=C[cur];document.getElementById('srcs').innerHTML='データ元：'+x.s.map((s,j)=>`<button class="s" style="--c:${x.c}" aria-pressed="${j===si[cur]}" data-j="${j}">${s[1]}</button>`).join('');chart()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){cur=+b.dataset.i;paint();return}const s=e.target.closest('[data-j]');if(s){si[cur]=+s.dataset.j;paint()}});
+widget(document.getElementById('tape'),'embed-widget-ticker-tape.js',{symbols:C.map(x=>({proName:x.s[0][0],title:x.k})),showSymbolLogo:false,isTransparent:true,displayMode:'adaptive',colorTheme:'light',locale:'ja'});
+const mini=document.getElementById('mini');C.forEach(x=>{const d=document.createElement('div');mini.appendChild(d);widget(d,'embed-widget-mini-symbol-overview.js',{symbol:x.s[0][0],width:'100%',height:'100%',locale:'ja',dateRange:'1M',colorTheme:'light',isTransparent:false,autosize:true,trendLineColor:x.hex,underLineColor:x.hex+'22',chartOnly:false})});
+paint();
+</script>
+</body>
+</html>
