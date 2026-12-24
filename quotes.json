@@ -2,6 +2,30 @@
  "note": "号に載った強気の発言（商品）と弱気の発言（株）。毎朝の作業で追加する。サイトの「強気発言」ボタンで表示する。",
  "items": [
   {
+   "id": "q20261224-price-ea",
+   "d": "2026-12-24",
+   "item": "原油",
+   "side": "bull",
+   "q": "それでも潜在的な供給リスクは残っている",
+   "who": "リチャード・プライス氏",
+   "org": "英国のエネルギー調査会社エナジー・アスペクツのアナリスト",
+   "cond": "今週積み上がった地政学のリスクの上乗せ分がはがれているとしたうえで",
+   "src": "12/24 ロイター（GVワイヤー転載）",
+   "url": "https://gvwire.com/2026/12/24/oil-slips-as-trump-eases-iran-fears-but-set-for-big-annual-gain/"
+  },
+  {
+   "id": "q20261224-tran-xs",
+   "d": "2026-12-24",
+   "item": "原油",
+   "side": "bull",
+   "q": "原油価格が深く長期的な下落局面に入ると予想するのは、まだ早いと考える",
+   "who": "リン・トラン氏",
+   "org": "オンライン証券会社XS.comのアナリスト",
+   "cond": "",
+   "src": "12/24 ロイター（GVワイヤー転載）",
+   "url": "https://gvwire.com/2026/12/24/oil-slips-as-trump-eases-iran-fears-but-set-for-big-annual-gain/"
+  },
+  {
    "id": "q20261224-wagner-chip",
    "d": "2026-12-24",
    "item": "米国株",
