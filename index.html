@@ -133,6 +133,7 @@ ol.buys b.h{display:block;font-size:1.06em;line-height:1.55;margin-bottom:2px}
 .warn h3{color:var(--red)}
 .warn ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .warn li{font-size:15px;line-height:1.75}
+.warn b.wh{display:block;font-weight:700;font-size:1em;color:var(--red);line-height:1.5;margin:2px 0 4px}
 details.tip{background:var(--paper);border:0;border-radius:10px;padding:10px 16px}
 details.tip summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--mute);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
 details.tip summary::-webkit-details-marker{display:none}
@@ -580,7 +581,7 @@ const NW='<span class="nw">new</span>';
 const sgn=(v,d)=>{const n=Number(v);return (n>0?'+':'')+n.toLocaleString('ja-JP',{maximumFractionDigits:d??1})};
 const hueCss=h=>/^(#[0-9a-fA-F]{3,8}|var\(--[a-z]+\)|light-dark\(#[0-9a-fA-F]{3,8},#[0-9a-fA-F]{3,8}\))$/.test(String(h||''))?h:'var(--link)';
 function cut(t){t=String(t||'').trim();let src='';if(t.endsWith('）')){let d=0;for(let i=t.length-1;i>=0;i--){if(t[i]==='）')d++;else if(t[i]==='（'){d--;if(!d){src=t.slice(i+1,-1);t=t.slice(0,i);break}}}}return [t,src]}
-function split(raw,head){let [t,src]=cut(raw);let cont=false;if(t.startsWith('継続：')){cont=true;t=t.slice(3)}let h='';if(head){const m=t.indexOf('：【事実】');const k=m>0?m:t.indexOf('：');if(k>0&&(m>0||k<30)){h=t.slice(0,k);t=t.slice(k+1)}}return {t,src,cont,h}}
+function split(raw,head){let [t,src]=cut(raw);let cont=false;if(t.startsWith('継続：')){cont=true;t=t.slice(3)}let h='';if(head){const m=t.indexOf('：【事実】');const k=m>0?m:(head==='w'?-1:t.indexOf('：'));if(k>0&&(m>0||k<30)){h=t.slice(0,k);t=t.slice(k+1)}}return {t,src,cont,h}}
 
 // ---- 用語の説明（押すと出る） ----
 const GL={
@@ -731,7 +732,7 @@ function srcDay(src,base){const b=ymd(base);if(!b||!src)return '';let best=null;
   if(!best)return '';return `<span class="dday">${best.getMonth()+1}/${best.getDate()}(${WD[best.getDay()]})</span>`}
 function section(x,pid){const bd=pid==='kabu'?(KB&&KB.date):((posts.find(q=>q.id===pid)||{}).date);
   const buys=(x.buys||[]).map((r,i)=>{const o=split(r,true),k=`${pid}|${x.name}|${i}`,pre=(x.ex||[])[i];const on=EX.has(k),showB=!!pre||!!sample;return `<li>${srcDay(o.src,bd)}${o.h?`<b class="h">${o.cont?'<span class="cont">継続</span>':''}${fmt(us(o.h))}${(x.buysNew||[])[i]?NW:''}</b>`:''}${fvHtml(o.t)}${srcHtml(o.src,x.refs)}${showB?`<button class="exb${pre?' pre':''}" data-ex="${esc(k)}" aria-expanded="${on}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v14H3zM7 13l3-3 3 2 4-5M8 21h8M12 17v4"/></svg><span>${on?'図解を閉じる':'図で解説'}</span></button>`:''}<div class="exw" id="x-${hsh(k)}">${exHtml(k)}</div></li>`}).join('');
-  const warns=(x.warns||[]).map((r,i)=>{const o=split(r,false);return `<li>${srcDay(o.src,bd)}${fvHtml(o.t,(x.warnsNew||[])[i]?NW:'')}${srcHtml(o.src,x.refs)}</li>`}).join('');
+  const warns=(x.warns||[]).map((r,i)=>{const o=split(r,'w');const nw=(x.warnsNew||[])[i]?NW:'';return `<li>${srcDay(o.src,bd)}${o.h?`<b class="h wh">${fmt(us(o.h))}${nw}</b>`:''}${fvHtml(o.t,o.h?'':nw)}${srcHtml(o.src,x.refs)}</li>`}).join('');
   return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
     <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
     ${x.one?`<div class="one"><span class="ol">${pid==='kabu'?'相場の状況':'要点'}</span><p>${fmt(x.one,true)}</p></div>`:''}
