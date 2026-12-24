@@ -695,5 +695,165 @@
     ]
    }
   ]
+ },
+ "levels": {
+  "title": "在庫量を図で見る",
+  "note": "四角いマスの塗りつぶしが在庫の量。左の大きな図は容量（貯められる上限）に対して何%たまっているか、下の帯は1年前・5年平均との比べ。",
+  "items": [
+   {
+    "id": "usgas",
+    "name": "米国の天然ガス在庫",
+    "hue": "var(--gas)",
+    "at": "12/18週（12/23発表）",
+    "lv": "3兆6,550億立方フィート",
+    "pct": 78.0,
+    "capt": "設計上の容量 4兆6,830億立方フィートの78%",
+    "max": 4683,
+    "per": "■1つ＝容量の5%",
+    "cmp": [
+     [
+      "今週",
+      3655,
+      "3兆6,550億"
+     ],
+     [
+      "1年前",
+      3437,
+      "3兆4,370億"
+     ],
+     [
+      "5年平均",
+      3428,
+      "3兆4,280億"
+     ]
+    ],
+    "txt": "前週比1,010億立方フィート減と今冬最大の取り崩し。それでも5年平均を6.6%、1年前を6.3%上回る。",
+    "src": [
+     [
+      "12/23 NGI",
+      "https://naturalgasintel.com/news/natural-gas-bulls-find-no-gift-in-winters-biggest-storage-draw/"
+     ],
+     [
+      "12/24 FXエンパイア",
+      "https://www.fxempire.com/forecasts/article/natural-gas-below-3-50-as-storage-surplus-widens-to-227-bcf-1654021"
+     ],
+     [
+      "容量：米エネルギー情報局",
+      "https://www.eia.gov/todayinenergy/detail.php?id=67745"
+     ]
+    ]
+   },
+   {
+    "id": "eugas",
+    "name": "欧州（EU）の天然ガス在庫",
+    "hue": "#0d7a5f",
+    "at": "12/20時点",
+    "lv": "631.1テラワット時",
+    "pct": 55.7,
+    "capt": "貯蔵容量の55.7%",
+    "max": 100,
+    "per": "■1つ＝容量の5%",
+    "cmp": [
+     [
+      "今週",
+      55.7,
+      "55.7%"
+     ],
+     [
+      "1年前",
+      67.5,
+      "67.5%"
+     ],
+     [
+      "5年平均",
+      74.6,
+      "74.6%"
+     ]
+    ],
+    "txt": "1年前を11.8ポイント、5年平均を18.9ポイント下回る。冬の入りの水準も2011年の統計開始以来の低さだった。",
+    "src": [
+     [
+      "12/22 RIAノーボスチ（欧州ガスインフラ協会の集計）",
+      "https://ria.ru/20261222/es-2140251380.html"
+     ],
+     [
+      "12/2 EUオブザーバー",
+      "https://euobserver.com/253074/eu-commission-scraps-gas-storage-target-despite-record-low-stocks-ahead-of-winter/"
+     ]
+    ]
+   },
+   {
+    "id": "crude",
+    "name": "米国の原油在庫（商業用）",
+    "hue": "var(--oil)",
+    "at": "12/18週（12/23発表）",
+    "lv": "4億2,330万バレル",
+    "pct": null,
+    "capt": "5年平均並みの水準",
+    "max": 500,
+    "per": "■1つ＝2,500万バレル",
+    "cmp": [
+     [
+      "今週",
+      423.3,
+      "4億2,330万"
+     ],
+     [
+      "1年前",
+      424.4,
+      "4億2,440万"
+     ]
+    ],
+    "txt": "前週比82.8万バレル増。この時期の5年平均とほぼ同じ水準。1年前は2025年12/12週の値。",
+    "src": [
+     [
+      "12/23 ロイター（BOEレポート転載）",
+      "https://boereport.com/2026/12/23/eia-says-us-crude-stocks-gasoline-and-distillate-inventories-rise/"
+     ],
+     [
+      "12/18 リグゾーン",
+      "https://www.rigzone.com/news/usa_crude_oil_stocks_drop_over_2mm_barrels_week_on_week-18-dec-2026-185355-article/"
+     ]
+    ]
+   },
+   {
+    "id": "spr",
+    "name": "米国の戦略石油備蓄（SPR）",
+    "hue": "#b3261e",
+    "at": "12/18週（12/23発表）",
+    "lv": "2億5,940万バレル",
+    "pct": 36.3,
+    "capt": "認められた貯蔵容量 7億1,400万バレルの36%",
+    "max": 714,
+    "per": "■1つ＝容量の5%",
+    "cmp": [
+     [
+      "今週",
+      259.4,
+      "2億5,940万"
+     ],
+     [
+      "1年前",
+      412.2,
+      "4億1,220万"
+     ]
+    ],
+    "txt": "前週比約366万バレル減で10週連続の減少、1982年以来の低水準。1年前（2025年12/12週）から約1億5,000万バレル減った。返還は2027年初めから。",
+    "src": [
+     [
+      "12/23 財訊快報",
+      "https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E4%B8%8A%E9%80%B1eia%E5%8E%9F%E6%B2%B9%E5%BA%AB%E5%AD%98%E6%84%8F%E5%A4%96%E5%A2%9E%E5%8A%A082-8%E8%90%AC%E6%A1%B6-spr%E9%80%A3%E9%99%8D%E5%8D%81%E9%80%B1%E5%86%8D%E7%A0%B4%E6%9C%89%E7%B4%80%E9%8C%84%E6%96%B0%E4%BD%8E-232633190.html"
+     ],
+     [
+      "12/18 リグゾーン",
+      "https://www.rigzone.com/news/usa_crude_oil_stocks_drop_over_2mm_barrels_week_on_week-18-dec-2026-185355-article/"
+     ],
+     [
+      "容量：米エネルギー省",
+      "https://www.energy.gov/ceser/strategic-petroleum-reserve-9"
+     ]
+    ]
+   }
+  ]
  }
 }
