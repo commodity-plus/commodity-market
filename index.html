@@ -345,6 +345,41 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 header.away{transform:none}
 body:has(header.away) .chips{top:calc(env(safe-area-inset-top,0px) + var(--hh,52px))}
 }
+
+/* 見やすさの強化（太字・色）：材料の見出しを銘柄の色で太く、数字を色付きの太字に、出典を押しやすいタグに */
+.cm{box-shadow:0 1px 0 var(--line),0 6px 18px rgb(0 0 0/.05)}
+.cmh h2{font-size:clamp(24px,3vw,30px);font-weight:900}
+.cols h3{display:inline-block;font-size:15px;font-weight:900;color:#fff;background:var(--c);border-radius:999px;padding:3px 14px;margin:0 0 12px}
+.cols .warn h3{color:#fff;background:var(--red)}
+ol.buys>li{padding-top:14px;padding-bottom:14px}
+ol.buys>li::before{width:28px;height:28px;font-size:15px;line-height:28px;top:15px}
+ol.buys>li:first-child::before{top:3px}
+ol.buys b.h{font-size:1.12em;font-weight:900;color:var(--c);line-height:1.5;margin-bottom:4px}
+ol.buys .bd{font-size:16px;line-height:1.85}
+b.n{font-weight:800;color:light-dark(#0b3d78,#0b3d78);background:linear-gradient(transparent 70%,#dbe8f8 70%);padding:0 1px}
+strong.key b.n{color:inherit;background:none}
+.src{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#3d5a80;background:#eef3fa;border:1px solid #d6e2f2;border-radius:6px;padding:1px 8px;margin-top:6px;line-height:1.6}
+.src::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'/%3E%3C/svg%3E") center/contain no-repeat}
+.src a{color:var(--link);font-weight:700;text-decoration:underline;text-decoration-color:#b5cbe6}
+.src a:hover{color:#06386b}
+.warn{border-left-width:6px;background:#fdf1ef}
+.warn li{font-size:15.5px;font-weight:500;padding-left:18px;position:relative}
+.warn li::before{content:"!";position:absolute;left:0;top:1px;width:13px;height:13px;margin-top:5px;border-radius:50%;background:var(--red);color:#fff;font:900 10px/13px sans-serif;text-align:center}
+.one{border-width:2.5px;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 14%,transparent)}
+.one p{font-weight:800}
+.pt{box-shadow:0 2px 10px rgb(0 0 0/.05)}
+.pt span{font-size:15.5px}
+.mkt{background:var(--card);border:0;box-shadow:0 2px 10px rgb(0 0 0/.05)}
+.mkt h3{font-weight:900}
+.mkt dt{color:#fff;background:#3d4a5c;border-radius:6px;padding:2px 10px;margin:8px 0;width:fit-content;border-top:0;font-size:14px}
+.mkt dt:first-of-type{margin-top:8px}
+.mkt dt{align-self:start;height:auto;line-height:1.7}
+.mkt dd{border-top:0}
+@media(max-width:600px){.mkt dt{margin-bottom:2px}}
+details.tip{border:1.5px dashed color-mix(in srgb,var(--c) 45%,var(--line))}
+details.tip summary{color:var(--c);font-weight:900}
+.evs h2{font-weight:900}
+.evs li .et b{font-weight:900}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
