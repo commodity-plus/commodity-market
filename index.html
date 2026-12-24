@@ -163,6 +163,15 @@ input,select{min-height:46px;border:1.5px solid var(--line);border-radius:10px;b
 .leg{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .sfig{position:relative;height:250px;margin-top:6px}
+.rf{margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--c) 7%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 35%,var(--line))}
+.rfw{font-weight:700;font-size:14px}
+.rfg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.rfg>div{background:var(--card);border-radius:10px;padding:8px 12px;border-left:6px solid var(--c)}
+.rfg .rff{border-left-color:color-mix(in srgb,var(--c) 30%,var(--line))}
+.rfg small{display:block;font-size:13px;color:var(--mute);font-weight:700}.rfg .rfa small{color:var(--c)}
+.rfg b{font-size:24px;line-height:1.2}.rfg .rff b{color:var(--mute)}
+.rfj{margin:10px 0 0;font-size:15px}.rfj .up{color:var(--ok)}.rfj .dn{color:var(--red)}
+.rfu{margin:4px 0 0;font-size:12px;color:var(--mute)}
 .sfig svg{position:absolute;inset:0;width:100%;height:100%}
 .sfig svg text{font:13px "Libre Franklin","Noto Sans JP",sans-serif;fill:var(--mute)}
 table.dt{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
@@ -459,9 +468,20 @@ main{padding-top:8px!important}
 .ed{margin-top:0!important;padding-top:18px!important;padding-bottom:10px!important;margin-bottom:10px!important}
 h1.hls{margin-bottom:0!important}
 /* 在庫・戦争：銘柄を選んで表示 */
-.sub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.sub button{flex:1 1 auto;min-height:46px;padding:6px 14px;border-radius:10px;border:2px solid #3d4a5c;background:var(--card);color:#3d4a5c;font-weight:900;font-size:15px;cursor:pointer}
-.sub button[aria-pressed=true]{background:#3d4a5c;color:#fff}
+.sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:0 0 14px}
+.sub button{position:relative;overflow:hidden;min-height:48px;padding:6px 8px;border-radius:12px;border:2px solid var(--c);background:var(--card);color:var(--c);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#000);transition:transform .08s,box-shadow .08s,background .15s;-webkit-tap-highlight-color:transparent}
+.sub button[aria-pressed=true]{background:var(--c);color:#fff}
+.sub button:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
+@media(max-width:600px){.sub{grid-template-columns:repeat(3,1fr)}.sub button{font-size:14px;min-height:46px}}
+.pgb{position:relative;overflow:hidden;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 55%,#000)!important;border-color:var(--c)!important;transition:transform .08s,box-shadow .08s,background .15s}
+.pgb:active{transform:translateY(4px);box-shadow:0 0 0 transparent!important}
+.pgb[aria-pressed=true]{box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000),0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)!important}
+.rp{position:absolute;border-radius:50%;pointer-events:none;background:rgb(255 255 255/.55);transform:scale(0);animation:rp .5s ease-out forwards}
+.pgb:not([aria-pressed=true]) .rp{background:color-mix(in srgb,var(--c) 35%,transparent)}
+@keyframes rp{to{transform:scale(2.6);opacity:0}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(.93)}100%{transform:scale(1)}}
+.sub button[aria-pressed=true]{animation:pop .22s ease-out}
+@media(prefers-reduced-motion:reduce){.rp,.sub button[aria-pressed=true]{animation:none}}
 #pane .pane-in>h1,#pane .pane-in>p.lead,#pane .filt{display:none}
 #pane .two:not(:has(section:not([hidden]))){display:none}
 #pane .two{grid-template-columns:1fr!important}
@@ -746,10 +766,12 @@ const PB=[['原油','原油'],['天然ガス','天然ガス'],['日本株','日�
 const PHUE={'日本株':'#b3261e','米国株':'#0d7a5f','data':'#3d4a5c','war':'#6b3d2e','cal':'#7a5a00'};
 let DSUB=null,WSUB=null;
 function subBar(kind){if(!data)return '';let L=[];
-  if(kind==='data'){L=[...(data.stocks||[]).map(x=>[x.id,(x.name||x.id)+'の在庫']),...(data.outlooks||[]).map(o=>[oKey(o),String(o.org||'').split(/[（(\s]/)[0]+'の見通し']),...(data.sugar?[['sugar','砂糖の需給']]:[])]}
+  if(kind==='data'){L=[...(data.stocks||[]).map(x=>[x.id,(x.name||x.id)+'在庫']),...(data.outlooks||[]).map(o=>[oKey(o),String(o.org||'').split(/[（(\s]/)[0]+'見通し']),...(data.sugar?[['sugar','砂糖需給']]:[])]}
   else L=((data.wars||{}).tracks||[]).map(t=>[t.id,t.name]);
+  if(kind==='data'&&!L.some(x=>x[0]===DSUB))DSUB=L.length?L[0][0]:null;
+  if(kind==='war'&&!L.some(x=>x[0]===WSUB))WSUB=L.length?L[0][0]:null;
   const cur=kind==='data'?DSUB:WSUB;
-  return `<div class="sub" role="group" aria-label="銘柄を選ぶ">${L.map(([k,l])=>`<button data-${kind==='data'?'dsub':'wsub'}="${esc(k)}" aria-pressed="${cur===k}">${esc(l)}</button>`).join('')}</div>${cur?'':'<p class="pghint">見たい銘柄を選んでください。</p>'}`}
+  return `<div class="sub" role="group" aria-label="項目を選ぶ" style="--c:${PHUE[kind]||'#3d4a5c'}">${L.map(([k,l])=>`<button data-${kind==='data'?'dsub':'wsub'}="${esc(k)}" aria-pressed="${cur===k}">${esc(l)}</button>`).join('')}</div>`}
 function applySub(){const el=$('pane');if(!el)return;
   if(PANE==='data'&&DSUB)el.querySelectorAll('section[data-k]').forEach(x=>x.hidden=x.dataset.k!==DSUB);
   if(PANE==='war'&&WSUB)el.querySelectorAll('section[data-k]').forEach(x=>x.hidden=x.dataset.k!==WSUB);
@@ -842,7 +864,10 @@ function stockFig(el,st){
     let g=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-width="1.2"/>`;
     rows.forEach((r,i)=>{const cx=L+gw*i+gw/2,a=Number(r.a),f=Number(r.f);
       [[a,cx-bw-1,'var(--c)'],[f,cx+1,'color-mix(in srgb,var(--c) 30%,var(--line))']].forEach(([v,x,c])=>{const y0=y(0),y1=y(v);g+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" fill="${c}" rx="2"/>`});
-      const ty=a>=0?y(Math.max(a,f))-6:y(Math.min(a,f))+16;
+      const ty=a>=0?y(Math.max(a,f))-6:y(Math.min(a,f))+16,last=i===rows.length-1;
+      if(last){g=`<rect x="${L+gw*i+2}" y="${T-18}" width="${gw-4}" height="${H-T-B+34}" rx="6" fill="color-mix(in srgb,var(--c) 8%,transparent)"/>`+g;
+        const neg=(a<0||f<0),vt=(t,x,st)=>[...t].map((ch,k)=>`<text x="${x}" y="${neg?y(0)-18+k*12:y(0)+15+k*12}" text-anchor="middle" style="${st};font-size:11px">${ch}</text>`).join('');
+        g+=vt('結果',cx-bw/2-1,'fill:var(--c);font-weight:800')+vt('予想',cx+bw/2+1,'font-weight:700')}
       g+=`<text x="${cx}" y="${ty}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${esc(sgn(a,0))}</text>`;
       if(W>=480||i%2===(rows.length-1)%2)g+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${esc(r.wk)}週</text>`});
     el.innerHTML=`<svg role="img" aria-label="${esc(st.title)}の結果と予想" style="color:var(--ink)">${g}</svg>`};
@@ -858,9 +883,12 @@ function dataView(){
   const hasLv=x=>(x.rows||[]).some(r=>r.lv);
   return `<h1>在庫・需給データ</h1><p class="lead">米国の天然ガス・原油の週間在庫と市場予想、EIA・IEAのエネルギー見通し、砂糖の生産速報と需給見通し。<span class="num">${esc(data.updated)}</span>更新。</p>
   ${st.map(x=>`<section class="box top" data-k="${esc(x.id)}" style="--c:${hueCss(x.hue)}"><h2>${esc(x.title)}</h2>${oneBox(tOne('data',x.id))}<p class="note">${esc(x.note)}</p><span class="nx">${esc(x.next)}</span>
+    ${(()=>{const r=(x.rows||[]).slice(-1)[0];if(!r)return '';const df=Math.round((r.a-r.f)*10)/10,u=String(x.unit||'');
+      const j=df<0?`在庫は予想より<b>${esc(String(Math.abs(df)).replace(/\B(?=(\d{3})+(?!\d))/g,','))}${esc(u)}少なかった</b><span class="ar">→</span><b class="up">価格の支え</b>`:df>0?`在庫は予想より<b>${esc(String(df).replace(/\B(?=(\d{3})+(?!\d))/g,','))}${esc(u)}多かった</b><span class="ar">→</span><b class="dn">価格の重し</b>`:'ほぼ予想どおり';
+      return `<div class="rf"><span class="rfw">${esc(r.wk)}週（${esc(r.rel)}発表）</span><div class="rfg"><div class="rfa"><small>結果</small><b class="num">${esc(sgn(r.a))}</b></div><div class="rff"><small>予想</small><b class="num">${esc(sgn(r.f))}</b></div></div><p class="rfj">${j}</p><p class="rfu">単位：${esc(u)}。マイナスは在庫の減少</p></div>`})()}
     <div class="leg"><span><i style="background:var(--c)"></i>結果</span><span><i style="background:color-mix(in srgb,var(--c) 30%,var(--line))"></i>予想</span><span>単位：${esc(x.unit)}</span></div>
     <div class="sfig" data-st="${esc(x.id)}"></div>
-    <div class="scroll"><table class="dt num"><thead><tr><th>発表日</th><th>対象週</th><th>結果</th><th>予想</th><th>差</th><th class="hm">前回</th>${hasLv(x)?'<th class="hm">在庫の総量</th>':''}</tr></thead><tbody>${(x.rows||[]).slice().reverse().map(r=>{const df=Math.round((r.a-r.f)*10)/10;return `<tr><td>${esc(r.rel)}</td><td>${esc(r.wk)}</td><td>${esc(sgn(r.a))}</td><td>${esc(sgn(r.f))}</td><td class="${df>0?'up':df<0?'dn':''}">${esc(sgn(df))}</td><td class="hm">${esc(sgn(r.p))}</td>${hasLv(x)?`<td class="hm">${esc(r.lv||'')}</td>`:''}</tr>`}).join('')}</tbody></table></div>
+    <div class="scroll"><table class="dt num"><thead><tr><th>発表日</th><th>対象週</th><th>結果</th><th>予想</th><th>予想比</th><th class="hm">前回</th>${hasLv(x)?'<th class="hm">在庫の総量</th>':''}</tr></thead><tbody>${(x.rows||[]).slice().reverse().map(r=>{const df=Math.round((r.a-r.f)*10)/10;return `<tr><td>${esc(r.rel)}</td><td>${esc(r.wk)}</td><td>${esc(sgn(r.a))}</td><td>${esc(sgn(r.f))}</td><td class="${df>0?'up':df<0?'dn':''}">${esc(sgn(df))}</td><td class="hm">${esc(sgn(r.p))}</td>${hasLv(x)?`<td class="hm">${esc(r.lv||'')}</td>`:''}</tr>`}).join('')}</tbody></table></div>
     <p class="chk">${esc(x.check)}</p><ul class="links">${(x.sources||[]).map(s=>`<li>${A(s.url,s.label)}</li>`).join('')}</ul></section>`).join('')}
   ${ol.length?`<div class="two">${ol.map(o=>`<section class="box top" data-k="${esc(oKey(o))}" style="--c:${hueCss(o.hue)}"><h2>${esc(o.org)}</h2>${oneBox(tOne('data',oKey(o)))}<p class="note">${esc(o.name)}　${esc(o.date)}</p><span class="nx">${esc(o.next)}</span>
     <dl class="pt">${(o.points||[]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${o.chart?hbars(o.chart):''}<ul class="links">${(o.sources||[]).map(s=>`<li>${A(s.url,s.label)}</li>`).join('')}</ul></section>`).join('')}</div>`:''}
@@ -1031,6 +1059,8 @@ async function flLoad(){try{const r=await fetch('flash.json',{cache:'no-store'})
 flLoad();setInterval(flLoad,5*60e3);
 render();
 }
+
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.pgb');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rp';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),550)});
 </script>
 
 </body></html>
