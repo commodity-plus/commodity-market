@@ -9,8 +9,6 @@
 <link rel="canonical" href="https://commodity-plus.github.io/commodity-market/">
 <meta name="claude:search" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載するサイト。日付を選んで銘柄ごとの要約・買い材料・注意・予備知識を読み、新しい材料にはnewの印が付き、前日の日米株・仮想通貨・為替・債券の動きも一言ずつ載る。過去の材料のタブでは、これまでの買い材料を銘柄ごとに検索でき、在庫・需給データでは米国の在庫と予想や EIA・IEA の見通しを表とグラフで、戦争の続報ではイランとロシア・ウクライナの出来事を時系列で見られる。マーケットレポート、相場ニュースレター。">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Libre+Franklin:wght@500;700;800&display=swap">
 <style>
 /* VOICE work: a financial newspaper's morning commodities page
    IDEA the market page of a business daily: dated edition, four commodity columns, sources under every item
@@ -467,6 +465,26 @@ h1.hls{margin-bottom:0!important}
 #pane .pane-in>h1,#pane .pane-in>p.lead,#pane .filt{display:none}
 #pane .two:not(:has(section:not([hidden]))){display:none}
 #pane .two{grid-template-columns:1fr!important}
+/* 読みやすさ：端末の標準の日本語フォントにし、文字を少し小さく・太さを控えめに */
+:root{--jp:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif}
+body,button,input,select,h1,h2,h3,.one p,.accn,.pgb,.flh2,.one .ol,.cols h3,.hl b,.num,.q,.nnw,.latest{font-family:var(--jp)!important}
+body{font-size:15.5px!important;line-height:1.75!important;-webkit-font-smoothing:antialiased;color:#222}
+@media(max-width:600px){body{font-size:15px!important}}
+h1,h2,h3{font-weight:700!important}
+h1.hls{font-weight:700!important}
+.hl .hlt{font-weight:700}
+.one p{font-weight:500!important;font-size:15.5px!important;line-height:1.8!important}
+.one p strong.key{font-weight:700}
+ol.buys b.h{font-weight:700!important;font-size:1em!important}
+ol.buys .bd{font-size:15px!important;line-height:1.8!important}
+.warn li{font-size:14.5px!important}
+.pgb{font-weight:700!important;font-size:clamp(15px,1.8vw,19px)!important}
+.cmh h2{font-weight:700!important}
+b.n{color:inherit!important;background:none!important;font-weight:700!important}
+strong.key{background:linear-gradient(transparent 70%,#fff1a8 70%)!important;font-weight:700!important}
+.gl{border-bottom:1px dotted #bbb!important}
+.lead,.pglead{font-size:15px!important;line-height:1.8!important}
+.fti{font-size:14.5px!important}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
