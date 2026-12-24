@@ -74,22 +74,33 @@ h3.mh{margin:22px 0 4px;font-size:17px}
 .hero{display:none}
 @media(min-width:900px){.ed{position:relative;padding-right:250px}.hero{display:grid;grid-template-columns:repeat(2,92px);gap:12px 18px;position:absolute;right:10px;top:4px}.hero svg:nth-child(2n){transform:translateY(22px)}}
 .edmeta{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:6px}
-/* 号の見出しのイラスト背景（砂糖・天然ガス・原油・金。img/ のSVG） */
-.ed{position:relative;color:#fff;border:0;border-radius:14px;padding:22px 20px 20px;margin:4px 0 14px;overflow:hidden;background:#1d2530;isolation:isolate}
-.ed>.ph{position:absolute;inset:0;z-index:-1;display:grid;grid-template-columns:repeat(4,1fr)}
-.ed>.ph i{background:#2a3340 center/cover no-repeat}
-.ed>.ph i:nth-child(1){background-image:url("img/hero-sugar.svg")}
-.ed>.ph i:nth-child(2){background-image:url("img/hero-gas.svg")}
-.ed>.ph i:nth-child(3){background-image:url("img/hero-oil.svg")}
-.ed>.ph i:nth-child(4){background-image:url("img/hero-gold.svg")}
-.ed>.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,28,.50),rgba(10,16,28,.72))}
-@media(max-width:700px){.ed>.ph{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.ed{padding:18px 16px}}
-.ed h1{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-.ed .lead{color:rgba(255,255,255,.93);text-shadow:0 1px 2px rgba(0,0,0,.4)}
-.ed .edmeta{color:rgba(255,255,255,.85)}
-.ed .gl{color:inherit}
-.ed .hero{display:none!important}
-@media(min-width:900px){.ed{padding:34px 36px 30px}}
+/* 号の見出し：4銘柄の色の帯と「相場の天気」ボード（晴れ＝上昇、雨＝下落、くもり＝横ばい） */
+.ed{position:relative;background:var(--card);color:var(--ink);border-radius:16px;padding:26px 20px 18px;margin:4px 0 14px;overflow:hidden}
+.ed::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--sugar) 0 25%,var(--gas) 25% 50%,var(--oil) 50% 75%,var(--gold) 75%)}
+.ed .edmeta{color:var(--mute)}
+@media(min-width:900px){.ed{padding:34px 36px 26px}}
+.wxb{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:14px}
+.wxb h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:15px;margin:0 0 10px}
+.wxb h2 small{font-weight:500;font-size:12px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:2px;padding:12px 8px 10px;border-radius:14px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--c) 7%,var(--card));color:var(--ink);text-decoration:none;line-height:1.35;transition:transform .15s ease,box-shadow .15s ease;animation:wxpop .5s both;animation-delay:calc(var(--i,0)*90ms)}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);box-shadow:0 8px 18px rgb(0 0 0/.13)}
+.tile .tn{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px}
+.tile .wxs{width:58px;height:58px;margin:2px 0}
+.tile .wxl{font-weight:800;font-size:15px}
+.tile small{font-size:12px;color:var(--mute)}
+.tile.wu{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}.tile.wu .wxl{color:var(--red)}
+.tile.wd{border-color:color-mix(in srgb,#1f5fa8 40%,var(--line))}.tile.wd .wxl{color:light-dark(#1f5fa8,#7db4ee)}
+.tile.wn .wxl{color:var(--mute)}
+.wxs .ray{transform-origin:24px 24px;animation:wxspin 14s linear infinite}
+.wxs .drop{animation:wxdrop 1.4s ease-in infinite}.wxs .drop:nth-child(2){animation-delay:.45s}.wxs .drop:nth-child(3){animation-delay:.9s}
+.wxs .cl{animation:wxfloat 4s ease-in-out infinite}
+@keyframes wxpop{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes wxspin{to{transform:rotate(360deg)}}
+@keyframes wxdrop{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes wxfloat{50%{transform:translateX(2px)}}
+@media(prefers-reduced-motion:reduce){.tile,.wxs .ray,.wxs .drop,.wxs .cl{animation:none}}
 .latest{background:var(--red);color:var(--card);font-weight:700;font-size:12px;border-radius:4px;padding:1px 8px}
 .chips{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,52px));z-index:10;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -557,7 +568,7 @@ function daily(){
     <div id="ares">${AL.map(x=>isM(x)?`<button class="row" data-open="m:${esc(mkey(x))}" aria-current="${'m:'+mkey(x)===cur}"><span class="d">${mLong(mkey(x))}のまとめ</span><span class="t">${esc(x.title||'')}</span></button>`:`<button class="row" data-open="${esc(x.id)}" aria-current="${x.id===cur}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')||'<div class="empty">該当する号はない</div>'}</div></section>`;
 }
 function dayBody(p,latest){const items=p.items||[];
-  return `<div class="ed"><div class="ph" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero" aria-hidden="true">${['砂糖','天然ガス','原油','金'].map(n=>ico(n,92)).join('')}</div><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div><h1>${esc(p.title)}</h1>${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}</div>
+  return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div><h1>${esc(p.title)}</h1>${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}${wxBoard(items,'きょうの相場の天気')}</div>
   <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`).join('')}</div>
   ${(p.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${p.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
   <nav class="chips" aria-label="銘柄へ移動">${items.map(x=>`<a href="#" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,22)}${esc(x.name)}</a>`).join('')}</nav>
@@ -567,7 +578,7 @@ function monthBody(mk){
   const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk),N=[];
   (e?.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name));D.forEach(p=>(p.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name)));
   const it=n=>(e?.items||[]).find(x=>x.name===n)||{name:n};
-  return `<div class="ed"><div class="ph" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero" aria-hidden="true">${['砂糖','天然ガス','原油','金'].map(n=>ico(n,92)).join('')}</div><div class="edmeta"><span class="latest">月のまとめ</span><span>${mLong(mk)}</span></div><h1>${esc(e?.title||mLabel(mk)+'のまとめ')}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}</div>
+  return `<div class="ed"><div class="edmeta"><span class="latest">月のまとめ</span><span>${mLong(mk)}</span></div><h1>${esc(e?.title||mLabel(mk)+'のまとめ')}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}${wxBoard(N.map(it),'この月の相場の天気')}</div>
   <div class="pts" aria-label="この月の要点">${N.map(n=>{const x=it(n);return x.one||x.summary?`<a href="#" class="pt" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,48)}<div><b>${esc(n)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`:''}).join('')}</div>
   <nav class="chips" aria-label="銘柄へ移動">${N.map(n=>`<a href="#" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,22)}${esc(n)}</a>`).join('')}</nav>
   ${N.map(n=>monthSec(it(n),D)).join('')}
@@ -607,6 +618,13 @@ function stockDetail(){
     <div id="sres">${(sItem?[sItem]:N).map(n=>{const rs=by(n);if(!rs.length)return '';return `<section class="box top" style="--c:${hue(n)}"><h2 style="color:var(--c);display:flex;align-items:center;gap:10px">${ico(n,40)}${esc(n)} <span class="note num" style="font-size:15px">${rs.length}件</span></h2>${rs.map(e=>`<div class="mt"><b>${fmt(us(e.h||''))}${e.nw&&e.last===latest?NW:''}</b><div class="bd">${fmt(e.t,true)}</div><div class="m2"><span class="k">${e.dates.length}日掲載</span><span>初出 ${md(e.first)}</span>${e.last!==e.first?`<span>最新 ${md(e.last)}</span>`:''}${e.src?`<span>出典 ${linkSrc(e.src,e.refs)}</span>`:''}</div></div>`).join('')}</section>`}).join('')||'<div class="empty">該当する材料はない</div>'}</div>`;
 }
 
+const WXI={sun:'<g class="ray" stroke="#f2a516" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></g><circle cx="24" cy="24" r="9" fill="#f7b928"/>',
+rain:'<g class="cl"><path d="M14 30a7 7 0 0 1 .6-14 10 10 0 0 1 19.2 2.5A6 6 0 0 1 34 30z" fill="#9fb3cb"/></g><g stroke="#2f6fbf" stroke-width="2.6" stroke-linecap="round"><path class="drop" d="M17 34v4"/><path class="drop" d="M24 35v4"/><path class="drop" d="M31 34v4"/></g>',
+cloud:'<g class="cl"><path d="M12 34a8 8 0 0 1 .7-16 11 11 0 0 1 21.5 2.8A6.6 6.6 0 0 1 34.5 34z" fill="#b5b2ac"/></g>',
+na:'<circle cx="24" cy="24" r="14" fill="none" stroke="#b5b2ac" stroke-width="2.5" stroke-dasharray="4 4"/><text x="24" y="29.5" text-anchor="middle" font-size="16" font-weight="800" fill="#9a968f">?</text>'};
+function wxBoard(items,ttl){const L=(items||[]).filter(x=>x&&x.name);if(!L.length)return '';
+  return `<div class="wxb"><h2>${esc(ttl)}<small>晴れ＝値上がり、雨＝値下がり、くもり＝横ばい</small></h2><div class="tiles">${L.map((x,i)=>{const m=x.move||{},k={'上昇':['wu','sun','晴れ','▲ 上昇'],'下落':['wd','rain','雨','▼ 下落'],'横ばい':['wf','cloud','くもり','― 横ばい']}[m.dir]||['wn','na','未確認','値動きは確認中'];
+    return `<a href="#" class="tile ${k[0]}" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)};--i:${i}" aria-label="${esc(x.name)}：${esc(k[2])}（${esc(m.dir||'未確認')}）"><span class="tn">${ico(x.name,24)}${esc(x.name)}</span><svg class="wxs" viewBox="0 0 48 48" aria-hidden="true">${WXI[k[1]]}</svg><span class="wxl">${k[3]}</span>${m.chg?`<small>${esc(m.lbl||'前日比')} ${esc(m.chg)}</small>`:''}</a>`}).join('')}</div></div>`}
 const mvHtml=m=>{if(!m||!m.dir)return '';const k={'上昇':['up','▲'],'下落':['dn','▼'],'横ばい':['fl','―']}[m.dir];if(!k)return '';return `<span class="mv ${k[0]}">${k[1]} ${esc(m.dir)}${m.chg?`<small>${esc(m.lbl||'前日比')} ${esc(m.chg)}</small>`:''}</span>`};
 function stock(){
   if(sQ.trim())return stockDetail();
@@ -746,7 +764,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='gq')return;const q=e.tar
 function kabuView(){
   if(!KB||!Array.isArray(KB.items))return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
   const items=KB.items;
-  return `<div class="ed"><div class="edmeta"><span class="latest">株式</span><span>${fmtDate(KB.date)}</span></div><h1>${esc(KB.title)}</h1>${KB.lead?`<p class="lead">${fmt(KB.lead)}</p>`:''}</div>
+  return `<div class="ed"><div class="edmeta"><span class="latest">株式</span><span>${fmtDate(KB.date)}</span></div><h1>${esc(KB.title)}</h1>${KB.lead?`<p class="lead">${fmt(KB.lead)}</p>`:''}${wxBoard(items,'きょうの株の天気')}</div>
   <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b> ${mvHtml(x.move)}<span>${fmt(x.one,false,'',false)}</span></div></a>`).join('')}</div>
   ${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
   ${items.map(x=>section(x,'kabu')).join('')}
