@@ -659,7 +659,7 @@ function hlBlock(items,title){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b)=
   if(!L.length)return `<h1>${esc(title)}</h1>`;
   return `<h1 class="hls">${L.map(x=>`<a href="#" class="hl" data-jump="c-${esc(x.name)}"><b style="--c:${hue(x.name)}">${esc(x.name)}</b><span class="hlt">${esc(x.hl)}</span>${x.move&&x.move.dir?`<em class="hlm ${({'上昇':'u','下落':'d'})[x.move.dir]||'f'}">${({'上昇':'▲','下落':'▼'})[x.move.dir]||'―'}</em>`:''}</a>`).join('')}</h1>`}
 const accOrd=items=>(items||[]).slice().sort((a,b)=>{const i=HLO.indexOf(a.name),j=HLO.indexOf(b.name);return (i<0?99:i)-(j<0?99:j)});
-function accList(items,pid){return `<div class="accs">${accOrd(items).map(x=>`<details class="acc" style="--c:${hue(x.name)}"><summary class="accb">${ico(x.name,44)}<span class="accn">${esc(x.name)}</span>${mvHtml(x.move)}<span class="acct"><span class="o">材料を見る</span><span class="c">閉じる</span></span></summary>${section(x,pid)}</details>`).join('')}</div>`}
+function accList(items,pid){return `<div class="accs">${accOrd(items).map(x=>`<details class="acc" style="--c:${hue(x.name)}"><summary class="accb">${ico(x.name,44)}<span class="accn">${esc(x.name)}</span><span class="acct"><span class="o">材料を見る</span><span class="c">閉じる</span></span></summary>${section(x,pid)}</details>`).join('')}</div>`}
 function dayBody(p,latest){const items=p.items||[];
   return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div>${hlBlock(items,p.title)}${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}</div>
   ${accList(items,p.id)}
