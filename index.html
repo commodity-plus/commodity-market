@@ -163,18 +163,6 @@ input,select{min-height:46px;border:1.5px solid var(--line);border-radius:10px;b
 .leg{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .sfig{position:relative;height:250px;margin-top:6px}
-.lvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px}
-.lvc{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px}
-.lvc h3{margin:0;font-size:16px;color:var(--c)}.lvc .nx{display:inline-block;margin-top:4px}
-.lvb{display:flex;gap:14px;align-items:center;margin-top:10px}.lvcmp{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
-.lvt{flex:0 0 112px;text-align:center}.lvt b{display:block;font-size:22px;color:var(--c);margin-top:4px}.lvt small{font-size:13px}
-.tk10{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:112px;padding:3px;border:2px solid var(--c);border-radius:4px;background:var(--card)}
-.tk10 i{aspect-ratio:1;background:color-mix(in srgb,var(--c) 10%,var(--line));border-radius:1px}.tk10 i.on{background:var(--c)}
-.lvr{flex:1;min-width:0}.lvv{margin:0;font-size:18px;font-weight:700}.lvcap{margin:2px 0 8px;color:var(--mute);font-size:13px}
-.cr{display:grid;grid-template-columns:4.2em 1fr 6.2em;gap:8px;align-items:center;font-size:13px;margin:4px 0}.cr .k{color:var(--mute)}.cr.now .k,.cr.now .v{font-weight:700;color:var(--ink)}
-.sq20{display:grid;grid-template-columns:repeat(20,1fr);gap:1.5px}.sq20 i{aspect-ratio:1;background:var(--line);border-radius:1px}.sq20 i.on{background:color-mix(in srgb,var(--c) 45%,var(--card))}.cr.now .sq20 i.on{background:var(--c)}
-.cr .v{white-space:nowrap;text-align:right}.per{margin:4px 0 0;font-size:12px;color:var(--mute)}
-.lvx{margin:10px 0 4px;font-size:14.5px}
 .sfig svg{position:absolute;inset:0;width:100%;height:100%}
 .sfig svg text{font:13px "Libre Franklin","Noto Sans JP",sans-serif;fill:var(--mute)}
 table.dt{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
@@ -756,9 +744,9 @@ function accList(items,pid){return `<div class="accs">${accOrd(items).map(x=>`<d
 let PANE=null,CURP=null;
 const PB=[['原油','原油'],['天然ガス','天然ガス'],['日本株','日本株'],['砂糖','砂糖'],['金','金'],['米国株','米国株'],['data','在庫'],['war','戦争'],['cal','今週の重要イベント']];
 const PHUE={'日本株':'#b3261e','米国株':'#0d7a5f','data':'#3d4a5c','war':'#6b3d2e','cal':'#7a5a00'};
-let DSUB='lv',WSUB=null;
+let DSUB=null,WSUB=null;
 function subBar(kind){if(!data)return '';let L=[];
-  if(kind==='data'){L=[...(data.levels?[['lv','在庫量の図']]:[]),...(data.stocks||[]).map(x=>[x.id,(x.name||x.id)+'の在庫']),...(data.outlooks||[]).map(o=>[oKey(o),String(o.org||'').split(/[（(\s]/)[0]+'の見通し']),...(data.sugar?[['sugar','砂糖の需給']]:[])]}
+  if(kind==='data'){L=[...(data.stocks||[]).map(x=>[x.id,(x.name||x.id)+'の在庫']),...(data.outlooks||[]).map(o=>[oKey(o),String(o.org||'').split(/[（(\s]/)[0]+'の見通し']),...(data.sugar?[['sugar','砂糖の需給']]:[])]}
   else L=((data.wars||{}).tracks||[]).map(t=>[t.id,t.name]);
   const cur=kind==='data'?DSUB:WSUB;
   return `<div class="sub" role="group" aria-label="銘柄を選ぶ">${L.map(([k,l])=>`<button data-${kind==='data'?'dsub':'wsub'}="${esc(k)}" aria-pressed="${cur===k}">${esc(l)}</button>`).join('')}</div>${cur?'':'<p class="pghint">見たい銘柄を選んでください。</p>'}`}
@@ -864,20 +852,11 @@ let TONE=null,KB;
 const oneBox=t=>t?`<div class="one tone"><span class="ol">要点</span><p>${fmt(t,true)}</p></div>`:'';
 const tOne=(g,k)=>TONE&&TONE[g]&&typeof TONE[g][k]==='string'?TONE[g][k]:'';
 const oKey=o=>String(o.org||'').split(/[（(\s]/)[0].toLowerCase();
-function lvView(){const L=data&&data.levels;if(!L)return '';
-  const tank=p=>{const n=Math.round(p);let c='';for(let i=0;i<100;i++)c+=`<i class="${i>=100-n?'on':''}"></i>`;return `<div class="tk10" role="img" aria-label="容量の${p}%">${c}</div>`};
-  const bar=(v,mx)=>{const n=Math.max(0,Math.min(20,Math.round(v/mx*20)));let c='';for(let i=0;i<20;i++)c+=`<i class="${i<n?'on':''}"></i>`;return `<span class="sq20">${c}</span>`};
-  return `<section class="box top lvs" data-k="lv" style="--c:var(--ink)"><h2>${esc(L.title)}</h2><p class="note">${esc(L.note)}</p>
-  <div class="lvg">${(L.items||[]).map(x=>`<div class="lvc" style="--c:${hueCss(x.hue)}"><h3>${esc(x.name)}</h3><span class="nx">${esc(x.at)}</span>
-    <div class="lvb">${x.pct!=null?`<div class="lvt">${tank(x.pct)}<b class="num">${esc(String(x.pct))}<small>%</small></b></div>`:''}
-    <div class="lvr"><p class="lvv num">${esc(x.lv)}</p><p class="lvcap">${esc(x.capt)}</p></div></div>
-    <div class="lvcmp">${(x.cmp||[]).map(([k,v,t],i)=>`<div class="cr${i?'':' now'}"><span class="k">${esc(k)}</span>${bar(v,x.max)}<span class="v num">${esc(t)}</span></div>`).join('')}<p class="per">${esc(x.per)}</p></div>
-    <p class="lvx">${fmt(x.txt)}</p><p class="src">出典 ${(x.src||[]).map(([l,u])=>A(u,l)).join('、')}</p></div>`).join('')}</div></section>`}
 function dataView(){
   if(!data)return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
   const st=data.stocks||[],sg=data.sugar,ol=data.outlooks||[];
   const hasLv=x=>(x.rows||[]).some(r=>r.lv);
-  return `${lvView()}<h1>在庫・需給データ</h1><p class="lead">米国の天然ガス・原油の週間在庫と市場予想、EIA・IEAのエネルギー見通し、砂糖の生産速報と需給見通し。<span class="num">${esc(data.updated)}</span>更新。</p>
+  return `<h1>在庫・需給データ</h1><p class="lead">米国の天然ガス・原油の週間在庫と市場予想、EIA・IEAのエネルギー見通し、砂糖の生産速報と需給見通し。<span class="num">${esc(data.updated)}</span>更新。</p>
   ${st.map(x=>`<section class="box top" data-k="${esc(x.id)}" style="--c:${hueCss(x.hue)}"><h2>${esc(x.title)}</h2>${oneBox(tOne('data',x.id))}<p class="note">${esc(x.note)}</p><span class="nx">${esc(x.next)}</span>
     <div class="leg"><span><i style="background:var(--c)"></i>結果</span><span><i style="background:color-mix(in srgb,var(--c) 30%,var(--line))"></i>予想</span><span>単位：${esc(x.unit)}</span></div>
     <div class="sfig" data-st="${esc(x.id)}"></div>
