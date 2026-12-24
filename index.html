@@ -380,48 +380,6 @@ details.tip{border:1.5px dashed color-mix(in srgb,var(--c) 45%,var(--line))}
 details.tip summary{color:var(--c);font-weight:900}
 .evs h2{font-weight:900}
 .evs li .et b{font-weight:900}
-
-/* レポート表示（PDFの「商品市況」と同じ組み方） */
-.rp{background:#fff;border-radius:10px;padding:clamp(18px,3.4vw,40px);margin:4px 0 14px;box-shadow:0 2px 14px rgb(0 0 0/.06);color:#1a1a1a}
-.rphd{border-bottom:3px solid #1f3a5f;padding-bottom:10px;margin-bottom:6px}
-.rpt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;color:#1f3a5f;font:900 clamp(26px,3.6vw,36px)/1.3 "Noto Sans JP",sans-serif;margin:6px 0 4px}
-.rpt span{font-size:.62em;font-weight:800;color:#1f3a5f}
-.rpti{font:800 clamp(17px,2vw,20px)/1.6 "Noto Sans JP",sans-serif;margin:4px 0}
-.rpl{font-size:15px;line-height:1.85;color:#444;margin:4px 0 0}
-.rp .wxb{border-top:0;margin-top:12px;padding-top:4px}
-.rh{color:#1f3a5f;font:900 clamp(18px,2.2vw,21px)/1.4 "Noto Sans JP",sans-serif;border-bottom:2px solid #1f3a5f;padding-bottom:4px;margin:26px 0 10px}
-.rh small{font-size:13px;font-weight:700}
-.rtb{width:100%;border-collapse:collapse;font-size:15px;line-height:1.7}
-.rtb thead th{background:#eef2f7;color:#1f3a5f;font-weight:800;text-align:left;padding:7px 10px;border-bottom:1.5px solid #9fb0c6}
-.rtb td,.rtb tbody th{padding:9px 10px;border-bottom:1px solid #d9dee6;vertical-align:top;text-align:left}
-.rtb tbody th{white-space:nowrap;font-weight:900}
-.rsum tbody th a{text-decoration:none;font-size:16px}
-.rmk tbody th{color:#1f3a5f}
-.rcal td:first-child{white-space:nowrap;font-weight:700}
-.rcal tr.hi td{font-weight:800;background:#fbfcfe}
-.rcal tr.hi td:last-child,.rcal tr.hi td:nth-child(3){font-weight:500}
-.rnext{font-size:14px;color:#555;margin:8px 0 0}
-.rsec{scroll-margin-top:120px;margin-top:22px}
-.rh3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#1f3a5f;font:900 clamp(17px,2vw,19px)/1.4 "Noto Sans JP",sans-serif;border-bottom:1.5px solid #1f3a5f;padding-bottom:4px;margin:0 0 8px}
-.rh3 .mv{margin:0;font-size:13px}
-.rl{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-.rl>li{position:relative;padding-left:1em;font-size:15.5px;line-height:1.8}
-.rl>li::before{content:"・";position:absolute;left:0}
-.rl>li.rw{padding-left:0}.rl>li.rw::before{content:none}
-.rwl{color:#c62828;font-weight:900;margin-right:6px}
-.rbh{font-weight:900}
-.rk{font-weight:700;color:#555}
-.rs{font-size:12.5px;color:#777}
-.rs a{color:#5a6f8c;text-decoration:underline;text-decoration-color:#c5d0de}
-.rnw{color:#d32f2f;font:900 13px/1 "Libre Franklin",sans-serif}
-.rp strong.key{color:#d32f2f;background:none;font-weight:900}
-.rp b.n{color:inherit;background:none;font-weight:inherit;padding:0}
-.rp strong.key b.n{font-weight:900}
-.rtip{margin:10px 0 0;font-size:14px;line-height:1.8;background:#f5f7fa;border-left:3px solid #9fb0c6;padding:8px 12px;color:#333}
-.rtip b{display:block;color:#1f3a5f;font-size:13px}
-.rl .exb{display:inline-flex;margin:4px 0 0 4px;vertical-align:middle}
-.rp .chips{margin-top:18px;background:#fff}
-@media(max-width:600px){.rtb{font-size:14px}.rsum thead{display:none}.rsum tr,.rmk tr{display:block;border-bottom:1px solid #d9dee6;padding:6px 0}.rtb.rsum tbody th,.rtb.rsum td,.rtb.rmk tbody th,.rtb.rmk td{display:block;border:0;padding:2px 4px}.rcal thead{display:none}.rcal tr{display:block;border-bottom:1px solid #d9dee6;padding:6px 0}.rcal td{display:block;border:0;padding:2px 4px}}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -644,27 +602,13 @@ function daily(){
     <div class="tools"><input id="q" type="search" placeholder="見出し・材料で検索" value="${esc(q)}"><select id="fItem" aria-label="銘柄"><option value="">すべての銘柄</option>${names().map(n=>`<option ${n===fItem?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
     <div id="ares">${AL.map(x=>isM(x)?`<button class="row" data-open="m:${esc(mkey(x))}" aria-current="${'m:'+mkey(x)===cur}"><span class="d">${mLong(mkey(x))}のまとめ</span><span class="t">${esc(x.title||'')}</span></button>`:`<button class="row" data-open="${esc(x.id)}" aria-current="${x.id===cur}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')||'<div class="empty">該当する号はない</div>'}</div></section>`;
 }
-/* PDF（商品市況）と同じ組み方のレポート表示：要約の表 → 銘柄別の材料 → イベントの表 */
-const RPL={'砂糖':'ICE粗糖 No.11','天然ガス':'NYMEX Henry Hub','原油':'WTI／ブレント、ドバイも意識','金':'COMEX','日経平均':'東証','米国株':'ダウ・S&P500・ナスダック'};
-const rpSrc=(s,refs)=>s?`<span class="rs">（${linkSrc(s,refs)}）</span>`:'';
-function exPart(pid,x,i){const k=`${pid}|${x.name}|${i}`,pre=(x.ex||[])[i],on=EX.has(k);if(!pre&&!sample)return '';
-  return `<button class="exb${pre?' pre':''}" data-ex="${esc(k)}" aria-expanded="${on}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v14H3zM7 13l3-3 3 2 4-5M8 21h8M12 17v4"/></svg><span>${on?'図解を閉じる':'図で解説'}</span></button><div class="exw" id="x-${hsh(k)}">${exHtml(k)}</div>`}
-function rpSec(x,pid,n){
-  const buys=(x.buys||[]).map((r,i)=>{const o=split(r,true);return `<li>${o.cont?'<span class="rk">継続：</span>':''}${o.h?`<b class="rbh">${fmt(us(o.h),false,'',false)}</b>：`:''}${fmt(o.t)}${rpSrc(o.src,x.refs)}${(x.buysNew||[])[i]?' <span class="rnw">new</span>':''}${exPart(pid,x,i)}</li>`}).join('');
-  const warns=(x.warns||[]).map((r,i)=>{const o=split(r,false);return `<li class="rw"><span class="rwl">注意</span>${fmt(o.t)}${rpSrc(o.src,x.refs)}${(x.warnsNew||[])[i]?' <span class="rnw">new</span>':''}</li>`}).join('');
-  return `<section class="rsec" id="c-${esc(x.name)}" style="--c:${hue(x.name)}"><h3 class="rh3">${ico(x.name,28)}<span>${n}. ${esc(x.name)}${RPL[x.name]?`（${esc(RPL[x.name])}）`:''}</span>${mvHtml(x.move)}</h3>
-    <ul class="rl">${buys||'<li>目立った新規の買い材料なし</li>'}${warns}</ul>${x.tip?`<p class="rtip"><b>予備知識</b>${fmt(x.tip)}</p>`:''}</section>`}
-function rpCal(o){const c=Array.isArray(o.cal)?o.cal.filter(e=>e&&e.what):[];if(!c.length&&!o.next)return '';
-  return `<h2 class="rh">今週の関連イベント <small>※★は特に重要</small></h2>${c.length?`<div class="scroll"><table class="rtb rcal"><thead><tr><th>日時（JST）</th><th>イベント（予想・前回）</th><th>関連</th><th>見方</th></tr></thead><tbody>${c.map(e=>`<tr class="${e.hi?'hi':''}"><td>${e.hi?'★':''}${esc(e.when||'')}</td><td>${fmt(us(e.what),false)}</td><td>${esc(e.rel||'')}</td><td>${fmt(e.view||'',false)}</td></tr>`).join('')}</tbody></table></div>`:''}${o.next?`<p class="rnext"><b>翌週以降</b> ${fmt(o.next,false)}</p>`:''}`}
-function rpPage(o,opt){const items=o.items||[];
-  return `<article class="rp"><div class="rphd"><div class="edmeta">${opt.badge?`<span class="latest">${esc(opt.badge)}</span>`:''}</div><h1 class="rpt">${esc(opt.name)}<span>${fmtDate(o.date)}</span></h1><p class="rpti">${esc(o.title||'')}</p>${o.lead?`<p class="rpl">${fmt(o.lead)}</p>`:''}</div>
-  ${wxBoard(items,opt.wx)}
-  <h2 class="rh">買い材料の要約</h2><div class="scroll"><table class="rtb rsum"><thead><tr><th>銘柄</th><th>買い材料の要約</th></tr></thead><tbody>${items.map(x=>`<tr><th><a href="#" data-jump="c-${esc(x.name)}" style="color:${hue(x.name)}">${esc(x.name)}</a></th><td>${fmt(x.one||x.summary||'',false)}</td></tr>`).join('')}</tbody></table></div>
-  ${(o.markets||[]).length?`<h2 class="rh">前日の市場</h2><div class="scroll"><table class="rtb rmk"><tbody>${o.markets.map(m=>`<tr><th>${esc(m.k)}</th><td>${esc(m.t)}${m.src?`<span class="rs">（${A(m.url,m.src)}）</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:''}
+function dayBody(p,latest){const items=p.items||[];
+  return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div><h1>${esc(p.title)}</h1>${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}${wxBoard(items,'きょうの相場の天気')}</div>
+  <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`).join('')}</div>
+  ${(p.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${p.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
   <nav class="chips" aria-label="銘柄へ移動">${items.map(x=>`<a href="#" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,22)}${esc(x.name)}</a>`).join('')}</nav>
-  <h2 class="rh">銘柄別の買い材料</h2>${items.map((x,i)=>rpSec(x,opt.pid,i+1)).join('')}
-  ${rpCal(o)}</article>`}
-function dayBody(p,latest){return rpPage(p,{name:'商品市況',badge:latest?'最新号':'',wx:'きょうの相場の天気',pid:p.id})}
+  ${items.map(x=>section(x,p.id)).join('')}
+  ${calHtml(p)}`}
 function monthBody(mk){
   const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk),N=[];
   (e?.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name));D.forEach(p=>(p.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name)));
@@ -854,7 +798,12 @@ document.addEventListener('input',e=>{if(e.target.id!=='gq')return;const q=e.tar
   document.querySelectorAll('.gi').forEach(d=>{const h=!q||d.dataset.k.includes(q);d.hidden=!h;if(h)n++});$('gc').textContent=n+'語'});
 function kabuView(){
   if(!KB||!Array.isArray(KB.items))return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
-  return rpPage(KB,{name:'株式市況',badge:'株式',wx:'きょうの株の天気',pid:'kabu'});
+  const items=KB.items;
+  return `<div class="ed"><div class="edmeta"><span class="latest">株式</span><span>${fmtDate(KB.date)}</span></div><h1>${esc(KB.title)}</h1>${KB.lead?`<p class="lead">${fmt(KB.lead)}</p>`:''}${wxBoard(items,'きょうの株の天気')}</div>
+  <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b> ${mvHtml(x.move)}<span>${fmt(x.one,false,'',false)}</span></div></a>`).join('')}</div>
+  ${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
+  ${items.map(x=>section(x,'kabu')).join('')}
+  ${calHtml(KB)}`;
 }
 const viewName=()=>({'#kabu':'kabu','#stock':'stock','#data':'data','#war':'war','#gloss':'gloss'})[location.hash]||'daily';
 function render(keepFocus){
