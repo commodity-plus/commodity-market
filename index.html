@@ -335,6 +335,14 @@ ol.buys>li{padding-left:30px}
 .mv.fl{color:#555;background:#eceae6}
 .otx>.mv{display:flex;width:fit-content}
 .flash{background:var(--card);border-bottom:1px solid var(--line)}
+.qs .qsl{margin:0 0 10px;color:var(--mute);font-size:13.5px}
+.qch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.qch button{padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:13.5px;cursor:pointer}.qch button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qc{background:var(--paper);border-radius:14px;padding:12px 14px;margin:0 0 12px;border-left:6px solid var(--c)}
+.qc .qt{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}.qc .qg{background:var(--c);color:#fff;border-radius:6px;padding:2px 8px;font-weight:800}
+.qc .qcp{margin-left:auto;font-size:12.5px;font-weight:800;border:1.5px solid var(--c);color:var(--c);background:var(--card);border-radius:8px;padding:4px 10px;cursor:pointer}
+.qc .qq{font-size:17px;font-weight:700;line-height:1.65;margin:8px 0 6px}
+.qc .qw{margin:0;font-size:13.5px;line-height:1.5}.qc .qw b{display:block}.qc .qw span{color:var(--mute)}
+.qc .qcond{margin:6px 0 0;font-size:13px;background:#fff6e5;border-radius:8px;padding:6px 8px}.qc .src{display:inline-block;margin-top:8px}
 .fl{display:flex;gap:10px 14px;align-items:flex-start;padding-block:6px}
 .flh{flex:none;font:900 13px/1 "Noto Sans JP",sans-serif;color:var(--card);background:var(--red);padding:6px 9px;border-radius:4px;margin-top:8px;letter-spacing:.06em;white-space:nowrap}
 .fll{list-style:none;margin:0;padding:0;flex:1}
@@ -460,7 +468,7 @@ ol.buys b.h{font-size:1em!important}
 .pglead{background:var(--card);border-radius:12px;padding:12px 16px;margin:0 0 12px;max-width:none}
 .pane>.evs{margin-top:0}
 @media(max-width:600px){.pgb.wide{font-size:13px;padding:8px 4px}}
-.pgb.wide{grid-column:span 3!important}.pgb.full{grid-column:1/-1;min-height:56px;flex-direction:row}
+.pgb.wide{grid-column:span 2!important}.pgb.full{grid-column:1/-1;min-height:56px;flex-direction:row}
 @media(max-width:600px){.pgb.wide,.pgb.full{font-size:15px!important}}
 /* 注目ニュースを詰めて、上の余白を減らす */
 .flh{display:none!important}
@@ -770,8 +778,8 @@ function hlBlock(items,title){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b)=
 const accOrd=items=>(items||[]).slice().sort((a,b)=>{const i=HLO.indexOf(a.name),j=HLO.indexOf(b.name);return (i<0?99:i)-(j<0?99:j)});
 function accList(items,pid){return `<div class="accs">${accOrd(items).map(x=>`<details class="acc" style="--c:${hue(x.name)}"><summary class="accb">${ico(x.name,44)}<span class="accn">${esc(x.name)}</span><span class="acct"><span class="o">材料を見る</span><span class="c">閉じる</span></span></summary>${section(x,pid)}</details>`).join('')}</div>`}
 let PANE=null,CURP=null;
-const PB=[['原油','原油'],['天然ガス','天然ガス'],['日本株','日本株'],['砂糖','砂糖'],['金','金'],['米国株','米国株'],['data','在庫'],['war','戦争'],['cal','今週の重要イベント']];
-const PHUE={'日本株':'#b3261e','米国株':'#0d7a5f','data':'#3d4a5c','war':'#6b3d2e','cal':'#7a5a00'};
+const PB=[['原油','原油'],['天然ガス','天然ガス'],['日本株','日本株'],['砂糖','砂糖'],['金','金'],['米国株','米国株'],['data','在庫'],['war','戦争'],['quotes','強気発言'],['cal','今週の重要イベント']];
+const PHUE={'日本株':'#b3261e','米国株':'#0d7a5f','data':'#3d4a5c','war':'#6b3d2e','quotes':'#c2410c','cal':'#7a5a00'};
 let DSUB=null,WSUB=null;
 function subBar(kind){if(!data)return '';let L=[];
   if(kind==='data'){L=[...(data.stocks||[]).map(x=>[x.id,(x.name||x.id)+'在庫']),...(data.outlooks||[]).map(o=>[oKey(o),String(o.org||'').split(/[（(\s]/)[0]+'見通し']),...(data.sugar?[['sugar','砂糖需給']]:[])]}
@@ -786,12 +794,13 @@ function applySub(){const el=$('pane');if(!el)return;
   if(PANE==='data'&&data)el.querySelectorAll('section[data-k]:not([hidden]) [data-st]').forEach(sv=>{if(sv.childElementCount)return;const x=(data.stocks||[]).find(y=>y.id===sv.dataset.st);if(x)stockFig(sv,x)})}
 function paneHtml(){const p=CURP;if(!PANE||!p)return '';
   if(PANE==='data')return `<div class="pane-in">${data===undefined?'<div class="empty"><b>読み込み中</b>データを取得している</div>':subBar('data')+(DSUB?dataView():'')}</div>`;
+  if(PANE==='quotes')return quotesView();
   if(PANE==='cal')return calHtml(p)||'<div class="empty">今週の予定はまだ入っていません。</div>';
   if(PANE==='war'){if(WSUB)wf=WSUB;return `<div class="pane-in">${data===undefined?'<div class="empty"><b>読み込み中</b>データを取得している</div>':subBar('war')+(WSUB?war():'')}</div>`}
   if(PANE==='日本株'||PANE==='米国株'){if(!KB||!KB.items)return '<div class="empty"><b>読み込み中</b>データを取得している</div>';const x=KB.items.find(y=>y.name===(PANE==='日本株'?'日経平均':'米国株'));
     return x?`${section(x,'kabu')}${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}`:''}
   const x=(p.items||[]).find(y=>y.name===PANE);return x?section(x,p.id):''}
-function paneGrid(lead=''){return `<div class="pg" role="group" aria-label="見たい項目を選ぶ">${PB.map(([k,l])=>{const c=hue(k==='日本株'?'日経平均':k)||PHUE[k]||'#3d4a5c';return `<button class="pgb${k==='data'||k==='war'?' wide':k==='cal'?' full':''}" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${PHUE[k]||c}">${k==='data'||k==='war'||k==='cal'?'':ico(k==='日本株'?'日経平均':k,30)}<span>${esc(l)}</span></button>`}).join('')}</div>${lead}<div id="pane" class="pane">${paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>'}</div>`}
+function paneGrid(lead=''){return `<div class="pg" role="group" aria-label="見たい項目を選ぶ">${PB.map(([k,l])=>{const c=hue(k==='日本株'?'日経平均':k)||PHUE[k]||'#3d4a5c';return `<button class="pgb${k==='data'||k==='war'||k==='quotes'?' wide':k==='cal'?' full':''}" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${PHUE[k]||c}">${k==='data'||k==='war'||k==='quotes'||k==='cal'?'':ico(k==='日本株'?'日経平均':k,30)}<span>${esc(l)}</span></button>`}).join('')}</div>${lead}<div id="pane" class="pane">${paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>'}</div>`}
 function paintPane(scroll){const el=$('pane');if(!el)return;el.innerHTML=paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>';
   document.querySelectorAll('.pgb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===PANE));
   applySub();
@@ -1037,6 +1046,20 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='daysel'){sel=
 
 let filePosts=[],dbPosts=null;
 const merge=()=>{const m=new Map();(dbPosts||[]).forEach(p=>p&&p.id&&m.set(p.id,p));filePosts.forEach(p=>p&&p.id&&m.set(p.id,p));posts=[...m.values()];loaded=true;render()};
+let QT=undefined,QF='all';
+(async()=>{try{const r=await fetch('quotes.json',{cache:'no-store'});const j=r.ok?await r.json():null;QT=Array.isArray(j&&j.items)?j.items:[]}catch(e){QT=[]}if(PANE==='quotes')paintPane()})();
+const QCH=[['all','すべて'],['原油','原油'],['天然ガス','天然ガス'],['砂糖','砂糖'],['金','金'],['株','株（弱気）']];
+function quotesView(){if(QT===undefined)return '<div class="empty"><b>読み込み中</b></div>';
+  const L=QT.filter(x=>x&&x.q&&(QF==='all'||(QF==='株'?/株/.test(x.item):x.item===QF))).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+  const md=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?`${+m[2]}/${+m[3]}`:esc(d)};
+  return `<div class="pane-in qs"><p class="qsl">号に載った発言を新しい順に。銘柄で絞り込み、「コピー」でそのままLINEなどに貼れる。</p>
+  <div class="qch" role="group">${QCH.map(([k,l])=>`<button data-qf="${esc(k)}" aria-pressed="${QF===k}">${esc(l)}</button>`).join('')}</div>
+  ${L.length?L.map(x=>{const c=x.side==='bear'?'#b3261e':(hue(x.item)||'#c2410c');return `<div class="qc" style="--c:${c}"><div class="qt"><span class="qg">${esc(x.item)}${x.side==='bear'?'・弱気':''}</span><span class="num">${md(x.d)}</span><button class="qcp" data-cq="${esc(x.id)}">コピー</button></div><p class="qq">『${esc(x.q)}』</p><p class="qw"><b>${esc(x.who)}</b>${x.org?`<span>${esc(x.org)}</span>`:''}</p>${x.cond?`<p class="qcond">${esc(x.cond)}</p>`:''}<span class="src">出典 ${A(x.url,x.src)}</span></div>`}).join(''):'<div class="empty">この銘柄の発言はまだありません。</div>'}</div>`}
+document.addEventListener('click',async e=>{const f=e.target.closest('[data-qf]');if(f){QF=f.dataset.qf;paintPane(false);return}
+  const b=e.target.closest('[data-cq]');if(!b)return;const x=(QT||[]).find(y=>y.id===b.dataset.cq);if(!x)return;
+  const t=`${x.who}${x.org?`（${x.org}）`:''}は『${x.q}』と述べた。${x.cond?x.cond+'。':''}（出典：${x.src}${x.url?' '+x.url:''}）`;
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(err){try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}
+  b.textContent=ok?'コピーしました':'コピーできません';setTimeout(()=>{b.textContent='コピー'},1600)});
 (async()=>{try{const r=await fetch('kabu.json',{cache:'no-store'});KB=r.ok?await r.json():null}catch(e){KB=null}if(viewName()==='kabu')render()})();
 (async()=>{try{const r=await fetch('data.json',{cache:'no-store'});data=r.ok?await r.json():null}catch(e){data=null}const v=viewName();if(v==='data'||v==='war')render();else if(v==='daily'&&(PANE==='data'||PANE==='war'))paintPane()})();
 (async()=>{try{const r=await fetch('glossary.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const t=j&&j.terms;if(!t||typeof t!=='object')return;let n=0;
@@ -1056,7 +1079,7 @@ const flD=s=>{const d=new Date(s);return isNaN(d)?null:d};
 const flF=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const flT=s=>{const d=flD(s);if(!d)return '';const p=flF.formatToParts(d),g=t=>(p.find(x=>x.type===t)||{}).value||'';return `${g('month')}/${g('day')} ${g('hour')}:${g('minute')}`};
 function flPaint(){const el=$('flash'),ul=$('fll');if(!el||!ul)return;const now=Date.now();
-  const xs=FL.filter(x=>x&&typeof x==='object'&&x.title&&flD(x.t)&&now-flD(x.t)<96*3600e3&&flD(x.t)-now<3600e3).sort((a,b)=>flD(b.t)-flD(a.t)).slice(0,1);
+  const xs=FL.filter(x=>x&&typeof x==='object'&&x.big===true&&x.title&&flD(x.t)&&now-flD(x.t)<96*3600e3&&flD(x.t)-now<3600e3).sort((a,b)=>flD(b.t)-flD(a.t)).slice(0,1);
   if(!xs.length){el.hidden=true;return}
   const open=new Set([...ul.querySelectorAll('details[open]')].map(d=>d.dataset.k));
   const show=xs;

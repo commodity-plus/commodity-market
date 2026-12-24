@@ -1,0 +1,11 @@
+{
+ "note": "号に載った強気の発言（商品）と弱気の発言（株）。毎朝の作業で追加する。サイトの「強気発言」ボタンで表示する。",
+ "items": [
+  {"id":"q20261222-trump-iran","d":"2026-12-22","item":"原油","side":"bull","q":"（イランが）事実上の降伏をしなければ、我々は決定を下すことになる","who":"トランプ米大統領","org":"イスラエルのアイゼンコット首相との会談後に","cond":"同じ場で『差し迫ったものは何も求めていない』とも述べた","src":"12/23 ANI","url":"https://tribuneindia.com/news/abraham-accords/trump-says-decision-on-iran-coming-if-they-dont-virtually-surrender-after-meeting-israel-pm-eisenkot"},
+  {"id":"q20261222-rbc-croft","d":"2026-12-22","item":"原油","side":"bull","q":"目先に出口は見えず、エネルギーへの混乱の影響は2027年の深くまで、さらにその先まで及ぶ可能性がある","who":"ヘリマ・クロフト氏","org":"カナダ最大の銀行グループ傘下の証券会社RBCキャピタル・マーケッツで商品戦略の責任者","cond":"争いが広がった場合のブレントを1バレル120ドルと想定","src":"12/22 オイルプライス","url":"https://oilprice.com/Latest-Energy-News/World-News/RBC-Challenges-2027-Oil-Glut-Forecasts-and-Warns-of-120-Crude.html"},
+  {"id":"q20261222-barclays","d":"2026-12-22","item":"原油","side":"bull","q":"来年のブレントの予想（1バレル88ドル）に対するリスクは上振れ方向に偏っている","who":"バークレイズ","org":"英国の大手銀行","cond":"需要の底堅さや米戦略備蓄の積み戻しが背景","src":"12/22 FXエンパイア","url":"https://www.fxempire.com/forecasts/article/natural-gas-and-oil-forecast-us-oil-reserve-hits-record-low-can-brent-hold-89-28-1654203"},
+  {"id":"q20261217-chopra","d":"2026-12-17","item":"砂糖","side":"bull","q":"すでに開いたこの経路で、約200万〜300万トンが入ってくることを期待している","who":"サンジーブ・チョプラ食料次官","org":"インド政府","cond":"粗糖の無関税輸入（量の制限なし）について。消費2,900万トンに対し『200万トンの不足』とも述べた","src":"12/17 PTI","url":"https://theprint.in/economy/india-to-import-2-3mn-ton-sugar-in-2026-27-to-meet-demand-prices-may-ease-further-food-secy/3129621/"},
+  {"id":"q20261222-trump-chips","d":"2026-12-22","item":"米国株","side":"bear","q":"半導体法はこれらの株を大きく押し下げる可能性がある","who":"トランプ米大統領","org":"米紙ウォール・ストリート・ジャーナルに","cond":"議会で可決された半導体の輸出規制法案について。署名するかは『様子を見る』と答えた","src":"12/23 デブディスコース","url":"https://www.devdiscourse.com/article/international/4024766-trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill"},
+  {"id":"q20261110-boj","d":"2026-11-10","item":"日本株","side":"bear","q":"次の利上げは、過度に慎重にならず、できるときに実施した方がよい","who":"日本銀行の政策委員","org":"10月会合の「主な意見」","cond":"12/23公表の議事要旨でも利上げ継続で一致","src":"11/10 日本銀行","url":"https://www.boj.or.jp/mopo/mpmsche_minu/opinion_2026/opi261030.pdf"}
+ ]
+}
