@@ -807,7 +807,7 @@ function paintPane(scroll){const el=$('pane');if(!el)return;el.innerHTML=paneHtm
   if(scroll&&PANE)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function dayBody(p,latest){const items=p.items||[];CURP=p;
   return `<div class="ed">${hlBlock(items,p.title)}</div>
-  ${paneGrid(p.lead?`<p class="lead pglead">${fmt(p.lead)}</p>`:'')}`}
+  ${paneGrid('')}`}
 function monthBody(mk){
   const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk),N=[];
   (e?.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name));D.forEach(p=>(p.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name)));
