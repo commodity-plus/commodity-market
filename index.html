@@ -486,6 +486,13 @@ strong.key{background:linear-gradient(transparent 70%,#fff1a8 70%)!important;fon
 .lead,.pglead{font-size:15px!important;line-height:1.8!important}
 .fti{font-size:14.5px!important}
 .ar{display:inline-block;color:var(--c,#b3261e);font-weight:900;margin:0 .3em;transform:scale(1.15)}
+/* 材料ごとの日付（出典の日付のうち新しいもの） */
+.dday{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#444;background:#eef0f3;border-radius:6px;padding:2px 8px;margin:0 0 4px}
+.dday.fresh{color:#fff;background:#b3261e}
+.dday small{font-size:11px;font-weight:700;opacity:.9}
+.dday.fresh small{opacity:1}
+ol.buys>li>.dday{display:flex;width:fit-content}
+.warn li>.dday{display:flex;width:fit-content}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -670,9 +677,13 @@ let posts=[],loaded=false,data,sel=null,q='',fItem='',sQ='',sItem='',wf='all';
 const sorted=()=>posts.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));
 const names=()=>{const s=[];posts.forEach(p=>(p.items||[]).forEach(x=>{if(!s.includes(x.name))s.push(x.name)}));return s};
 
-function section(x,pid){
-  const buys=(x.buys||[]).map((r,i)=>{const o=split(r,true),k=`${pid}|${x.name}|${i}`,pre=(x.ex||[])[i];const on=EX.has(k),showB=!!pre||!!sample;return `<li>${o.h?`<b class="h">${o.cont?'<span class="cont">継続</span>':''}${fmt(us(o.h))}${(x.buysNew||[])[i]?NW:''}</b>`:''}<span class="bd">${fmt(o.t,true)}</span>${srcHtml(o.src,x.refs)}${showB?`<button class="exb${pre?' pre':''}" data-ex="${esc(k)}" aria-expanded="${on}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v14H3zM7 13l3-3 3 2 4-5M8 21h8M12 17v4"/></svg><span>${on?'図解を閉じる':'図で解説'}</span></button>`:''}<div class="exw" id="x-${hsh(k)}">${exHtml(k)}</div></li>`}).join('');
-  const warns=(x.warns||[]).map((r,i)=>{const o=split(r,false);return `<li>${fmt(o.t,true,(x.warnsNew||[])[i]?NW:'')}${srcHtml(o.src,x.refs)}</li>`}).join('');
+function srcDay(src,base){const b=ymd(base);if(!b||!src)return '';let best=null;
+  String(src).replace(/(\d{1,2})\/(\d{1,2})/g,(m,mo,d)=>{mo=+mo;d=+d;let y=b.getFullYear();if(mo>b.getMonth()+2)y--;const t=new Date(y,mo-1,d);if(!best||t>best)best=t;return m});
+  if(!best)return '';const diff=Math.round((b-best)/864e5);const rel=diff<=0?'当日':diff===1?'前日':diff<=3?`${diff}日前`:'';
+  return `<span class="dday${diff<=1?' fresh':''}">${best.getMonth()+1}/${best.getDate()}(${WD[best.getDay()]})${rel?`<small>${rel}</small>`:''}</span>`}
+function section(x,pid){const bd=pid==='kabu'?(KB&&KB.date):((posts.find(q=>q.id===pid)||{}).date);
+  const buys=(x.buys||[]).map((r,i)=>{const o=split(r,true),k=`${pid}|${x.name}|${i}`,pre=(x.ex||[])[i];const on=EX.has(k),showB=!!pre||!!sample;return `<li>${srcDay(o.src,bd)}${o.h?`<b class="h">${o.cont?'<span class="cont">継続</span>':''}${fmt(us(o.h))}${(x.buysNew||[])[i]?NW:''}</b>`:''}<span class="bd">${fmt(o.t,true)}</span>${srcHtml(o.src,x.refs)}${showB?`<button class="exb${pre?' pre':''}" data-ex="${esc(k)}" aria-expanded="${on}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v14H3zM7 13l3-3 3 2 4-5M8 21h8M12 17v4"/></svg><span>${on?'図解を閉じる':'図で解説'}</span></button>`:''}<div class="exw" id="x-${hsh(k)}">${exHtml(k)}</div></li>`}).join('');
+  const warns=(x.warns||[]).map((r,i)=>{const o=split(r,false);return `<li>${srcDay(o.src,bd)}${fmt(o.t,true,(x.warnsNew||[])[i]?NW:'')}${srcHtml(o.src,x.refs)}</li>`}).join('');
   return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
     <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
     ${x.one?`<div class="one"><span class="ol">要点</span><p>${fmt(x.one,true)}</p></div>`:''}
