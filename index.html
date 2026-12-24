@@ -416,6 +416,22 @@ ol.buys b.h{font-size:1em!important}
 .hlt{white-space:nowrap;overflow:hidden;display:block;word-break:normal}
 .hl b{width:auto!important;min-width:3.6em;padding:3px 6px!important;margin-top:0!important;font-size:11.5px!important}
 @media(max-width:600px){.ed{padding:18px 14px 14px!important;border-radius:12px}.g{padding-left:12px!important;padding-right:12px!important}h1.hls{font-size:16px!important}.hl{gap:0 6px!important}.hl b{font-size:10.5px!important;min-width:3.4em;padding:3px 4px!important}.hlm{display:none}}
+/* 銘柄の大きなボタン：押すと詳しい材料が開く */
+.accs{display:grid;gap:12px;margin:14px 0 6px}
+.acc{background:var(--card);border-radius:14px;border:2px solid color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 2px 10px rgb(0 0 0/.05);overflow:hidden}
+.accb{list-style:none;display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 18px;cursor:pointer;background:color-mix(in srgb,var(--c) 9%,var(--card));-webkit-tap-highlight-color:transparent}
+.accb::-webkit-details-marker{display:none}
+.accb:hover{background:color-mix(in srgb,var(--c) 15%,var(--card))}
+.accn{font:900 clamp(21px,2.6vw,26px)/1.2 "Noto Sans JP",sans-serif;color:var(--c)}
+.accb .mv{margin:0}
+.acct{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:#fff;background:var(--c);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.acct::after{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.acc[open] .acct::after{transform:rotate(-135deg) translate(-2px,0)}
+.acct .c{display:none}.acc[open] .acct .o{display:none}.acc[open] .acct .c{display:inline}
+.acc[open] .accb{border-bottom:1.5px solid color-mix(in srgb,var(--c) 35%,var(--line))}
+.acc .cm{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.acc .cmh{display:none}
+@media(max-width:600px){.accb{min-height:68px;padding:10px 12px;gap:10px}.accb svg.ic{width:36px;height:36px}.accn{font-size:20px}.acct{padding:6px 10px;font-size:13px}.accb .mv small{display:none}}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -642,11 +658,11 @@ const HLO=['原油','天然ガス','砂糖','金','日経平均','米国株'];
 function hlBlock(items,title){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b)=>HLO.indexOf(a.name)-HLO.indexOf(b.name));
   if(!L.length)return `<h1>${esc(title)}</h1>`;
   return `<h1 class="hls">${L.map(x=>`<a href="#" class="hl" data-jump="c-${esc(x.name)}"><b style="--c:${hue(x.name)}">${esc(x.name)}</b><span class="hlt">${esc(x.hl)}</span>${x.move&&x.move.dir?`<em class="hlm ${({'上昇':'u','下落':'d'})[x.move.dir]||'f'}">${({'上昇':'▲','下落':'▼'})[x.move.dir]||'―'}</em>`:''}</a>`).join('')}</h1>`}
+const accOrd=items=>(items||[]).slice().sort((a,b)=>{const i=HLO.indexOf(a.name),j=HLO.indexOf(b.name);return (i<0?99:i)-(j<0?99:j)});
+function accList(items,pid){return `<div class="accs">${accOrd(items).map(x=>`<details class="acc" style="--c:${hue(x.name)}"><summary class="accb">${ico(x.name,44)}<span class="accn">${esc(x.name)}</span>${mvHtml(x.move)}<span class="acct"><span class="o">材料を見る</span><span class="c">閉じる</span></span></summary>${section(x,pid)}</details>`).join('')}</div>`}
 function dayBody(p,latest){const items=p.items||[];
   return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div>${hlBlock(items,p.title)}${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}</div>
-  <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`).join('')}</div>
-  <nav class="chips" aria-label="銘柄へ移動">${items.map(x=>`<a href="#" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,22)}${esc(x.name)}</a>`).join('')}</nav>
-  ${items.map(x=>section(x,p.id)).join('')}
+  ${accList(items,p.id)}
   ${calHtml(p)}`}
 function monthBody(mk){
   const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk),N=[];
@@ -839,9 +855,8 @@ function kabuView(){
   if(!KB||!Array.isArray(KB.items))return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
   const items=KB.items;
   return `<div class="ed"><div class="edmeta"><span class="latest">株式</span><span>${fmtDate(KB.date)}</span></div>${hlBlock(items,KB.title)}${KB.lead?`<p class="lead">${fmt(KB.lead)}</p>`:''}</div>
-  <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b> ${mvHtml(x.move)}<span>${fmt(x.one,false,'',false)}</span></div></a>`).join('')}</div>
+  ${accList(items,'kabu')}
   ${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
-  ${items.map(x=>section(x,'kabu')).join('')}
   ${calHtml(KB)}`;
 }
 const viewName=()=>({'#kabu':'kabu','#stock':'stock','#data':'data','#war':'war','#gloss':'daily'})[location.hash]||'daily';
@@ -866,7 +881,7 @@ new ResizeObserver(setHH).observe($('hdr'));
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-open],[data-openday],[data-go],[data-jump],[data-wf]');if(!b)return;
-  if(b.dataset.jump){e.preventDefault();$(b.dataset.jump)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  if(b.dataset.jump){e.preventDefault();{const t=$(b.dataset.jump),d=t&&t.closest('details');if(d)d.open=true}$(b.dataset.jump)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   if(b.dataset.wf){wf=b.dataset.wf;render();return}
   if(b.dataset.open){sel=b.dataset.open;render();window.scrollTo(0,0);return}
   if(b.dataset.openday){sel=b.dataset.openday;if(location.hash&&location.hash!=='#')location.hash='';else{render();window.scrollTo(0,0)}return}
