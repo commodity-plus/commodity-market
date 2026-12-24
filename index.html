@@ -510,6 +510,9 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 .dsel label{font-size:13px!important;font-weight:700!important;color:var(--mute)}
 @media(max-width:600px){.dsel label{display:inline!important}.dsel select{font-size:13px!important}}
 .ed{padding-top:14px!important}
+/* 株式は下落要因を先に */
+.cols.dfirst>div:last-child{order:-1}
+@media(min-width:861px){.cols.dfirst{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -706,7 +709,7 @@ function section(x,pid){const bd=pid==='kabu'?(KB&&KB.date):((posts.find(q=>q.id
   return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
     <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
     ${x.one?`<div class="one"><span class="ol">要点</span><p>${fmt(x.one,true)}</p></div>`:''}
-    <div class="cols"><div><h3>上昇要因</h3><ol class="buys">${buys||'<li>目立った新しい上昇要因なし</li>'}</ol></div>
+    <div class="cols${pid==='kabu'?' dfirst':''}"><div><h3>上昇要因</h3><ol class="buys">${buys||'<li>目立った新しい上昇要因なし</li>'}</ol></div>
     <div>${warns?`<div class="warn"><h3>下落要因</h3><ul>${warns}</ul></div>`:''}${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></div></section>`;
 }
 const isM=p=>!!p&&p.kind==='month';
