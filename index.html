@@ -460,6 +460,13 @@ main{padding-top:8px!important}
 .dsel{margin:6px 0 8px!important}
 .ed{margin-top:0!important;padding-top:18px!important;padding-bottom:10px!important;margin-bottom:10px!important}
 h1.hls{margin-bottom:0!important}
+/* 在庫・戦争：銘柄を選んで表示 */
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.sub button{flex:1 1 auto;min-height:46px;padding:6px 14px;border-radius:10px;border:2px solid #3d4a5c;background:var(--card);color:#3d4a5c;font-weight:900;font-size:15px;cursor:pointer}
+.sub button[aria-pressed=true]{background:#3d4a5c;color:#fff}
+#pane .pane-in>h1,#pane .pane-in>p.lead,#pane .filt{display:none}
+#pane .two:not(:has(section:not([hidden]))){display:none}
+#pane .two{grid-template-columns:1fr!important}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -684,17 +691,27 @@ function accList(items,pid){return `<div class="accs">${accOrd(items).map(x=>`<d
 let PANE=null,CURP=null;
 const PB=[['原油','原油'],['天然ガス','天然ガス'],['日本株','日本株'],['砂糖','砂糖'],['金','金'],['米国株','米国株'],['data','在庫'],['war','戦争'],['cal','今週の重要イベント']];
 const PHUE={'日本株':'#b3261e','米国株':'#0d7a5f','data':'#3d4a5c','war':'#6b3d2e','cal':'#7a5a00'};
+let DSUB=null,WSUB=null;
+function subBar(kind){if(!data)return '';let L=[];
+  if(kind==='data'){L=[...(data.stocks||[]).map(x=>[x.id,(x.name||x.id)+'の在庫']),...(data.outlooks||[]).map(o=>[oKey(o),String(o.org||'').split(/[（(\s]/)[0]+'の見通し']),...(data.sugar?[['sugar','砂糖の需給']]:[])]}
+  else L=((data.wars||{}).tracks||[]).map(t=>[t.id,t.name]);
+  const cur=kind==='data'?DSUB:WSUB;
+  return `<div class="sub" role="group" aria-label="銘柄を選ぶ">${L.map(([k,l])=>`<button data-${kind==='data'?'dsub':'wsub'}="${esc(k)}" aria-pressed="${cur===k}">${esc(l)}</button>`).join('')}</div>${cur?'':'<p class="pghint">見たい銘柄を選んでください。</p>'}`}
+function applySub(){const el=$('pane');if(!el)return;
+  if(PANE==='data'&&DSUB)el.querySelectorAll('section[data-k]').forEach(x=>x.hidden=x.dataset.k!==DSUB);
+  if(PANE==='war'&&WSUB)el.querySelectorAll('section[data-k]').forEach(x=>x.hidden=x.dataset.k!==WSUB);
+  if(PANE==='data'&&data)el.querySelectorAll('section[data-k]:not([hidden]) [data-st]').forEach(sv=>{if(sv.childElementCount)return;const x=(data.stocks||[]).find(y=>y.id===sv.dataset.st);if(x)stockFig(sv,x)})}
 function paneHtml(){const p=CURP;if(!PANE||!p)return '';
-  if(PANE==='data')return `<div class="pane-in">${data===undefined?'<div class="empty"><b>読み込み中</b>データを取得している</div>':dataView()}</div>`;
+  if(PANE==='data')return `<div class="pane-in">${data===undefined?'<div class="empty"><b>読み込み中</b>データを取得している</div>':subBar('data')+(DSUB?dataView():'')}</div>`;
   if(PANE==='cal')return calHtml(p)||'<div class="empty">今週の予定はまだ入っていません。</div>';
-  if(PANE==='war')return `<div class="pane-in">${data===undefined?'<div class="empty"><b>読み込み中</b>データを取得している</div>':war()}</div>`;
+  if(PANE==='war'){if(WSUB)wf=WSUB;return `<div class="pane-in">${data===undefined?'<div class="empty"><b>読み込み中</b>データを取得している</div>':subBar('war')+(WSUB?war():'')}</div>`}
   if(PANE==='日本株'||PANE==='米国株'){if(!KB||!KB.items)return '<div class="empty"><b>読み込み中</b>データを取得している</div>';const x=KB.items.find(y=>y.name===(PANE==='日本株'?'日経平均':'米国株'));
     return x?`${section(x,'kabu')}${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}`:''}
   const x=(p.items||[]).find(y=>y.name===PANE);return x?section(x,p.id):''}
 function paneGrid(lead=''){return `<div class="pg" role="group" aria-label="見たい項目を選ぶ">${PB.map(([k,l])=>{const c=hue(k==='日本株'?'日経平均':k)||PHUE[k]||'#3d4a5c';return `<button class="pgb${k==='data'||k==='war'?' wide':k==='cal'?' full':''}" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${PHUE[k]||c}">${k==='data'||k==='war'||k==='cal'?'':ico(k==='日本株'?'日経平均':k,30)}<span>${esc(l)}</span></button>`}).join('')}</div>${lead}<div id="pane" class="pane">${paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>'}</div>`}
 function paintPane(scroll){const el=$('pane');if(!el)return;el.innerHTML=paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>';
   document.querySelectorAll('.pgb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===PANE));
-  if(PANE==='data'&&data)el.querySelectorAll('[data-st]').forEach(s=>{const x=(data.stocks||[]).find(y=>y.id===s.dataset.st);if(x)stockFig(s,x)});
+  applySub();
   if(scroll&&PANE)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function dayBody(p,latest){const items=p.items||[];CURP=p;
   return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div>${hlBlock(items,p.title)}</div>
@@ -787,14 +804,14 @@ function dataView(){
   const st=data.stocks||[],sg=data.sugar,ol=data.outlooks||[];
   const hasLv=x=>(x.rows||[]).some(r=>r.lv);
   return `<h1>在庫・需給データ</h1><p class="lead">米国の天然ガス・原油の週間在庫と市場予想、EIA・IEAのエネルギー見通し、砂糖の生産速報と需給見通し。<span class="num">${esc(data.updated)}</span>更新。</p>
-  ${st.map(x=>`<section class="box top" style="--c:${hueCss(x.hue)}"><h2>${esc(x.title)}</h2>${oneBox(tOne('data',x.id))}<p class="note">${esc(x.note)}</p><span class="nx">${esc(x.next)}</span>
+  ${st.map(x=>`<section class="box top" data-k="${esc(x.id)}" style="--c:${hueCss(x.hue)}"><h2>${esc(x.title)}</h2>${oneBox(tOne('data',x.id))}<p class="note">${esc(x.note)}</p><span class="nx">${esc(x.next)}</span>
     <div class="leg"><span><i style="background:var(--c)"></i>結果</span><span><i style="background:color-mix(in srgb,var(--c) 30%,var(--line))"></i>予想</span><span>単位：${esc(x.unit)}</span></div>
     <div class="sfig" data-st="${esc(x.id)}"></div>
     <div class="scroll"><table class="dt num"><thead><tr><th>発表日</th><th>対象週</th><th>結果</th><th>予想</th><th>差</th><th class="hm">前回</th>${hasLv(x)?'<th class="hm">在庫の総量</th>':''}</tr></thead><tbody>${(x.rows||[]).slice().reverse().map(r=>{const df=Math.round((r.a-r.f)*10)/10;return `<tr><td>${esc(r.rel)}</td><td>${esc(r.wk)}</td><td>${esc(sgn(r.a))}</td><td>${esc(sgn(r.f))}</td><td class="${df>0?'up':df<0?'dn':''}">${esc(sgn(df))}</td><td class="hm">${esc(sgn(r.p))}</td>${hasLv(x)?`<td class="hm">${esc(r.lv||'')}</td>`:''}</tr>`}).join('')}</tbody></table></div>
     <p class="chk">${esc(x.check)}</p><ul class="links">${(x.sources||[]).map(s=>`<li>${A(s.url,s.label)}</li>`).join('')}</ul></section>`).join('')}
-  ${ol.length?`<div class="two">${ol.map(o=>`<section class="box top" style="--c:${hueCss(o.hue)}"><h2>${esc(o.org)}</h2>${oneBox(tOne('data',oKey(o)))}<p class="note">${esc(o.name)}　${esc(o.date)}</p><span class="nx">${esc(o.next)}</span>
+  ${ol.length?`<div class="two">${ol.map(o=>`<section class="box top" data-k="${esc(oKey(o))}" style="--c:${hueCss(o.hue)}"><h2>${esc(o.org)}</h2>${oneBox(tOne('data',oKey(o)))}<p class="note">${esc(o.name)}　${esc(o.date)}</p><span class="nx">${esc(o.next)}</span>
     <dl class="pt">${(o.points||[]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${o.chart?hbars(o.chart):''}<ul class="links">${(o.sources||[]).map(s=>`<li>${A(s.url,s.label)}</li>`).join('')}</ul></section>`).join('')}</div>`:''}
-  ${sg?`<section class="box top" style="--c:var(--sugar)"><h2>${esc(sg.title)}</h2>${oneBox(tOne('data','sugar'))}<p class="note">${esc(sg.note)}</p>${(sg.rows||[]).map(r=>`<div class="sg"><span class="d num">${esc(r.date)}</span><div><b>${esc(r.who)}：${esc(r.what)}</b><span class="v">${esc(r.val)}</span><span class="c">${esc(r.cmp)}</span><span class="src">出典 ${A(r.url,r.src)}</span></div></div>`).join('')}</section>`:''}`;
+  ${sg?`<section class="box top" data-k="sugar" style="--c:var(--sugar)"><h2>${esc(sg.title)}</h2>${oneBox(tOne('data','sugar'))}<p class="note">${esc(sg.note)}</p>${(sg.rows||[]).map(r=>`<div class="sg"><span class="d num">${esc(r.date)}</span><div><b>${esc(r.who)}：${esc(r.what)}</b><span class="v">${esc(r.val)}</span><span class="c">${esc(r.cmp)}</span><span class="src">出典 ${A(r.url,r.src)}</span></div></div>`).join('')}</section>`:''}`;
 }
 
 function war(){
@@ -804,7 +821,7 @@ function war(){
   all.forEach(e=>{const m=String(e.d).slice(0,7);if(m!==last){last=m;rows+=`<div class="mo">${+m.slice(0,4)}年${+m.slice(5,7)}月</div>`}
     rows+=`<div class="ev" style="--c:${hueCss(e.tk.hue)}"><span class="dd">${esc(e.dl||(+String(e.d).slice(5,7)+'/'+(+String(e.d).slice(8,10))))}</span><span class="dot"></span><div class="tx">${wf==='all'?`<span class="wn">${esc(e.tk.name)}</span>`:''}<span class="tg${e.tag==='緊張緩和'?' ease':''}">${esc(e.tag)}</span>${esc(e.t)}<span class="src">出典 ${A(e.url,e.src)}</span></div></div>`});
   return `<h1>戦争の続報</h1><p class="lead">${esc(W.note)}<span class="num">${esc(data.updated)}</span>更新。</p>
-    <div class="two">${tr.map(t=>`<section class="box top" style="--c:${hueCss(t.hue)}"><h2>${esc(t.name)}の現状</h2>${oneBox(tOne('war',t.id))}<p style="margin:8px 0 0">${esc(t.now)}</p></section>`).join('')}</div>
+    <div class="two">${tr.map(t=>`<section class="box top" data-k="${esc(t.id)}" style="--c:${hueCss(t.hue)}"><h2>${esc(t.name)}の現状</h2>${oneBox(tOne('war',t.id))}<p style="margin:8px 0 0">${esc(t.now)}</p></section>`).join('')}</div>
     <div class="filt" role="group" aria-label="戦争で絞り込み"><button data-wf="all" aria-pressed="${wf==='all'}">両方</button>${tr.map(t=>`<button data-wf="${esc(t.id)}" aria-pressed="${wf===t.id}">${esc(t.name)}</button>`).join('')}</div>
     <div>${rows||'<div class="empty">出来事はまだない</div>'}</div>`;
 }
@@ -903,7 +920,7 @@ function render(keepFocus){
   if((v==='data'||v==='war')&&data===undefined){el.innerHTML='<div class="empty"><b>読み込み中</b>データを取得している</div>';return}
   const ae=document.activeElement,f=keepFocus&&ae&&ae.id,pos=f?ae.selectionStart:0;
   el.innerHTML=v==='kabu'?kabuView():v==='stock'?stock():v==='data'?dataView():v==='war'?war():v==='gloss'?glossView():daily();
-  if(v==='daily'&&PANE==='data'&&data)el.querySelectorAll('#pane [data-st]').forEach(s=>{const x=(data.stocks||[]).find(y=>y.id===s.dataset.st);if(x)stockFig(s,x)});
+  if(v==='daily')applySub();
   if(v==='data')el.querySelectorAll('[data-st]').forEach(s=>{const x=(data.stocks||[]).find(y=>y.id===s.dataset.st);if(x)stockFig(s,x)});
   if(v==='daily'){const d=el.querySelector('.day[aria-current=true]'),box=el.querySelector('.days');if(d&&box){const r=d.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.left<q.left||r.right>q.right)box.scrollLeft+=r.left-q.left-8;else if(d===box.firstElementChild)box.scrollLeft=0}}
   fitHl();
@@ -917,6 +934,7 @@ new ResizeObserver(setHH).observe($('hdr'));
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{
   {const pb=e.target.closest('[data-pane]');if(pb){PANE=PANE===pb.dataset.pane?null:pb.dataset.pane;paintPane(true);return}}
+  {const ds=e.target.closest('[data-dsub]');if(ds){DSUB=ds.dataset.dsub;paintPane(false);return}const ws=e.target.closest('[data-wsub]');if(ws){WSUB=ws.dataset.wsub;paintPane(false);return}}
   const b=e.target.closest('[data-open],[data-openday],[data-go],[data-jump],[data-wf]');if(!b)return;
   if(b.dataset.jump&&viewName()==='daily'&&$('pane')){e.preventDefault();PANE=b.dataset.jump.slice(2);paintPane(true);return}if(b.dataset.jump){e.preventDefault();{const t=$(b.dataset.jump),d=t&&t.closest('details');if(d)d.open=true}$(b.dataset.jump)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   if(b.dataset.wf){wf=b.dataset.wf;render();return}
