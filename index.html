@@ -1063,4 +1063,10 @@ render();
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.pgb');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rp';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),550)});
 </script>
 
+<button id="totop" type="button" aria-label="ページの先頭に戻る"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg><span>上へ</span></button>
+<style>#totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;border-radius:50%;border:0;background:#1f63b0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:800 11px/1 system-ui,sans-serif;box-shadow:0 4px 0 #123d6e,0 6px 16px rgb(0 0 0/.18);cursor:pointer;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+#totop.on{opacity:1;transform:none;pointer-events:auto}#totop:active{transform:translateY(4px);box-shadow:0 0 0 #123d6e,0 2px 6px rgb(0 0 0/.18)}
+@media print{#totop{display:none}}</style>
+<script>(()=>{const b=document.getElementById('totop');const f=()=>b.classList.toggle('on',scrollY>500);addEventListener('scroll',f,{passive:true});f();
+b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))})()</script>
 </body></html>
