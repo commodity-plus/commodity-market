@@ -467,8 +467,9 @@ ol.buys b.h{font-size:1em!important}
 .pglead{background:var(--card);border-radius:12px;padding:12px 16px;margin:0 0 12px;max-width:none}
 .pane>.evs{margin-top:0}
 @media(max-width:600px){.pgb.wide{font-size:13px;padding:8px 4px}}
-.pgb.wide{grid-column:span 2!important}.pgb.full{grid-column:1/-1;min-height:56px;flex-direction:row}
-@media(max-width:600px){.pgb.wide,.pgb.full{font-size:15px!important}}
+.pgb.wide{grid-column:span 2!important}.pgb.full{grid-column:1/-1;min-height:56px;flex-direction:row}.pgb.half{grid-column:span 3!important;min-height:56px;flex-direction:row}
+a.pgb{text-decoration:none}.pgb.lnk span{display:flex;flex-direction:column;align-items:center;line-height:1.2}.pgb.lnk small{font-size:11px;font-weight:700;opacity:.8}
+@media(max-width:600px){.pgb.wide,.pgb.full,.pgb.half{font-size:15px!important}}
 /* 注目ニュースを詰めて、上の余白を減らす */
 .flh{display:none!important}
 .fl{display:block!important;padding-block:2px!important}
@@ -799,7 +800,7 @@ function paneHtml(){const p=CURP;if(!PANE||!p)return '';
   if(PANE==='日本株'||PANE==='米国株'){if(!KB||!KB.items)return '<div class="empty"><b>読み込み中</b>データを取得している</div>';const x=KB.items.find(y=>y.name===(PANE==='日本株'?'日経平均':'米国株'));
     return x?`${section(x,'kabu')}${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}`:''}
   const x=(p.items||[]).find(y=>y.name===PANE);return x?section(x,p.id):''}
-function paneGrid(lead=''){return `<div class="pg" role="group" aria-label="見たい項目を選ぶ">${PB.map(([k,l])=>{const c=hue(k==='日本株'?'日経平均':k)||PHUE[k]||'#3d4a5c';return `<button class="pgb${k==='data'||k==='war'||k==='quotes'?' wide':k==='cal'?' full':''}" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${PHUE[k]||c}">${k==='data'||k==='war'||k==='quotes'||k==='cal'?'':ico(k==='日本株'?'日経平均':k,30)}<span>${esc(l)}</span></button>`}).join('')}</div>${lead}<div id="pane" class="pane">${paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>'}</div>`}
+function paneGrid(lead=''){return `<div class="pg" role="group" aria-label="見たい項目を選ぶ">${PB.map(([k,l])=>{const c=hue(k==='日本株'?'日経平均':k)||PHUE[k]||'#3d4a5c';return `<button class="pgb${k==='data'||k==='war'||k==='quotes'?' wide':k==='cal'?' half':''}" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${PHUE[k]||c}">${k==='data'||k==='war'||k==='quotes'||k==='cal'?'':ico(k==='日本株'?'日経平均':k,30)}<span>${esc(l)}</span></button>`}).join('')}<a class="pgb half lnk" href="https://sekai-kabuka.com/commodity.html" target="_blank" rel="noopener" style="--c:#0b57a4"><span>相場一覧<small>世界の株価 ↗</small></span></a></div>${lead}<div id="pane" class="pane">${paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>'}</div>`}
 function paintPane(scroll){const el=$('pane');if(!el)return;el.innerHTML=paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>';
   document.querySelectorAll('.pgb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===PANE));
   applySub();
