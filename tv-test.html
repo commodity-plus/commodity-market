@@ -27,7 +27,7 @@ h2::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--c
 .tile .fl{font-size:16px;line-height:1}
 .tile .nm{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tile .ex{font-size:10.5px;font-weight:700;color:var(--mute);white-space:nowrap}
-.tile .qb{height:82px;position:relative}
+.tile .qb{min-height:120px;position:relative}
 .tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mute)}
 .tile .tradingview-widget-container{position:relative;z-index:1}
 </style>
@@ -35,17 +35,19 @@ h2::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--c
 <body>
 <header><a href="./">商品市況</a><span>相場一覧の試作</span></header>
 <main>
-<p class="note">試作ページです（本番のサイトには出ていません）。先物は無料の表示では出せないため、ほぼ同じ動きをするCFDの値段です。先物の値段とは少しずれます。</p>
+<p class="note">試作ページです（本番のサイトには出ていません）。大阪取引所の先物（ドバイ原油・金・日経225）と為替以外は、米国の先物が無料の表示では出せないため、ほぼ同じ動きをするCFDの値段です（先物とは少しずれます）。</p>
 <div id="groups"></div>
 </main>
 <script>
 const G=[
  ['為替・商品','#2b2b2b',[
   ['FX_IDC:USDJPY','米ドル／円','為替','🇯🇵'],
+  ['TOCOM:TCL1!','ドバイ原油','大阪','🇯🇵'],
   ['TVC:USOIL','WTI原油','CFD','🇺🇸'],
   ['TVC:UKOIL','ブレント原油','CFD','🇬🇧'],
   ['CAPITALCOM:SUGAR','粗糖','CFD','🇺🇸'],
   ['CAPITALCOM:NATURALGAS','天然ガス','CFD','🇺🇸'],
+  ['TOCOM:TGD1!','金','大阪','🇯🇵'],
   ['TVC:GOLD','金','CFD','🇺🇸'],
   ['FX_IDC:XAUJPY','金 円建て','CFD','🇯🇵'],
   ['TVC:SILVER','銀','CFD','🇺🇸'],
@@ -58,8 +60,7 @@ const G=[
   ['CAPITALCOM:COFFEE','コーヒー','CFD','🇺🇸'],
   ['CAPITALCOM:COCOA','ココア','CFD','🇺🇸']]],
  ['株','#b3261e',[
-  ['PEPPERSTONE:JPN225','日経225','CFD','🇯🇵'],
-  ['CAPITALCOM:J225','日経225 その2','CFD','🇯🇵'],
+  ['OSE:NK2251!','日経225先物','大阪','🇯🇵'],
   ['FOREXCOM:DJI','NYダウ','CFD','🇺🇸'],
   ['FOREXCOM:SPXUSD','S&P500','CFD','🇺🇸'],
   ['FOREXCOM:NSXUSD','ナスダック100','CFD','🇺🇸'],
@@ -71,7 +72,7 @@ function quote(el){el.innerHTML='<div class="ph">読み込み中</div>';
  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';s.async=true;
  s.text=JSON.stringify({symbol:el.dataset.s,width:'100%',isTransparent:true,colorTheme:'light',locale:'ja'});w.appendChild(s);el.appendChild(w)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);quote(e.target)}}),{rootMargin:'400px'});
-document.getElementById('groups').innerHTML=G.map(([t,c,l])=>`<h2 style="--c:${c}">${t}</h2><div class="grid">${l.map(([s,n,x,f])=>`<div class="tile"><div class="hd"><span class="fl">${f}</span><span class="nm">${n}</span>${x?`<span class="ex">${x}</span>`:''}</div><div class="qb" data-s="${s}"></div></div>`).join('')}</div>`).join('');
+document.getElementById('groups').innerHTML=G.map(([t,c,l])=>`<h2 style="--c:${c}">${t}</h2><div class="grid">${l.map(([s,n,x,f])=>`<div class="tile"><div class="qb" data-s="${s}"></div></div>`).join('')}</div>`).join('');
 document.querySelectorAll('.qb').forEach(q=>io.observe(q));
 </script>
 </body>
