@@ -504,6 +504,12 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 .warn .vw .fvl{background:var(--red)}
 .fpre{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#7a1f1a;border-radius:4px;padding:1px 7px;width:fit-content}
 .dday{background:#eef0f3!important;color:#444!important}
+/* 日付のプルダウンを小さく */
+.dsel{margin:6px 0 6px!important}
+.dsel select{font-size:13.5px!important;font-weight:700!important;border:1.5px solid #999!important;border-radius:8px!important;padding:5px 32px 5px 10px!important;min-height:34px;background-size:14px!important;background-position:right 10px center!important;max-width:240px!important;flex:0 1 auto!important}
+.dsel label{font-size:13px!important;font-weight:700!important;color:var(--mute)}
+@media(max-width:600px){.dsel label{display:inline!important}.dsel select{font-size:13px!important}}
+.ed{padding-top:14px!important}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -758,7 +764,7 @@ function paintPane(scroll){const el=$('pane');if(!el)return;el.innerHTML=paneHtm
   applySub();
   if(scroll&&PANE)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function dayBody(p,latest){const items=p.items||[];CURP=p;
-  return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div>${hlBlock(items,p.title)}</div>
+  return `<div class="ed">${hlBlock(items,p.title)}</div>
   ${paneGrid(p.lead?`<p class="lead pglead">${fmt(p.lead)}</p>`:'')}`}
 function monthBody(mk){
   const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk),N=[];
