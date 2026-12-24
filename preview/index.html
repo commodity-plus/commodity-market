@@ -1,0 +1,971 @@
+<!doctype html><html lang="ja"><head><meta name="google-site-verification" content="z3fvlTIZuuJuXRbr1KRZUKB6T6so8Qw3PFXilE_UFN0" /><meta charset=utf8><meta name="robots" content="noindex"><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Commodity Market Daily｜商品市況まとめ</title>
+<meta name="description" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載。銘柄ごとの要約・買い材料・注意点、在庫・需給データ、戦争の続報を掲載。">
+<meta property="og:title" content="Commodity Market Daily｜商品市況まとめ">
+<meta property="og:description" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載。銘柄ごとの要約・買い材料・注意点、在庫・需給データ、戦争の続報を掲載。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://commodity-plus.github.io/commodity-market/">
+<link rel="canonical" href="https://commodity-plus.github.io/commodity-market/">
+<meta name="claude:search" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載するサイト。日付を選んで銘柄ごとの要約・買い材料・注意・予備知識を読み、新しい材料にはnewの印が付き、前日の日米株・仮想通貨・為替・債券の動きも一言ずつ載る。過去の材料のタブでは、これまでの買い材料を銘柄ごとに検索でき、在庫・需給データでは米国の在庫と予想や EIA・IEA の見通しを表とグラフで、戦争の続報ではイランとロシア・ウクライナの出来事を時系列で見られる。マーケットレポート、相場ニュースレター。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Libre+Franklin:wght@500;700;800&display=swap">
+<style>
+/* VOICE work: a financial newspaper's morning commodities page
+   IDEA the market page of a business daily: dated edition, four commodity columns, sources under every item
+   PICTURE each commodity as its own coloured column-head band with the day's summary set large
+   COLOUR white paper, near-black ink, one blue for links and controls; four commodity hues used only on heads and markers
+   TYPE Noto Sans JP 900 for heads, 400/500 for text; Libre Franklin for figures and dates
+   LAYOUT laptop: edition head, then commodity sections with materials left and cautions right; phone: one column, sticky commodity chips */
+:root{color-scheme:light;
+--bg:light-dark(#f2f1ee,#121417);--card:light-dark(#ffffff,#1b1e22);--paper:light-dark(#f4f3f0,#262a30);--ink:light-dark(#141414,#eceae6);--mute:light-dark(#5c5a56,#a8a49d);
+--line:light-dark(#e3e0da,#2f3338);--link:light-dark(#0b57a4,#7db4ee);--red:light-dark(#b3261e,#f08a80);--warn:light-dark(#fbf0ee,#2a1c1b);
+--sugar:light-dark(#9a5b1e,#d9a066);--gas:light-dark(#1f63b0,#6fa8e8);--oil:light-dark(#2b2b2b,#cfcac2);--gold:light-dark(#a07a00,#e0bd4f);--ok:light-dark(#0d7a5f,#5cc7a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+/* light-dark() が使えない古いブラウザ向け */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#f2f1ee;--card:#ffffff;--paper:#f4f3f0;--ink:#141414;--mute:#5c5a56;--line:#e3e0da;--link:#0b57a4;--red:#b3261e;--warn:#fbf0ee;--sugar:#9a5b1e;--gas:#1f63b0;--oil:#2b2b2b;--gold:#a07a00;--ok:#0d7a5f}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+@media(min-width:900px){body{font-size:17px}}
+a{color:var(--link);text-underline-offset:3px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.w{max-width:1120px;margin:0 auto}
+.scroll{overflow-x:auto}
+.num{font-family:"Libre Franklin","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--ink)}
+.hd{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding-block:10px}
+.brand{font:900 20px/1.2 "Noto Sans JP",sans-serif;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav.views{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav.views::-webkit-scrollbar{display:none}
+nav.views a{flex:none;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:700px){.hd{padding-block:8px 0}nav.views{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;margin:0;overflow:visible}.lg{display:none}nav.views a{white-space:normal;word-break:keep-all;text-align:center;font-size:15px;line-height:1.35;padding:8px 2px 10px;display:flex;align-items:center;justify-content:center}}
+main{padding-block:20px 48px}
+h1{font:900 clamp(26px,4.2vw,40px)/1.3 "Noto Sans JP",sans-serif;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font:900 clamp(21px,2.6vw,26px)/1.35 "Noto Sans JP",sans-serif;margin:0}
+h3{font:700 15px/1.4 "Noto Sans JP",sans-serif;margin:0 0 8px;color:var(--mute)}
+.lead{font-size:clamp(16px,1.8vw,18px);line-height:1.85;margin:0;max-width:44em}
+.note{font-size:14px;color:var(--mute);margin:4px 0 0}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:12px;text-align:center;color:var(--mute);margin-block:24px}
+.empty b{display:block;color:var(--ink);font-size:19px}
+.src{display:block;font-size:13px;color:var(--mute);line-height:1.6;margin-top:4px}
+.src a{color:var(--mute);text-decoration-color:var(--line)}
+.src a:hover{color:var(--link)}
+.nw{display:inline-block;background:var(--red);color:var(--card);font:800 11px/1.7 "Libre Franklin",sans-serif;border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:2px;letter-spacing:.02em}
+.cont{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;background:var(--line);margin-right:6px;vertical-align:2px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;min-width:64px;min-height:52px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);text-align:center;cursor:pointer;line-height:1.25}
+.day b{display:block;font:800 16px/1.3 "Libre Franklin",sans-serif}
+.day span{font-size:12px;color:var(--mute)}
+.day[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.day[aria-current=true] span{color:var(--bg)}
+.day.mon{background:color-mix(in srgb,var(--ink) 6%,var(--card));border-style:dashed}
+.day.mon[aria-current=true]{background:var(--ink);border-style:solid}
+.mlb{display:inline-block;font:800 13px/1 "Noto Sans JP",sans-serif;color:var(--c);border:1.5px solid var(--c);border-radius:99px;padding:4px 9px;margin-right:8px;vertical-align:2px}
+.mmv{margin:4px 0 10px}
+.one.tone{margin:10px 0 12px}
+.mmv .mv{margin:0}
+h3.mh{margin:22px 0 4px;font-size:17px}
+.ed{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:6px}
+.hero{display:none}
+@media(min-width:900px){.ed{position:relative;padding-right:250px}.hero{display:grid;grid-template-columns:repeat(2,92px);gap:12px 18px;position:absolute;right:10px;top:4px}.hero svg:nth-child(2n){transform:translateY(22px)}}
+.edmeta{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:6px}
+/* 号の見出し：4銘柄の色の帯と「相場の天気」ボード（晴れ＝上昇、雨＝下落、くもり＝横ばい） */
+.ed{position:relative;background:var(--card);color:var(--ink);border-radius:16px;padding:26px 20px 18px;margin:4px 0 14px;overflow:hidden}
+.ed::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--sugar) 0 25%,var(--gas) 25% 50%,var(--oil) 50% 75%,var(--gold) 75%)}
+.ed .edmeta{color:var(--mute)}
+@media(min-width:900px){.ed{padding:34px 36px 26px}}
+.wxb{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:14px}
+.wxb h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:15px;margin:0 0 10px}
+.wxb h2 small{font-weight:500;font-size:12px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:2px;padding:12px 8px 10px;border-radius:14px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--c) 7%,var(--card));color:var(--ink);text-decoration:none;line-height:1.35;transition:transform .15s ease,box-shadow .15s ease;animation:wxpop .5s both;animation-delay:calc(var(--i,0)*90ms)}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);box-shadow:0 8px 18px rgb(0 0 0/.13)}
+.tile .tn{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px}
+.tile .wxs{width:58px;height:58px;margin:2px 0}
+.tile .wxl{font-weight:800;font-size:15px}
+.tile small{font-size:12px;color:var(--mute)}
+.tile.wu{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}.tile.wu .wxl{color:var(--red)}
+.tile.wd{border-color:color-mix(in srgb,#1f5fa8 40%,var(--line))}.tile.wd .wxl{color:light-dark(#1f5fa8,#7db4ee)}
+.tile.wn .wxl{color:var(--mute)}
+.wxs .ray{transform-origin:24px 24px;animation:wxspin 14s linear infinite}
+.wxs .drop{animation:wxdrop 1.4s ease-in infinite}.wxs .drop:nth-child(2){animation-delay:.45s}.wxs .drop:nth-child(3){animation-delay:.9s}
+.wxs .cl{animation:wxfloat 4s ease-in-out infinite}
+@keyframes wxpop{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes wxspin{to{transform:rotate(360deg)}}
+@keyframes wxdrop{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes wxfloat{50%{transform:translateX(2px)}}
+@media(prefers-reduced-motion:reduce){.tile,.wxs .ray,.wxs .drop,.wxs .cl{animation:none}}
+.latest{background:var(--red);color:var(--card);font-weight:700;font-size:12px;border-radius:4px;padding:1px 8px}
+.chips{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,52px));z-index:10;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{background:var(--card);flex:none;display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;min-height:38px}
+.chips a{padding-left:8px}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+@media(max-width:760px){.pts{grid-template-columns:minmax(0,1fr)}}
+.pt{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:12px;border-left:5px solid var(--c);padding:12px 16px;color:var(--ink);text-decoration:none}
+.pt:hover{box-shadow:0 0 0 1.5px var(--line)}
+.pt>div>b{display:flex;align-items:center;gap:8px;font:800 16px/1.4 "Noto Sans JP",sans-serif;color:var(--c)}
+.pt span{display:block;font-size:15px;line-height:1.7;margin-top:2px}
+.cm{scroll-margin-top:120px;background:var(--card);border-radius:14px;border-top:5px solid var(--c);padding:clamp(16px,3vw,30px);margin-top:16px}
+.cmh{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+svg.ic{flex:none;display:block}
+.cols h3{color:var(--ink);font-size:16px;font-weight:800}.cols .warn h3{color:var(--red)}
+.cmh h2{color:var(--c)}
+.sum{font:700 clamp(17px,2vw,20px)/1.7 "Noto Sans JP",sans-serif;margin:0 0 18px;background:var(--paper);border-radius:10px;padding:12px 16px}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 32px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+ol.buys{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.buys>li{counter-increment:n;position:relative;padding:12px 0 12px 34px;border-top:1px solid var(--line)}
+ol.buys>li:first-child{border-top:0;padding-top:2px}
+ol.buys>li::before{content:counter(n);position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:50%;background:var(--c);color:var(--bg);font:800 13px/24px "Libre Franklin",sans-serif;text-align:center}
+ol.buys>li:first-child::before{top:4px}
+ol.buys b.h{display:block;font-size:1.06em;line-height:1.55;margin-bottom:2px}
+.warn{background:var(--warn);border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:14px}
+.warn h3{color:var(--red)}
+.warn ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.warn li{font-size:15px;line-height:1.75}
+details.tip{background:var(--paper);border:0;border-radius:10px;padding:10px 16px}
+details.tip summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--mute);list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+details.tip summary::-webkit-details-marker{display:none}
+details.tip summary::after{content:"＋";font-weight:400}
+details.tip[open] summary::after{content:"－"}
+details.tip p{margin:8px 0 0;font-size:15px;line-height:1.8}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.mkt{margin:14px 0 6px;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.mkt h3{margin:0 0 4px}
+.mkt dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 14px}
+.mkt dt{font-weight:700;font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
+.mkt dd{margin:0;font-size:15px;line-height:1.7;padding:8px 0;border-top:1px solid var(--line)}
+.mkt dt:first-of-type,.mkt dd:first-of-type{border-top:0}
+.mkt .src{display:inline;margin:0 0 0 4px}
+@media(max-width:600px){.mkt dl{grid-template-columns:minmax(0,1fr)}.mkt dd{border-top:0;padding-top:0}}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.3;cursor:default}
+.arch{margin-top:36px}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:12px 0}
+@media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr)}}
+input,select{min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;width:100%}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px 14px;padding:12px 6px;border-top:1px solid var(--line);width:100%}
+.row:hover,.row[aria-current=true]{background:var(--card)}
+.row:focus-visible{outline:3px solid var(--link)}
+.row .d{font-size:14px;color:var(--mute)}
+.row .t{font-weight:700;line-height:1.55}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border-radius:14px;padding:clamp(14px,2.4vw,24px);margin-top:18px}
+.box.top{border-top:5px solid var(--c)}
+.box h2{margin-bottom:2px}
+.nx{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px;margin:10px 0}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sfig{position:relative;height:250px;margin-top:6px}
+.sfig svg{position:absolute;inset:0;width:100%;height:100%}
+.sfig svg text{font:13px "Libre Franklin","Noto Sans JP",sans-serif;fill:var(--mute)}
+table.dt{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.dt th{font-size:12px;color:var(--mute);text-align:right;font-weight:700;padding:6px 8px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.dt td{text-align:right;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt th:first-child,.dt td:first-child{text-align:left}
+.dt tbody tr:first-child td{font-weight:700}
+.up{color:var(--ok)}.dn{color:var(--red)}
+@media(max-width:600px){.dt{font-size:13px}.dt th,.dt td{padding:6px 5px}.dt .hm{display:none}}
+.chk{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.7}
+.links{margin:8px 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 18px}
+dl.pt{margin:6px 0 0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 14px;font-size:15px;line-height:1.7}
+dl.pt dt{font-weight:700}dl.pt dd{margin:0}
+@media(max-width:600px){dl.pt{grid-template-columns:minmax(0,1fr);gap:0}dl.pt dd{margin-bottom:8px}}
+.bars{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.bars b.t{display:block;font-size:15px}
+.br{display:grid;grid-template-columns:minmax(4.5em,auto) minmax(0,1fr) max-content;gap:10px;align-items:center;padding:4px 0}
+.br .l{font-size:14px;font-weight:700;white-space:nowrap}
+.br .tk{height:14px;background:var(--paper);border-radius:3px;overflow:hidden}
+.br .tk i{display:block;height:100%;border-radius:3px}
+.br .v{font:700 14px/1.2 "Libre Franklin","Noto Sans JP",sans-serif;white-space:nowrap;text-align:right}
+.sg{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.sg:first-of-type{border-top:0}
+.sg .d{font-weight:700;color:var(--mute);font-size:14px}
+.sg .v{display:block;font:800 18px/1.5 "Noto Sans JP",sans-serif;color:var(--sugar)}
+.sg .c{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.sg{grid-template-columns:minmax(0,1fr)}}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filt button{min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mo{font:800 17px/1.3 "Noto Sans JP",sans-serif;margin:22px 0 2px;padding-bottom:6px;border-bottom:1.5px solid var(--ink)}
+.ev{display:grid;grid-template-columns:3.6em 12px minmax(0,1fr);gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev .dd{font:700 15px/1.6 "Libre Franklin",sans-serif;white-space:nowrap}
+.ev .dot{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:8px}
+.ev .tx{line-height:1.75}
+.wn{font-size:12px;font-weight:700;color:var(--c);margin-right:6px}
+.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;border:1.5px solid var(--red);color:var(--red);vertical-align:1px}
+.tg.ease{border-color:var(--ok);color:var(--ok)}
+.mt{padding:14px 0;border-top:1px solid var(--line)}
+.mt:first-of-type{border-top:0}
+.mt b{display:block;line-height:1.55}
+.mt .bd{font-size:15px;line-height:1.75;margin-top:2px}
+.mt .m2{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:6px}
+.mt .k{font-weight:700;color:var(--c)}
+.mt .m2 a{color:var(--mute)}
+.exb{display:none;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:0 12px;border-radius:99px;border:1.5px solid var(--c);background:var(--card);color:var(--c);font-weight:700;font-size:14px;cursor:pointer}
+body.ai .exb{display:inline-flex}
+.exb[aria-expanded=true]{background:var(--c);color:var(--card)}
+.exb2{min-height:32px;padding:0 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:700;cursor:pointer;margin-left:6px}
+.ex{container-type:inline-size;margin-top:10px;background:color-mix(in srgb,var(--c) 7%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));border-radius:12px;padding:14px 16px}
+.ex.ld,.ex.er{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--c);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.exh b{font:800 17px/1.45 "Noto Sans JP",sans-serif}
+.exs{margin:4px 0 12px;font-size:15px;line-height:1.75}
+ol.flow{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+ol.flow li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;align-items:center;padding:0;border:0;background:var(--card);border-radius:10px;padding:10px 12px}
+ol.flow li::before{display:none}
+ol.flow li:not(:last-child)::after{content:"";position:absolute;left:32px;bottom:-18px;width:12px;height:12px;border-right:3px solid var(--c);border-bottom:3px solid var(--c);transform:rotate(45deg)}
+ol.flow .fi{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--c)}
+ol.flow li.last .fi{background:var(--ok);color:var(--card)}
+ol.flow .f-down .fi,ol.flow .fi.f-down,ol.flow .fi.f-alert{color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+ol.flow b{font-size:15px;line-height:1.45;align-self:end}
+ol.flow span:not(.fi){font-size:13.5px;line-height:1.6;color:var(--mute);align-self:start}
+@container (min-width:600px){ol.flow{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px}ol.flow li{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:start;padding:12px 8px}ol.flow .fi{grid-row:auto;margin-bottom:4px}ol.flow b{align-self:auto}ol.flow li:not(:last-child)::after{left:auto;right:-15px;top:28px;bottom:auto;transform:rotate(-45deg)}}
+.exn{margin-top:14px;background:var(--card);border-radius:10px;padding:10px 12px}
+.exn b.t{display:block;font-size:14px}
+dl.ext{margin:12px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:14px;line-height:1.65}
+dl.ext dt{font-weight:800}dl.ext dd{margin:0}
+@container (max-width:420px){dl.ext{grid-template-columns:minmax(0,1fr);gap:0}dl.ext dd{margin-bottom:6px}}
+@container (max-width:460px){.exn .br{grid-template-columns:minmax(0,1fr) max-content;gap:2px 10px}.exn .br .tk{grid-column:1/-1;grid-row:2}}
+.extk{margin-top:12px;border-left:4px solid var(--c);background:var(--card);border-radius:0 10px 10px 0;padding:8px 12px;font-size:15px;line-height:1.7}
+.extk b{display:block;font-size:12.5px;color:var(--c)}
+.exf{margin:10px 0 0;font-size:12.5px;color:var(--mute);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+ol.buys>li .bd{display:block;color:light-dark(#262626,#e6e3de);font-size:16px;line-height:1.85}
+@media(min-width:900px){ol.buys>li .bd{font-size:16.5px}}
+.sn{display:block}.sn+.sn{margin-top:4px}
+ol.buys b.h{font-size:1.12em!important;line-height:1.5!important;margin-bottom:4px!important;letter-spacing:.01em}
+b.n{font-weight:800;color:var(--ink);font-family:"Libre Franklin","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.005em}
+strong.key{font-weight:800;color:var(--red);background:linear-gradient(transparent 62%,light-dark(#ffe38a,#5a4a10) 62%);padding:0 1px}
+strong.key b.n{color:inherit}
+.sum b.n,.pt b.n,.lead b.n{color:inherit;display:inline;font:inherit;font-weight:800}
+.warn li .sn+.sn{margin-top:2px}
+.exb.pre{display:inline-flex}
+.gl{all:unset;cursor:pointer;border-bottom:1.5px dotted color-mix(in srgb,currentColor 55%,transparent);border-radius:2px}
+.gl:hover,.gl[aria-expanded=true]{background:light-dark(#e8f0fb,#1e2c3d);border-bottom-color:var(--link)}
+.gl:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+#glp{position:fixed;z-index:50;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0/.16);padding:10px 14px}
+#glp[hidden]{display:none}
+#glp b{display:block;font-size:15px;color:var(--link)}
+#glp p{margin:2px 0 0;font-size:14.5px;line-height:1.7}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute);padding-block:20px 32px}
+.gq{width:100%;font:inherit;font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-top:10px}
+.gc{color:var(--mute);font-size:14px;margin:8px 0 4px}
+.gls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.gi{background:var(--card);border-radius:12px;padding:12px 16px;border-left:4px solid #c9a227}
+.gi dt{font-weight:800;font-size:17px;color:var(--link)}
+.gi dd{margin:4px 0 0;line-height:1.75}
+.gn{color:var(--mute);font-size:14px;margin-top:14px}
+@media(max-width:700px){.gls{grid-template-columns:minmax(0,1fr)}}
+header{transition:transform .25s ease}
+header.away{transform:translateY(-110%)}
+body:has(header.away) .chips{top:env(safe-area-inset-top,0px)}
+.chips{transition:top .25s ease}
+@media(max-width:480px){
+.brand{font-size:17px}
+.hd{padding-block:6px 0;gap:2px 12px}
+nav.views a{font-size:14px;padding:6px 2px 8px}
+h1{font-size:22px;line-height:1.38}
+.lead{font-size:15.5px;line-height:1.8}
+.pt{grid-template-columns:30px minmax(0,1fr);gap:2px 10px;padding:12px 14px}
+.pt>.ic{width:30px;height:30px}
+.pt>div{display:contents}
+.pt>div>span{grid-column:1/-1}
+.cmh{gap:10px}
+.cmh>.ic{width:44px;height:44px}
+ol.buys>li{padding-left:30px}
+.gl{border-bottom-color:color-mix(in srgb,currentColor 35%,transparent)}
+}
+.one{border:2px solid var(--c);border-radius:12px;padding:12px 16px 10px;margin:0 0 14px;background:color-mix(in srgb,var(--c) 7%,var(--card))}
+.one .ol{display:inline-block;font:800 13px/1 "Noto Sans JP",sans-serif;color:var(--card);background:var(--c);border-radius:999px;padding:5px 10px;margin-bottom:8px}
+.one p{margin:0;font:700 clamp(17px,2vw,19px)/1.8 "Noto Sans JP",sans-serif;color:var(--ink)}
+.one .sn{display:block}
+.evs{background:var(--card);border-radius:14px;border-top:5px solid #555;padding:clamp(16px,3vw,30px);margin-top:16px}
+.evs h2{margin:0 0 10px}
+.evs ul{list-style:none;margin:0;padding:0}
+.evs li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.evs li:first-child{border-top:0}
+.evs .ew{font-weight:800;font-size:15px;line-height:1.6}
+.evs .st{display:inline-block;background:#b3261e;color:#fff;border-radius:6px;font-size:12px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+.evs .et b{font-size:16px;line-height:1.6}
+.evs .er{display:inline-block;margin-left:8px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 9px;vertical-align:1px}
+.evs .et p{margin:4px 0 0;line-height:1.8}
+.evs li.hi{background:color-mix(in srgb,#b3261e 5%,var(--card));margin:0 -12px;padding-inline:12px;border-radius:8px}
+.enx{margin:14px 0 0;color:var(--mute);font-size:14px;line-height:1.8}
+.enx b{margin-right:8px;color:var(--ink)}
+@media(max-width:600px){.evs li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.ones{list-style:none;margin:6px 0 0;padding:0}
+.ones li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ones li:first-child{border-top:0}
+.od{all:unset;cursor:pointer;box-sizing:border-box;width:64px;height:52px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);text-align:center;line-height:1.25;padding-top:6px}
+.od b{display:block;font:800 16px/1.2 "Libre Franklin","Noto Sans JP",sans-serif}
+.od span{font-size:12px;color:var(--mute)}
+.od:hover{border-color:var(--c)}
+.od:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.otx{font-size:16px;line-height:1.85}
+.otx .sn{display:block}
+.osm{display:inline-block;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.mv{display:inline-flex;align-items:baseline;gap:6px;font:800 14px/1 "Noto Sans JP",sans-serif;border-radius:6px;padding:5px 9px;margin:0 0 6px}
+.mv small{font-weight:700;font-size:13px}
+.mv.up{color:#b3261e;background:#fbe9e7}
+.mv.dn{color:#1f5fa8;background:#e6effa}
+.mv.fl{color:#555;background:#eceae6}
+.otx>.mv{display:flex;width:fit-content}
+.flash{background:var(--card);border-bottom:1px solid var(--line)}
+.fl{display:flex;gap:10px 14px;align-items:flex-start;padding-block:6px}
+.flh{flex:none;font:900 13px/1 "Noto Sans JP",sans-serif;color:var(--card);background:var(--red);padding:6px 9px;border-radius:4px;margin-top:8px;letter-spacing:.06em;white-space:nowrap}
+.fll{list-style:none;margin:0;padding:0;flex:1}
+.fll li+li{border-top:1px solid var(--line)}
+.fll summary{cursor:pointer;list-style:none;display:flex;gap:2px 10px;flex-wrap:wrap;align-items:baseline;padding:7px 0;font-size:15px;line-height:1.5}
+.fll summary::-webkit-details-marker{display:none}
+.fll summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.ft{color:var(--red);font-weight:700;font-size:13px;white-space:nowrap}
+.ftag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--mute);white-space:nowrap}
+.fti{font-weight:700;flex:1 1 16em}
+.fll details[open] .fti{color:var(--link)}
+.fb{padding:0 0 10px;font-size:15px;line-height:1.75}.fb p{margin:0 0 4px}
+.fmore{display:block;font-size:13px;color:var(--mute);padding:2px 0 6px}
+@media(max-width:700px){.fl{flex-direction:column;gap:0}.flh{margin-top:8px}}
+@media(max-width:700px){
+nav.views{position:fixed;left:0;right:0;bottom:0;z-index:30;width:auto;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:1.5px solid var(--line);box-shadow:0 -4px 14px rgb(0 0 0/.08);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+nav.views a{border-bottom:0;border-top:3px solid transparent;padding:11px 2px 12px;font-size:14px;min-height:48px}
+nav.views a[aria-current=page]{border-top-color:var(--ink);color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,var(--card))}
+.hd{padding-block:8px}
+body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+header.away{transform:none}
+body:has(header.away) .chips{top:calc(env(safe-area-inset-top,0px) + var(--hh,52px))}
+}
+
+/* 見やすさの強化（太字・色）：材料の見出しを銘柄の色で太く、数字を色付きの太字に、出典を押しやすいタグに */
+.cm{box-shadow:0 1px 0 var(--line),0 6px 18px rgb(0 0 0/.05)}
+.cmh h2{font-size:clamp(24px,3vw,30px);font-weight:900}
+.cols h3{display:inline-block;font-size:15px;font-weight:900;color:#fff;background:var(--c);border-radius:999px;padding:3px 14px;margin:0 0 12px}
+.cols .warn h3{color:#fff;background:var(--red)}
+ol.buys>li{padding-top:14px;padding-bottom:14px}
+ol.buys>li::before{width:28px;height:28px;font-size:15px;line-height:28px;top:15px}
+ol.buys>li:first-child::before{top:3px}
+ol.buys b.h{font-size:1.12em;font-weight:900;color:var(--c);line-height:1.5;margin-bottom:4px}
+ol.buys .bd{font-size:16px;line-height:1.85}
+b.n{font-weight:800;color:light-dark(#0b3d78,#0b3d78);background:linear-gradient(transparent 70%,#dbe8f8 70%);padding:0 1px}
+strong.key b.n{color:inherit;background:none}
+.src{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#3d5a80;background:#eef3fa;border:1px solid #d6e2f2;border-radius:6px;padding:1px 8px;margin-top:6px;line-height:1.6}
+.src::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1'/%3E%3C/svg%3E") center/contain no-repeat}
+.src a{color:var(--link);font-weight:700;text-decoration:underline;text-decoration-color:#b5cbe6}
+.src a:hover{color:#06386b}
+.warn{border-left-width:6px;background:#fdf1ef}
+.warn li{font-size:15.5px;font-weight:500;padding-left:18px;position:relative}
+.warn li::before{content:"!";position:absolute;left:0;top:1px;width:13px;height:13px;margin-top:5px;border-radius:50%;background:var(--red);color:#fff;font:900 10px/13px sans-serif;text-align:center}
+.one{border-width:2.5px;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 14%,transparent)}
+.one p{font-weight:800}
+.pt{box-shadow:0 2px 10px rgb(0 0 0/.05)}
+.pt span{font-size:15.5px}
+.mkt{background:var(--card);border:0;box-shadow:0 2px 10px rgb(0 0 0/.05)}
+.mkt h3{font-weight:900}
+.mkt dt{color:#fff;background:#3d4a5c;border-radius:6px;padding:2px 10px;margin:8px 0;width:fit-content;border-top:0;font-size:14px}
+.mkt dt:first-of-type{margin-top:8px}
+.mkt dt{align-self:start;height:auto;line-height:1.7}
+.mkt dd{border-top:0}
+@media(max-width:600px){.mkt dt{margin-bottom:2px}}
+details.tip{border:1.5px dashed color-mix(in srgb,var(--c) 45%,var(--line))}
+details.tip summary{color:var(--c);font-weight:900}
+.evs h2{font-weight:900}
+.evs li .et b{font-weight:900}
+
+/* ===== ニュースサイト型の見た目（白地・細い罫線・上昇は赤▲、下落は青▼） ===== */
+body{background:#fff!important}
+:root{--bg:#fff;--card:#fff;--paper:#f7f7f5;--line:#e4e4e4;--up:#d6001c;--dn:#0a58ca}
+#hdr{border-bottom:3px solid #222}
+.flash{background:#fafafa;border-bottom:1px solid var(--line)}
+.days{margin-top:10px}.day{border-radius:6px;border-width:1px}
+.tk{display:flex;gap:0;overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin:12px 0 16px;background:#fff;scrollbar-width:none}
+.tk::-webkit-scrollbar{display:none}
+.tkh{flex:none;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;background:#222;color:#fff;font-weight:900;font-size:14px;line-height:1.3}
+.tkh small{font-size:11px;font-weight:500;opacity:.8}
+.tki{flex:1 0 auto;display:flex;flex-direction:column;gap:2px;padding:8px 16px;border-left:1px solid var(--line);color:#222;text-decoration:none;min-width:130px}
+.tki b{font-size:13px;font-weight:700;color:#555}
+.q{font:800 15px/1.3 "Libre Franklin","Noto Sans JP",sans-serif;white-space:nowrap}
+.q.up{color:var(--up)}.q.dn{color:var(--dn)}.q.fl{color:#666}.q.na{color:#999;font-weight:600;font-size:13px}
+.qc{font-size:13px;font-weight:700}
+.nl{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+@media(max-width:980px){.nl{grid-template-columns:minmax(0,1fr)}}
+.nmain{min-width:0}
+.ncat0{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#c8102e;letter-spacing:.04em}
+.nlatest{background:#c8102e;color:#fff;border-radius:3px;padding:0 6px;font-size:11px}
+.nh1{font:900 clamp(24px,3vw,32px)/1.4 "Noto Sans JP",sans-serif;margin:6px 0 6px;color:#111;text-wrap:pretty}
+.ntime{font-size:13px;color:#777;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.npt{background:#f5f7fa;border-left:4px solid #222;padding:12px 18px;margin:0 0 16px}
+.npt h2{font-size:15px;font-weight:900;margin:0 0 6px}
+.npt ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.npt li{position:relative;font-size:15.5px;line-height:1.75;padding-left:1em}
+.npt li::before{content:"・";position:absolute;left:0}
+.npt li a{font-weight:900;text-decoration:none;margin-right:2px}
+.nbody{font-size:16px;line-height:1.85;margin:0 0 10px}
+.nmain .chips{background:#fff;border-bottom:1px solid var(--line);margin-bottom:0}
+.nmain .chips a{border-radius:4px;border-width:1px;font-size:14px;padding:4px 12px;min-height:32px}
+.na-sec{scroll-margin-top:120px;padding:22px 0 8px;border-bottom:1px solid var(--line)}
+.nsh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:10px}
+.ncat{font-size:12px;font-weight:900;color:#fff;background:var(--c);border-radius:3px;padding:2px 8px;align-self:center}
+.nsh h2{font:900 22px/1.4 "Noto Sans JP",sans-serif;margin:0;color:#111}
+.nlead{font:700 16.5px/1.85 "Noto Sans JP",sans-serif;margin:0 0 14px;color:#222}
+.nsub{font-size:15px;font-weight:900;margin:14px 0 6px;color:#222}
+.nsub.nw{color:#b00020}
+.nbuys{margin:0;padding:0 0 0 1.4em;display:grid;gap:12px}
+.nbuys>li{font-size:16px;line-height:1.85;padding-left:2px}
+.nbuys>li::marker{font-weight:900;color:var(--c)}
+.nbuys .nh{display:block;font-size:16.5px;font-weight:900;color:#111}
+.nbuys p,.nwarn p{margin:0}
+.nwarn{margin:0;padding:0 0 0 1.2em;display:grid;gap:8px}
+.nwarn li{font-size:15.5px;line-height:1.8;color:#333}
+.nwarn li::marker{color:#b00020}
+.ns{display:block;font-size:12.5px;color:#888;margin-top:2px}
+.ns a{color:#5b6b80;text-decoration:underline;text-decoration-color:#ccd3dc}
+.nnw{display:inline-block;margin-left:8px;background:#c8102e;color:#fff;font:800 10.5px/1.6 "Libre Franklin",sans-serif;border-radius:3px;padding:0 5px;vertical-align:2px}
+.ncont{display:inline-block;margin-right:6px;background:#eee;color:#555;font-size:11px;font-weight:700;border-radius:3px;padding:0 5px;vertical-align:2px}
+.ntip{margin:14px 0 6px;border:1px solid var(--line);border-radius:4px;padding:8px 14px;background:#fafafa}
+.ntip summary{cursor:pointer;font-weight:800;font-size:14px;color:#333}
+.ntip p{font-size:15px;line-height:1.8;margin:8px 0 0}
+.ndis{font-size:12px;color:#888;margin:18px 0 0;line-height:1.7}
+.nmain strong.key{color:#c8102e;background:none;font-weight:900}
+.nmain b.n,.nside b.n{color:inherit;background:none;padding:0;font-weight:800}
+.nside{position:sticky;top:90px;display:grid;gap:16px}
+@media(max-width:980px){.nside{position:static}}
+.sbx{border-top:3px solid #222}
+.sbx h3{font-size:15px;font-weight:900;margin:8px 0 6px}
+.nmk{margin:0}.nmk dt{font-size:13px;font-weight:900;color:#222;margin-top:8px}.nmk dd{margin:0;font-size:14px;line-height:1.7;color:#333;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.nmk .ns{display:inline}
+.ntb{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.6}
+.ntb th{background:#f2f2f2;font-weight:700;text-align:left;padding:5px 6px;font-size:12px;color:#555}
+.ntb td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:top}
+.ntb .nt{white-space:nowrap;font-weight:700}.ntb .st{color:#c8102e;white-space:nowrap;font-size:11px}
+.ntb small{display:block;color:#666;font-size:12.5px;margin-top:2px}
+.nrel{display:inline-block;margin-left:6px;font-size:11px;color:#555;border:1px solid #ccc;border-radius:3px;padding:0 4px}
+.nnext{font-size:12.5px;color:#666;margin:6px 0 0}
+.nrank{list-style:none;margin:0;padding:0}
+.nrank .row{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 0;cursor:pointer;font-size:14px;line-height:1.55;color:#222}
+.nrank .rn{flex:none;width:22px;font:900 18px/1.2 "Libre Franklin",sans-serif;color:#c8102e}
+.nrank small{display:block;color:#888;font-size:11.5px}
+.nmain .exb{margin-top:6px}
+.ncal{list-style:none;margin:0;padding:0}.ncal li{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px;line-height:1.6}.ncal li.hi{background:#fff7f7}.nct{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:2px}.nct .nt{font-weight:800;color:#222}.nct .st{color:#c8102e;white-space:nowrap}.ncal b{font-weight:800}.ncal small{display:block;color:#555;font-size:13px;margin-top:2px}
+.nside strong.key{background:none;color:#c8102e;font-weight:800}
+</style>
+
+<header class="g" id="hdr"><div class="w hd">
+  <a class="brand" href="#">商品市況まとめ</a>
+  <nav class="views" aria-label="ページ">
+    <a href="#" data-v="daily"><span class="lg">日々の</span>市況</a><a href="#kabu" data-v="kabu">株式</a><a href="#stock" data-v="stock"><span class="lg">過去の</span>材料</a><a href="#data" data-v="data"><span class="lg">在庫・</span>需給<span class="lg">データ</span></a><a href="#war" data-v="war">戦争<span class="lg">の続報</span></a><a href="#gloss" data-v="gloss">用語集</a>
+  </nav>
+</div></header>
+
+<section class="g flash" id="flash" aria-label="注目ニュース" hidden><div class="w fl"><span class="flh">注目ニュース</span><div style="flex:1;width:100%"><ul class="fll" id="fll"></ul></div></div></section>
+
+<main class="g"><div class="w" id="view"><div class="empty"><b>読み込み中</b>記事を取得している</div></div></main>
+
+<footer class="g"><div class="w">砂糖・天然ガス・原油・金と株式の市況のまとめ。投資の勧誘を目的としたものではない。数字と見通しは各号の作成時点のもので、各材料の下に出典と日付を記し、元記事が確認できるものはリンクを付けた。</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD='日月火水木金土';
+const ymd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fmtDate=s=>{const d=ymd(s);return d?`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}）`:esc(s)};
+const md=s=>{const d=ymd(s);return d?`${d.getMonth()+1}/${d.getDate()}`:esc(s)};
+const HUE={'砂糖':'var(--sugar)','天然ガス':'var(--gas)','原油':'var(--oil)','金':'var(--gold)','日経平均':'var(--red)','米国株':'var(--ok)'};
+const hue=n=>HUE[n]||'var(--link)';
+const TINT='color-mix(in srgb,var(--c) 22%,var(--card))',TINT2='color-mix(in srgb,var(--c) 55%,var(--card))';
+const cube=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0 12-7 24 0 12 7Z" fill="var(--card)" stroke="var(--c)" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0 12 7V21L0 14Z" fill="${TINT}" stroke="var(--c)" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 0 12 7V21L24 14Z" fill="${TINT2}" stroke="var(--c)" stroke-width="1.6" stroke-linejoin="round"/></g>`;
+const bar=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M4 0H22L26 11H0Z" fill="var(--c)" stroke="var(--c)" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 3H20" stroke="var(--card)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></g>`;
+const ICON={
+'砂糖':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/>${cube(8,30)}${cube(32,30)}${cube(20,16)}<circle cx="52" cy="16" r="2" fill="var(--c)"/><circle cx="46" cy="10" r="1.4" fill="var(--c)"/><circle cx="56" cy="24" r="1.2" fill="var(--c)"/>`,
+'天然ガス':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/><path d="M32 6C38 16 48 22 48 37C48 48 41 55 32 55S16 48 16 37C16 29 21 24 24 16C27 23 29 25 31 27C31 19 29 13 32 6Z" fill="var(--c)"/><path d="M32 30C37 37 40 40 40 45C40 50 36.5 54 32 54S24 50 24 45C24 40 28 37 32 30Z" fill="var(--card)" opacity=".85"/><rect x="14" y="56" width="36" height="4" rx="2" fill="var(--c)" opacity=".5"/>`,
+'原油':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/><rect x="17" y="10" width="30" height="46" rx="6" fill="var(--c)"/><path d="M17 21H47M17 45H47" stroke="var(--card)" stroke-width="2" opacity=".45"/><path d="M32 25C36 31 39 34 39 38.5C39 42.6 35.9 45.5 32 45.5S25 42.6 25 38.5C25 34 28 31 32 25Z" fill="var(--card)"/><ellipse cx="32" cy="10" rx="15" ry="3" fill="var(--c)"/>`,
+'金':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/>${bar(6,42)}${bar(32,42)}${bar(19,30)}<path d="M48 10l1.6 4.4L54 16l-4.4 1.6L48 22l-1.6-4.4L42 16l4.4-1.6Z" fill="var(--c)"/><path d="M14 18l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1Z" fill="var(--c)" opacity=".7"/>`,
+'日経平均':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/><path d="M18 14V50M32 10V44M46 20V52" stroke="var(--c)" stroke-width="2"/><rect x="13" y="22" width="10" height="18" rx="2" fill="var(--c)"/><rect x="27" y="16" width="10" height="20" rx="2" fill="var(--card)" stroke="var(--c)" stroke-width="2"/><rect x="41" y="28" width="10" height="16" rx="2" fill="var(--c)"/>`,
+'米国株':`<circle cx="32" cy="32" r="30" fill="${TINT}" opacity=".55"/><path d="M10 50H54" stroke="var(--c)" stroke-width="2" opacity=".5"/><path d="M12 42L22 32L30 37L42 22L52 26" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="22" r="3.5" fill="var(--c)"/>`};
+const ico=(n,sz)=>ICON[n]?`<svg class="ic" viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true" style="--c:${hue(n)}">${ICON[n]}</svg>`:'';
+
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
+const A=(u,t)=>safeUrl(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
+const linkSrc=(s,refs)=>String(s||'').split('、').map(p=>A((refs||{})[p.trim()],p)).join('、');
+const srcHtml=(s,refs)=>s?`<span class="src">出典 ${linkSrc(s,refs)}</span>`:'';
+const NW='<span class="nw">new</span>';
+const sgn=(v,d)=>{const n=Number(v);return (n>0?'+':'')+n.toLocaleString('ja-JP',{maximumFractionDigits:d??1})};
+const hueCss=h=>/^(#[0-9a-fA-F]{3,8}|var\(--[a-z]+\)|light-dark\(#[0-9a-fA-F]{3,8},#[0-9a-fA-F]{3,8}\))$/.test(String(h||''))?h:'var(--link)';
+function cut(t){t=String(t||'').trim();let src='';if(t.endsWith('）')){let d=0;for(let i=t.length-1;i>=0;i--){if(t[i]==='）')d++;else if(t[i]==='（'){d--;if(!d){src=t.slice(i+1,-1);t=t.slice(0,i);break}}}}return [t,src]}
+function split(raw,head){let [t,src]=cut(raw);let cont=false;if(t.startsWith('継続：')){cont=true;t=t.slice(3)}let h='';if(head){const k=t.indexOf('：');if(k>0&&k<30){h=t.slice(0,k);t=t.slice(k+1)}}return {t,src,cont,h}}
+
+// ---- 用語の説明（押すと出る） ----
+const GL={
+'期近':'先物のうち、期限（受け渡しの月）がいちばん近い取引。ニュースで言う値段はふつうこれ。',
+'期先':'先物のうち、期限がもっと先の月の取引。',
+'限月':'先物の期限の月のこと。たとえば「3月限」は3月が期限の取引。',
+'逆ざや':'期限の近い先物のほうが、期限の先の先物より値段が高い状態。目先の品物が足りないしるしとされる。',
+'順ざや':'期限の先の先物のほうが値段が高い状態。品物に余裕があるときに多い。',
+'バックワーデーション':'逆ざや（期限の近い先物ほど値段が高い状態）の英語の呼び方。',
+'コンタンゴ':'順ざや（期限の先の先物ほど値段が高い状態）の英語の呼び方。',
+'清算値ベース':'取引所が毎日決める公式の終値で比べた場合、という意味。',
+'清算値':'取引所が毎日決める、その日の公式の終値。',
+'清算':'取引所がその日の公式の終値を決めること。「〇〇で清算」は「終値が〇〇」という意味。',
+'納会':'その先物の期限の月の取引が最後になる日。',
+'受け渡し':'先物の期限に、実際に品物とお金をやり取りすること。',
+'現物':'先物ではなく、実際の品物そのものの取引や値段。',
+'先物':'将来の決まった月に、いま決めた値段で売り買いする約束の取引。',
+'FOB':'積み出し港で船に積むまでの値段。運賃や保険料は入らない。',
+'スポット':'その場ですぐ受け渡しする取引の値段。金では「いまの値段」の意味でよく使う。',
+'地政学プレミアム':'戦争や紛争で供給が止まる心配から、値段に上乗せされている分。',
+'地政学リスク':'戦争や紛争など、国と国の争いが相場に与える危険。',
+'地政学':'国の位置や国どうしの関係が、政治や経済に与える影響のこと。',
+'プレミアム':'ふつうの値段に上乗せされている分。',
+'押し目':'上がっている途中の一時的な下げ。買うよい機会とされる。',
+'買い戻し':'先に売っていた人が、取引を終えるために買うこと。値上がりの勢いになりやすい。',
+'売り方':'値下がりを見込んで、先に売っている人たち。',
+'ショートカバー':'値下がりを見込んで売っていた人の買い戻し。',
+'利益確定':'値上がりして利益が出たところで売り、利益を確保すること。',
+'取り崩し':'在庫が減ること。',
+'積み増し':'在庫や備蓄が増えること。',
+'5年平均':'過去5年の同じ時期の平均。いまが多いか少ないかを見る目安。',
+'緊急備蓄':'国が非常時に備えてためておく石油。',
+'備蓄':'非常時に備えてためておくこと。石油では国が持つ分を指すことが多い。',
+'ETF':'株のように取引所で売り買いできる投資信託。金のETFは金そのものを裏付けに持つ。',
+'中銀':'中央銀行のこと。お金の量や金利を決める国の銀行（日本なら日本銀行）。',
+'中央銀行':'お金の量や金利を決める国の銀行。日本なら日本銀行、米国ならFRB。',
+'人民銀行':'中国の中央銀行。',
+'実質金利':'金利から物価の上がり具合を引いたもの。下がると金に追い風になりやすい。',
+'長期金利':'10年など長い期間お金を借りるときの金利。米国では10年国債の利回りを指す。',
+'米10年債':'米国政府が10年後に返すと約束して借りるお金（国債）。その利回りが米国の長期金利の目安。',
+'利回り':'債券を持っていると得られる利息の割合。ここでは金利とほぼ同じ意味。',
+'金利のつかない':'金は持っていても利息が付かない。そのため金利が上がると不利、下がると有利になる。',
+'FRB':'米国の中央銀行（連邦準備制度理事会）。米国の金利を決める。',
+'FOMC':'米国の金利を決める会合。年8回開かれる。',
+'CPI':'消費者物価指数。暮らしの品物の値段がどれだけ上がったかを示す。',
+'追加利上げ':'すでに上げた金利を、さらに引き上げること。',
+'利上げ':'中央銀行が金利を引き上げること。金には逆風になりやすい。',
+'利下げ':'中央銀行が金利を引き下げること。金には追い風になりやすい。',
+'インフレ':'物の値段が全体に上がり続けること。',
+'OPECプラス':'サウジアラビアやロシアなど、主な産油国の集まり。生産量を話し合って決める。',
+'OPEC':'石油輸出国機構。サウジアラビアなど中東を中心とした産油国の集まり。',
+'IEA':'国際エネルギー機関。世界の石油の需要と供給の見通しを毎月出す。',
+'EIA':'米国エネルギー情報局。米国の原油や天然ガスの在庫を毎週発表する。',
+'USDA':'米国農務省。世界の農産物の需要と供給の見通しを出す。',
+'LNG':'液化天然ガス。冷やして液体にし、船で運べるようにした天然ガス。',
+'LSEG':'ロンドン証券取引所グループ。市場のデータを配信している会社。',
+'WGC':'ワールド・ゴールド・カウンシル。金の需要などを調べて発表する業界団体。',
+'UNICA':'ブラジルのサトウキビ産業協会。ブラジル中南部の砂糖の生産を発表する。',
+'ISMA':'インドの砂糖とバイオエネルギーの製造業者の協会。インドの砂糖の生産を発表する。',
+'ICUMSA45':'精製糖の白さの規格。数字が小さいほど白く、45はいちばん白い等級。',
+'精製糖':'白く精製した砂糖。',
+'粗糖':'精製する前の茶色い砂糖。ニューヨークの砂糖の先物はこれを取引する。',
+'精製マージン':'原油からガソリンなどを作って売ったときのもうけ。',
+'精製':'原料から不純物を取り除くこと。原油ではガソリンや軽油などを作ること。',
+'圧搾':'サトウキビをしぼって汁を取り出すこと。砂糖づくりの最初の工程。',
+'エタノール':'サトウキビなどから作る燃料用のアルコール。ブラジルでは砂糖と原料の取り合いになる。',
+'留出油':'軽油や灯油、暖房用の油のこと。',
+'WTI':'米国の代表的な原油の値段。ニューヨークで取引される。',
+'ブレント':'北海でとれる原油の値段。欧州の代表的な基準。',
+'ドバイ':'中東の代表的な原油の値段。アジア向けの基準になる。',
+'ヘンリーハブ':'米国の天然ガスの値段の基準になる取引地点（ルイジアナ州）。',
+'COMEX':'ニューヨークの金や銀の先物を取引する市場。',
+'NYMEX':'ニューヨークの原油や天然ガスの先物を取引する市場。',
+'ホルムズ海峡':'ペルシャ湾の出口にある海峡。世界の石油のおよそ2割が通る。',
+'湾岸':'ペルシャ湾に面したサウジアラビアなどの産油国のこと。',
+'ドル指数':'主な通貨に対するドルの強さを表す数字。',
+'ドル高':'ドルの値打ちが上がること。ドルで値段が付く商品は割高になり、売られやすい。',
+'ドル安':'ドルの値打ちが下がること。ドルで値段が付く商品は割安になり、買われやすい。',
+'レンジ':'一定の値幅の中で、上がったり下がったりしている状態。',
+'節目':'多くの人が意識する、区切りのよい値段。',
+'寄り付き':'その日の取引が始まったときの値段。',
+'上値':'今より上の値段。「上値が重い」は値上がりしにくいこと。',
+'下値':'今より下の値段。「下値で買いが入る」は下がると買われること。',
+'底堅':'下がりそうで、なかなか下がらないこと。',
+'地合い':'相場全体の流れや雰囲気。',
+'引き合い':'買いたいという問い合わせや注文。',
+'需給':'需要（買いたい量）と供給（売りたい量）のつり合い。',
+'供給過剰':'品物が余っている状態。値下がりの原因になりやすい。',
+'在庫統計':'在庫の量を発表する統計。米国の原油と天然ガスは毎週出る。',
+'暖房需要':'寒さで暖房に使う燃料が増えること。',
+'HDD':'暖房度日。寒さの度合いを表す数字で、大きいほど暖房の燃料が要る。',
+'期末在庫':'その年度の終わりに残る見込みの在庫。',
+'製油所':'原油からガソリンや軽油などを作る工場。',
+'反発':'下がっていた値段が上がること。',
+'反落':'上がっていた値段が下がること。',
+'続伸':'前の日に続いて上がること。',
+'続落':'前の日に続いて下がること。',
+'急伸':'短い間に大きく上がること。',
+'急落':'短い間に大きく下がること。',
+'高値':'ある期間のうちで、いちばん高い値段。',
+'安値':'ある期間のうちで、いちばん安い値段。',
+'増産':'生産を増やすこと。値下がりの原因になりやすい。',
+'減産':'生産を減らすこと。値上がりの原因になりやすい。',
+'制裁':'ある国に罰として、貿易などを制限すること。',
+'MMBtu':'天然ガスの量の単位（百万英国熱量単位）。米国の天然ガスはこの量あたりのドルで値段が付く。',
+'bp':'0.01%のこと。4bpは0.04%。',
+'エルニーニョ':'太平洋の海水の温度が上がる現象。世界の天気が変わり、作物の出来に影響する。'
+};
+let GRE;const glBuild=()=>{const GKEYS=Object.keys(GL).sort((a,b)=>b.length-a.length);GRE=new RegExp('(\\d{1,2}月限|'+GKEYS.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g')};glBuild();
+const gdesc=k=>{const m=/^(\d{1,2})月限$/.exec(k);return m?`${m[1]}月が期限の先物の取引。先物は期限の月ごとに別々に売り買いされる。`:GL[k]};
+function glWrap(escText){const keep=[];const t=escText.replace(GRE,(m,k,off,all)=>{if(k==='bp'&&/[A-Za-z]/.test(all[off+2]||''))return m;keep.push(`<button type="button" class="gl" data-g="${k}">${k}</button>`);return `\u0001${keep.length-1}\u0002`});return [t,keep]}
+const glBack=(h,keep)=>h.replace(/\u0001(\d+)\u0002/g,(m,i)=>keep[+i]);
+let glOpen=null;
+function glShow(b){const k=b.dataset.g,d=gdesc(k);if(!d)return;let p=document.getElementById('glp');
+  if(!p){p=document.createElement('div');p.id='glp';p.setAttribute('role','dialog');document.body.append(p)}
+  p.innerHTML='';const h=document.createElement('b');h.textContent=k;const x=document.createElement('p');x.textContent=d;p.append(h,x);p.hidden=false;
+  const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);p.style.width=w+'px';
+  const left=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12));p.style.left=left+'px';
+  const below=r.bottom+8,ph=p.offsetHeight;p.style.top=(below+ph<innerHeight-8?below:Math.max(8,r.top-ph-8))+'px';
+  glOpen=b;b.setAttribute('aria-expanded','true')}
+function glHide(){const p=document.getElementById('glp');if(p)p.hidden=true;if(glOpen)glOpen.setAttribute('aria-expanded','false');glOpen=null}
+document.addEventListener('click',e=>{const b=e.target.closest('.gl');if(b){e.preventDefault();e.stopPropagation();if(glOpen===b)glHide();else glShow(b);return}if(!e.target.closest('#glp'))glHide()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')glHide()});
+window.addEventListener('scroll',()=>glOpen&&glHide(),{passive:true});
+{let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,h=document.getElementById('hdr');if(!h)return;const small=innerHeight<700||innerWidth<=480;
+  if(!small||y<120||y<ly-4)h.classList.remove('away');else if(y>ly+4)h.classList.add('away');ly=y},{passive:true})}window.addEventListener('resize',()=>glOpen&&glHide());
+
+const us=t=>String(t??'').replace(/\*\*/g,'');
+const NUM=/([+\-−＋]?(?:約|日量|週間で|前年比|前月比)?[+\-−]?\d[\d,，.]*(?:〜\d[\d,，.]*)?(?:%|％|セント|ドル|ユーロ|円|ルピー|万|億|兆|千)*(?:トン|バレル|立方フィート|オンス|カ月|か月|週|倍|ポイント|bp|件|隻)?)(?![\d\/年月日時〜~])/g;
+const UNIT=/[%％]|セント|ドル|ユーロ|円|ルピー|[万億兆]|トン|バレル|立方フィート|オンス|カ月|か月|週|倍|ポイント|bp|隻|[.,，]\d|^[+\-−＋約]|日量|週間で|前年比|前月比/;
+function numB(seg){return seg.replace(NUM,(m,a,off,all)=>{const pv=all[off-1];return (pv&&/[\d\/.A-Za-z]/.test(pv))||!UNIT.test(m)?m:`<b class="n">${m}</b>`})}
+function fmt(t,sent,tail='',g=true){const parts=String(t??'').replace(/\*\*([^*]+?)([。．！？]+)\*\*/g,'**$1**$2').split(/\*\*/);
+  const seg=x=>{if(!g)return numB(esc(x));const [w,keep]=glWrap(esc(x));return glBack(numB(w),keep)};
+  let h=parts.map((x,i)=>i%2?`<strong class="key">${seg(x)}</strong>`:seg(x)).join('');
+  if(sent){const ss=h.split(/(?<=。)(?!$)/);if(ss.length>1)return ss.map((x,i)=>`<span class="sn">${x}${i===ss.length-1?tail:''}</span>`).join('')}
+  return h+tail}
+
+let posts=[],loaded=false,data,sel=null,q='',fItem='',sQ='',sItem='',wf='all';
+const sorted=()=>posts.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0));
+const names=()=>{const s=[];posts.forEach(p=>(p.items||[]).forEach(x=>{if(!s.includes(x.name))s.push(x.name)}));return s};
+
+function section(x,pid){
+  const buys=(x.buys||[]).map((r,i)=>{const o=split(r,true),k=`${pid}|${x.name}|${i}`,pre=(x.ex||[])[i];const on=EX.has(k),showB=!!pre||!!sample;return `<li>${o.h?`<b class="h">${o.cont?'<span class="cont">継続</span>':''}${fmt(us(o.h))}${(x.buysNew||[])[i]?NW:''}</b>`:''}<span class="bd">${fmt(o.t,true)}</span>${srcHtml(o.src,x.refs)}${showB?`<button class="exb${pre?' pre':''}" data-ex="${esc(k)}" aria-expanded="${on}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v14H3zM7 13l3-3 3 2 4-5M8 21h8M12 17v4"/></svg><span>${on?'図解を閉じる':'図で解説'}</span></button>`:''}<div class="exw" id="x-${hsh(k)}">${exHtml(k)}</div></li>`}).join('');
+  const warns=(x.warns||[]).map((r,i)=>{const o=split(r,false);return `<li>${fmt(o.t,true,(x.warnsNew||[])[i]?NW:'')}${srcHtml(o.src,x.refs)}</li>`}).join('');
+  return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
+    <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
+    ${x.one?`<div class="one"><span class="ol">要点</span><p>${fmt(x.one,true)}</p></div>`:''}
+    <div class="cols"><div><h3>買い材料</h3><ol class="buys">${buys||'<li>目立った新規の買い材料なし</li>'}</ol></div>
+    <div>${warns?`<div class="warn"><h3>注意</h3><ul>${warns}</ul></div>`:''}${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></div></section>`;
+}
+const isM=p=>!!p&&p.kind==='month';
+const mkey=p=>isM(p)?String(p.month||p.date||'').slice(0,7):String(p.date||'').slice(0,7);
+const dailyL=()=>sorted().filter(p=>!isM(p));
+const curMonth=()=>{const d=dailyL()[0];return d?mkey(d):''};
+const hasMonth=k=>posts.some(q=>isM(q)&&mkey(q)===k);
+const mOf=id=>String(id||'').startsWith('m:')?String(id).slice(2):null;
+const mLabel=k=>{const m=/^(\d{4})-(\d{2})$/.exec(k||'');return m?`${+m[2]}月`:esc(k)};
+const mLong=k=>{const m=/^(\d{4})-(\d{2})$/.exec(k||'');return m?`${+m[1]}年${+m[2]}月`:esc(k)};
+function strip(){const cm=curMonth(),out=dailyL().filter(p=>mkey(p)===cm).map(p=>({id:p.id,p}));
+  const ms=new Set();posts.forEach(p=>{const k=mkey(p);if(k&&(!cm||k<cm))ms.add(k)});
+  [...ms].sort().reverse().forEach(k=>out.push({id:'m:'+k,mk:k}));return out}
+const oneRow=(p,x)=>{const d=ymd(p.date);return `<li><button class="od" data-openday="${esc(p.id)}"><b>${md(p.date)}</b><span>${d?WD[d.getDay()]+'曜':''}</span></button><div class="otx">${mvHtml(x.move)}${x.one?'':'<span class="osm">要約</span>'}${fmt(x.one||x.summary,true)}</div></li>`};
+function daily(){
+  const S=strip();if(!S.length)return '<div class="empty"><b>まだ号がない</b>掲載をお待ちください。</div>';
+  let cur=sel;const mp=posts.find(p=>p.id===cur&&isM(p));if(mp)cur='m:'+mkey(mp);
+  if(!cur||(!mOf(cur)&&!posts.some(p=>p.id===cur&&!isM(p)))||(mOf(cur)&&!S.some(x=>x.id===cur)))cur=S[0].id;
+  sel=cur;const mk=mOf(cur),p=mk?null:posts.find(x=>x.id===cur);
+  const sid=mk?cur:(S.some(x=>x.id===cur)?cur:'m:'+mkey(p)),i=Math.max(0,S.findIndex(x=>x.id===sid));
+  const ql=q.trim(),AL=sorted().filter(x=>(!fItem||(x.items||[]).some(y=>y.name===fItem))&&(!ql||[x.title,x.lead,JSON.stringify(x.items||[])].join(' ').includes(ql)));
+  return `<div class="days" aria-label="号の日付">${S.map(x=>{if(x.mk)return `<button class="day mon" data-open="m:${esc(x.mk)}" aria-current="${x.id===sid}"><b>${mLabel(x.mk)}</b><span>まとめ</span></button>`;const d=ymd(x.p.date);return `<button class="day" data-open="${esc(x.id)}" aria-current="${x.id===sid}"><b>${md(x.p.date)}</b><span>${d?WD[d.getDay()]+'曜':''}</span></button>`}).join('')}</div>
+  ${mk?monthBody(mk):dayBody(p,S[0].id===p.id)}
+  <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>
+  <section class="arch"><h2>バックナンバー</h2>
+    <div class="tools"><input id="q" type="search" placeholder="見出し・材料で検索" value="${esc(q)}"><select id="fItem" aria-label="銘柄"><option value="">すべての銘柄</option>${names().map(n=>`<option ${n===fItem?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+    <div id="ares">${AL.map(x=>isM(x)?`<button class="row" data-open="m:${esc(mkey(x))}" aria-current="${'m:'+mkey(x)===cur}"><span class="d">${mLong(mkey(x))}のまとめ</span><span class="t">${esc(x.title||'')}</span></button>`:`<button class="row" data-open="${esc(x.id)}" aria-current="${x.id===cur}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')||'<div class="empty">該当する号はない</div>'}</div></section>`;
+}
+/* ===== ニュースサイト型の表示（Yahoo!ファイナンス・株探・ロイターの作りを参考） ===== */
+const jstT=ms=>{if(!ms)return '';const d=new Date(ms+9*3600e3);return `${d.getUTCHours()}時${String(d.getUTCMinutes()).padStart(2,'0')}分`};
+const RPL={'砂糖':'NY粗糖（ICE）','天然ガス':'NY天然ガス（NYMEX）','原油':'NY原油（WTI）','金':'NY金（COMEX）','日経平均':'日経平均','米国株':'NYダウ'};
+function nwEx(pid,x,i){const k=`${pid}|${x.name}|${i}`,pre=(x.ex||[])[i],on=EX.has(k);if(!pre&&!sample)return '';
+  return `<button class="exb${pre?' pre':''}" data-ex="${esc(k)}" aria-expanded="${on}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v14H3zM7 13l3-3 3 2 4-5M8 21h8M12 17v4"/></svg><span>${on?'図解を閉じる':'図で解説'}</span></button><div class="exw" id="x-${hsh(k)}">${exHtml(k)}</div>`}
+const nwMv=(m,big)=>{if(!m||!m.dir)return `<span class="q na">確認中</span>`;const k={'上昇':['up','▲'],'下落':['dn','▼'],'横ばい':['fl','―']}[m.dir]||['na',''];return `<span class="q ${k[0]}">${k[1]} ${esc(m.dir)}${m.chg?` <span class="qc">${esc(m.chg.replace(/^ダウ\s*/,''))}</span>`:''}</span>`};
+const nwSrc=(s,refs)=>s?`<span class="ns">出所：${linkSrc(s,refs)}</span>`:'';
+function nwStrip(items){const L=(items||[]).filter(x=>x&&x.name);if(!L.length)return '';
+  return `<div class="tk" aria-label="マーケット"><span class="tkh">マーケット<small>前日比</small></span>${L.map(x=>`<a href="#" class="tki" data-jump="c-${esc(x.name)}"><b>${esc(RPL[x.name]||x.name)}</b>${nwMv(x.move)}</a>`).join('')}</div>`}
+function nwSec(x,pid){
+  const buys=(x.buys||[]).map((r,i)=>{const o=split(r,true);return `<li><b class="nh">${o.cont?'<span class="ncont">継続</span>':''}${o.h?fmt(us(o.h),false,'',false):''}${(x.buysNew||[])[i]?'<span class="nnw">NEW</span>':''}</b><p>${fmt(o.t)}</p>${nwSrc(o.src,x.refs)}${nwEx(pid,x,i)}</li>`}).join('');
+  const warns=(x.warns||[]).map((r,i)=>{const o=split(r,false);return `<li><p>${fmt(o.t)}${(x.warnsNew||[])[i]?'<span class="nnw">NEW</span>':''}</p>${nwSrc(o.src,x.refs)}</li>`}).join('');
+  return `<section class="na-sec" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
+   <div class="nsh"><span class="ncat">${esc(x.name)}</span><h2>${esc(RPL[x.name]||x.name)}</h2>${nwMv(x.move)}</div>
+   ${x.one?`<p class="nlead">${fmt(x.one)}</p>`:''}
+   <h3 class="nsub">＜買い材料＞</h3><ol class="nbuys">${buys||'<li><p>目立った新規の買い材料なし</p></li>'}</ol>
+   ${warns?`<h3 class="nsub nw">＜注意点＞</h3><ul class="nwarn">${warns}</ul>`:''}
+   ${x.tip?`<details class="ntip"><summary>解説：知っておきたいポイント</summary><p>${fmt(x.tip)}</p></details>`:''}</section>`}
+function nwCal(o){const c=Array.isArray(o.cal)?o.cal.filter(e=>e&&e.what):[];if(!c.length&&!o.next)return '';
+  return `<section class="sbx"><h3>経済指標・イベント</h3>${c.length?`<ul class="ncal">${c.map(e=>`<li class="${e.hi?'hi':''}"><div class="nct"><span class="nt">${esc(e.when||'')}</span><span class="st">${e.hi?'重要度 ★★★':'重要度 ★★'}</span></div><b>${fmt(us(e.what),false)}</b>${e.rel?`<span class="nrel">${esc(e.rel)}</span>`:''}${e.view?`<small>${fmt(e.view,false)}</small>`:''}</li>`).join('')}</ul>`:''}${o.next?`<p class="nnext">その他：${fmt(o.next,false)}</p>`:''}</section>`}
+function nwMk(o){return (o.markets||[]).length?`<section class="sbx"><h3>前日の市場</h3><dl class="nmk">${o.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?` <span class="ns">出所：${A(m.url,m.src)}</span>`:''}</dd>`).join('')}</dl></section>`:''}
+function nwBack(){const L=dailyL().slice(0,8);return `<section class="sbx"><h3>最近の号</h3><ol class="nrank">${L.map((x,i)=>`<li><button class="row" data-open="${esc(x.id)}"><span class="rn">${i+1}</span><span><small>${fmtDate(x.date)}</small>${esc(x.title)}</span></button></li>`).join('')}</ol></section>`}
+function nwPage(o,opt){const items=o.items||[];const strip=opt.strip||items;
+  return `${nwStrip(strip)}
+  <div class="nl"><article class="nmain">
+   <div class="ncat0">${esc(opt.cat)}${opt.latest?' <span class="nlatest">最新号</span>':''}</div>
+   <h1 class="nh1">${esc(o.title||'')}</h1>
+   <p class="ntime">${fmtDate(o.date)} ${jstT(o.edited||o.at)}更新 ・ 商品市況まとめ</p>
+   <section class="npt"><h2>ポイント</h2><ul>${items.map(x=>`<li><a href="#" data-jump="c-${esc(x.name)}" style="color:${hue(x.name)}">【${esc(x.name)}】</a>${fmt(x.one||x.summary||'',false)}</li>`).join('')}</ul></section>
+   ${o.lead?`<p class="nbody">${fmt(o.lead)}</p>`:''}
+   <nav class="chips" aria-label="銘柄へ移動">${items.map(x=>`<a href="#" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${esc(x.name)}</a>`).join('')}</nav>
+   ${items.map(x=>nwSec(x,opt.pid)).join('')}
+   <p class="ndis">※ 本ページは公開情報をもとに作成した市況のまとめで、売買を勧めるものではありません。各材料の出所から元の記事を確認できます。</p>
+  </article>
+  <aside class="nside">${nwMk(o)}${nwCal(o)}${opt.back?nwBack():''}</aside></div>`}
+function dayBody(p,latest){const st=[...(p.items||[]),...((KB&&KB.date===p.date&&KB.items)||[])];return nwPage(p,{cat:'商品市況',latest,pid:p.id,back:true,strip:st})}
+function monthBody(mk){
+  const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk),N=[];
+  (e?.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name));D.forEach(p=>(p.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name)));
+  const it=n=>(e?.items||[]).find(x=>x.name===n)||{name:n};
+  return `<div class="ed"><div class="edmeta"><span class="latest">月のまとめ</span><span>${mLong(mk)}</span></div><h1>${esc(e?.title||mLabel(mk)+'のまとめ')}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}</div>
+  <div class="pts" aria-label="この月の要点">${N.map(n=>{const x=it(n);return x.one||x.summary?`<a href="#" class="pt" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,48)}<div><b>${esc(n)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`:''}).join('')}</div>
+  <nav class="chips" aria-label="銘柄へ移動">${N.map(n=>`<a href="#" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,22)}${esc(n)}</a>`).join('')}</nav>
+  ${N.map(n=>monthSec(it(n),D)).join('')}
+  ${D.length?`<section class="arch"><h2>この月の号</h2><div>${D.map(x=>`<button class="row" data-open="${esc(x.id)}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')}</div></section>`:''}`;
+}
+function monthSec(x,D){
+  const rs=D.map(p=>({p,y:(p.items||[]).find(z=>z.name===x.name)})).filter(r=>r.y&&(r.y.one||r.y.summary));
+  const buys=(x.buys||[]).map(r=>{const o=split(r,true);return `<li>${o.h?`<b class="h">${fmt(us(o.h))}</b>`:''}<span class="bd">${fmt(o.t,true)}</span>${srcHtml(o.src,x.refs)}</li>`}).join('');
+  const warns=(x.warns||[]).map(r=>{const o=split(r,false);return `<li>${fmt(o.t,true)}${srcHtml(o.src,x.refs)}</li>`}).join('');
+  return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
+    <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
+    ${x.move?`<div class="mmv">${mvHtml(x.move)}</div>`:''}
+    ${x.one?`<div class="one"><span class="ol">この月をひとことで</span><p>${fmt(x.one,true)}</p></div>`:''}
+    ${x.summary?`<p class="sum"><span class="mlb">月の流れ</span>${fmt(x.summary)}</p>`:''}
+    ${buys||warns?`<div class="cols"><div><h3>この月の主な買い材料</h3><ol class="buys">${buys||'<li>なし</li>'}</ol></div><div>${warns?`<div class="warn"><h3>この月の主な注意</h3><ul>${warns}</ul></div>`:''}</div></div>`:''}
+    ${rs.length?`<h3 class="mh">日ごとのひとこと</h3><ol class="ones">${rs.map(r=>oneRow(r.p,r.y)).join('')}</ol>`:''}</section>`;
+}
+
+function calHtml(p){const c=Array.isArray(p.cal)?p.cal.filter(e=>e&&e.what):[];if(!c.length&&!p.next)return '';
+  return `<section class="evs"><h2>今週の重要イベント</h2>${c.length?`<ul>${c.map(e=>`<li class="${e.hi?'hi':''}"><div class="ew">${e.hi?'<span class="st">重要</span>':''}${esc(e.when||'')}</div><div class="et"><b>${fmt(us(e.what),false)}</b>${e.rel?`<span class="er">${esc(e.rel)}</span>`:''}${e.view?`<p>${fmt(e.view,true)}</p>`:''}</div></li>`).join('')}</ul>`:''}${p.next?`<p class="enx"><b>その他・翌週以降</b>${fmt(p.next,false)}</p>`:''}</section>`;
+}
+const normH=h=>String(h||'').replace(/[\s　]/g,'');
+function stockList(){
+  const g=new Map();
+  posts.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(p=>(p.items||[]).forEach(x=>(x.buys||[]).forEach((r,i)=>{
+    const o=split(r,true),key=x.name+'|'+normH(o.h||o.t.slice(0,24));
+    const e=g.get(key)||{name:x.name,h:o.h,first:p.date,dates:[]};
+    e.last=p.date;e.t=o.t;e.src=o.src;e.refs=x.refs;e.nw=!!(x.buysNew||[])[i];if(!e.dates.includes(p.date))e.dates.push(p.date);g.set(key,e)})));
+  return [...g.values()];
+}
+function stockDetail(){
+  const all=stockList(),N=names(),latest=sorted()[0]?.date;
+  const L=all.filter(e=>(!sItem||e.name===sItem)&&(!sQ||[e.h,e.t,e.src].join(' ').includes(sQ)));
+  const by=n=>L.filter(e=>e.name===n).sort((a,b)=>b.last.localeCompare(a.last)||b.dates.length-a.dates.length);
+  return `<div id="shead"><h1>過去の材料</h1><p class="lead">これまでの号の買い材料を銘柄ごとに集めた。同じ見出しの材料は1つにまとめ、初めて載った日と載った日数を付けた。新しく載った順。</p></div>
+    <div class="tools"><input id="sQ" type="search" placeholder="材料を検索（例：インド、LNG、中銀）" value="${esc(sQ)}"><select id="sItem" aria-label="銘柄"><option value="">すべての銘柄</option>${N.map(n=>`<option ${n===sItem?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+    <div id="sres">${(sItem?[sItem]:N).map(n=>{const rs=by(n);if(!rs.length)return '';return `<section class="box top" style="--c:${hue(n)}"><h2 style="color:var(--c);display:flex;align-items:center;gap:10px">${ico(n,40)}${esc(n)} <span class="note num" style="font-size:15px">${rs.length}件</span></h2>${rs.map(e=>`<div class="mt"><b>${fmt(us(e.h||''))}${e.nw&&e.last===latest?NW:''}</b><div class="bd">${fmt(e.t,true)}</div><div class="m2"><span class="k">${e.dates.length}日掲載</span><span>初出 ${md(e.first)}</span>${e.last!==e.first?`<span>最新 ${md(e.last)}</span>`:''}${e.src?`<span>出典 ${linkSrc(e.src,e.refs)}</span>`:''}</div></div>`).join('')}</section>`}).join('')||'<div class="empty">該当する材料はない</div>'}</div>`;
+}
+
+const WXI={sun:'<g class="ray" stroke="#f2a516" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></g><circle cx="24" cy="24" r="9" fill="#f7b928"/>',
+rain:'<g class="cl"><path d="M14 30a7 7 0 0 1 .6-14 10 10 0 0 1 19.2 2.5A6 6 0 0 1 34 30z" fill="#9fb3cb"/></g><g stroke="#2f6fbf" stroke-width="2.6" stroke-linecap="round"><path class="drop" d="M17 34v4"/><path class="drop" d="M24 35v4"/><path class="drop" d="M31 34v4"/></g>',
+cloud:'<g class="cl"><path d="M12 34a8 8 0 0 1 .7-16 11 11 0 0 1 21.5 2.8A6.6 6.6 0 0 1 34.5 34z" fill="#b5b2ac"/></g>',
+na:'<circle cx="24" cy="24" r="14" fill="none" stroke="#b5b2ac" stroke-width="2.5" stroke-dasharray="4 4"/><text x="24" y="29.5" text-anchor="middle" font-size="16" font-weight="800" fill="#9a968f">?</text>'};
+function wxBoard(items,ttl){const L=(items||[]).filter(x=>x&&x.name);if(!L.length)return '';
+  return `<div class="wxb"><h2>${esc(ttl)}<small>晴れ＝値上がり、雨＝値下がり、くもり＝横ばい</small></h2><div class="tiles">${L.map((x,i)=>{const m=x.move||{},k={'上昇':['wu','sun','晴れ','▲ 上昇'],'下落':['wd','rain','雨','▼ 下落'],'横ばい':['wf','cloud','くもり','― 横ばい']}[m.dir]||['wn','na','未確認','値動きは確認中'];
+    return `<a href="#" class="tile ${k[0]}" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)};--i:${i}" aria-label="${esc(x.name)}：${esc(k[2])}（${esc(m.dir||'未確認')}）"><span class="tn">${ico(x.name,24)}${esc(x.name)}</span><svg class="wxs" viewBox="0 0 48 48" aria-hidden="true">${WXI[k[1]]}</svg><span class="wxl">${k[3]}</span>${m.chg?`<small>${esc(m.lbl||'前日比')} ${esc(m.chg)}</small>`:''}</a>`}).join('')}</div></div>`}
+const mvHtml=m=>{if(!m||!m.dir)return '';const k={'上昇':['up','▲'],'下落':['dn','▼'],'横ばい':['fl','―']}[m.dir];if(!k)return '';return `<span class="mv ${k[0]}">${k[1]} ${esc(m.dir)}${m.chg?`<small>${esc(m.lbl||'前日比')} ${esc(m.chg)}</small>`:''}</span>`};
+function stock(){
+  if(sQ.trim())return stockDetail();
+  const N=names(),cm=curMonth(),P=sorted().filter(p=>isM(p)?true:(mkey(p)===cm||!hasMonth(mkey(p))));
+  const tools=`<div class="tools"><input id="sQ" type="search" placeholder="材料を検索（例：インド、LNG、中銀）" value="${esc(sQ)}"><select id="sItem" aria-label="銘柄"><option value="">すべての銘柄</option>${N.map(n=>`<option ${n===sItem?'selected':''}>${esc(n)}</option>`).join('')}</select></div>`;
+  const sec=n=>{const rs=P.map(p=>({p,x:(p.items||[]).find(y=>y.name===n)})).filter(r=>r.x&&(r.x.one||r.x.summary));if(!rs.length)return '';
+    return `<section class="box top" style="--c:${hue(n)}"><h2 style="color:var(--c);display:flex;align-items:center;gap:10px">${ico(n,40)}${esc(n)} <span class="note num" style="font-size:15px">${rs.length}件</span></h2>
+    <ol class="ones">${rs.map(({p,x})=>isM(p)?`<li><button class="od" data-openday="m:${esc(mkey(p))}"><b>${mLabel(mkey(p))}</b><span>まとめ</span></button><div class="otx">${mvHtml(x.move)}${x.one?'':'<span class="osm">要約</span>'}${fmt(x.one||x.summary,true)}</div></li>`:oneRow(p,x)).join('')}</ol></section>`};
+  return `<div id="shead"><h1>過去の材料</h1><p class="lead">銘柄ごとに、その日の「要点」を新しい順に並べた。前の月の分は月のまとめ1件にまとめてある。日付を押すとその日の号が開き、細かい材料はそこで読める。材料を探すときは検索に言葉を入れると、過去の買い材料から当てはまるものが出る。</p></div>
+    ${tools}<div id="sres">${(sItem?[sItem]:N).map(sec).join('')}</div>`;
+}
+function hbars(c){const bars=(c.bars||[]).filter(b=>isFinite(Number(b.v)));if(!bars.length)return '';
+  const base=isFinite(Number(c.base))?Number(c.base):0,max=Math.max(...bars.map(b=>Number(b.v)));
+  const w=v=>max>base?Math.max(2,(Number(v)-base)/(max-base)*100):0;
+  return `<div class="bars"><b class="t">${esc(c.title)}</b>${c.note?`<span class="note">${esc(c.note)}</span>`:''}${bars.map(b=>`<div class="br"><span class="l">${esc(b.l)}</span><span class="tk"><i style="width:${w(b.v)}%;background:${b.hl?'var(--c)':'color-mix(in srgb,var(--c) 30%,var(--line))'}"></i></span><span class="v">${b.t?esc(b.t):esc(Number(b.v).toLocaleString('ja-JP'))+esc(c.unit||'')}</span></div>`).join('')}</div>`}
+function stockFig(el,st){
+  const draw=()=>{const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+    const rows=st.rows||[],vals=rows.flatMap(r=>[Number(r.a),Number(r.f)]),mx=Math.max(...vals,0),mn=Math.min(...vals,0);
+    const L=6,R=6,T=22,B=48,ih=H-T-B,y=v=>T+(mx-v)/(mx-mn||1)*ih,gw=(W-L-R)/Math.max(1,rows.length),bw=Math.min(24,gw*.3);
+    let g=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-width="1.2"/>`;
+    rows.forEach((r,i)=>{const cx=L+gw*i+gw/2,a=Number(r.a),f=Number(r.f);
+      [[a,cx-bw-1,'var(--c)'],[f,cx+1,'color-mix(in srgb,var(--c) 30%,var(--line))']].forEach(([v,x,c])=>{const y0=y(0),y1=y(v);g+=`<rect x="${x}" y="${Math.min(y0,y1)}" width="${bw}" height="${Math.max(1,Math.abs(y1-y0))}" fill="${c}" rx="2"/>`});
+      const ty=a>=0?y(Math.max(a,f))-6:y(Math.min(a,f))+16;
+      g+=`<text x="${cx}" y="${ty}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${esc(sgn(a,0))}</text>`;
+      if(W>=480||i%2===(rows.length-1)%2)g+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${esc(r.wk)}週</text>`});
+    el.innerHTML=`<svg role="img" aria-label="${esc(st.title)}の結果と予想" style="color:var(--ink)">${g}</svg>`};
+  draw();new ResizeObserver(draw).observe(el);
+}
+let TONE=null,KB;
+const oneBox=t=>t?`<div class="one tone"><span class="ol">要点</span><p>${fmt(t,true)}</p></div>`:'';
+const tOne=(g,k)=>TONE&&TONE[g]&&typeof TONE[g][k]==='string'?TONE[g][k]:'';
+const oKey=o=>String(o.org||'').split(/[（(\s]/)[0].toLowerCase();
+function dataView(){
+  if(!data)return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
+  const st=data.stocks||[],sg=data.sugar,ol=data.outlooks||[];
+  const hasLv=x=>(x.rows||[]).some(r=>r.lv);
+  return `<h1>在庫・需給データ</h1><p class="lead">米国の天然ガス・原油の週間在庫と市場予想、EIA・IEAのエネルギー見通し、砂糖の生産速報と需給見通し。<span class="num">${esc(data.updated)}</span>更新。</p>
+  ${st.map(x=>`<section class="box top" style="--c:${hueCss(x.hue)}"><h2>${esc(x.title)}</h2>${oneBox(tOne('data',x.id))}<p class="note">${esc(x.note)}</p><span class="nx">${esc(x.next)}</span>
+    <div class="leg"><span><i style="background:var(--c)"></i>結果</span><span><i style="background:color-mix(in srgb,var(--c) 30%,var(--line))"></i>予想</span><span>単位：${esc(x.unit)}</span></div>
+    <div class="sfig" data-st="${esc(x.id)}"></div>
+    <div class="scroll"><table class="dt num"><thead><tr><th>発表日</th><th>対象週</th><th>結果</th><th>予想</th><th>差</th><th class="hm">前回</th>${hasLv(x)?'<th class="hm">在庫の総量</th>':''}</tr></thead><tbody>${(x.rows||[]).slice().reverse().map(r=>{const df=Math.round((r.a-r.f)*10)/10;return `<tr><td>${esc(r.rel)}</td><td>${esc(r.wk)}</td><td>${esc(sgn(r.a))}</td><td>${esc(sgn(r.f))}</td><td class="${df>0?'up':df<0?'dn':''}">${esc(sgn(df))}</td><td class="hm">${esc(sgn(r.p))}</td>${hasLv(x)?`<td class="hm">${esc(r.lv||'')}</td>`:''}</tr>`}).join('')}</tbody></table></div>
+    <p class="chk">${esc(x.check)}</p><ul class="links">${(x.sources||[]).map(s=>`<li>${A(s.url,s.label)}</li>`).join('')}</ul></section>`).join('')}
+  ${ol.length?`<div class="two">${ol.map(o=>`<section class="box top" style="--c:${hueCss(o.hue)}"><h2>${esc(o.org)}</h2>${oneBox(tOne('data',oKey(o)))}<p class="note">${esc(o.name)}　${esc(o.date)}</p><span class="nx">${esc(o.next)}</span>
+    <dl class="pt">${(o.points||[]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${o.chart?hbars(o.chart):''}<ul class="links">${(o.sources||[]).map(s=>`<li>${A(s.url,s.label)}</li>`).join('')}</ul></section>`).join('')}</div>`:''}
+  ${sg?`<section class="box top" style="--c:var(--sugar)"><h2>${esc(sg.title)}</h2>${oneBox(tOne('data','sugar'))}<p class="note">${esc(sg.note)}</p>${(sg.rows||[]).map(r=>`<div class="sg"><span class="d num">${esc(r.date)}</span><div><b>${esc(r.who)}：${esc(r.what)}</b><span class="v">${esc(r.val)}</span><span class="c">${esc(r.cmp)}</span><span class="src">出典 ${A(r.url,r.src)}</span></div></div>`).join('')}</section>`:''}`;
+}
+
+function war(){
+  const W=data&&data.wars;if(!W)return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
+  const tr=W.tracks||[],all=tr.flatMap(t=>(t.ev||[]).map(e=>({...e,tk:t}))).filter(e=>wf==='all'||e.tk.id===wf).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+  let last='',rows='';
+  all.forEach(e=>{const m=String(e.d).slice(0,7);if(m!==last){last=m;rows+=`<div class="mo">${+m.slice(0,4)}年${+m.slice(5,7)}月</div>`}
+    rows+=`<div class="ev" style="--c:${hueCss(e.tk.hue)}"><span class="dd">${esc(e.dl||(+String(e.d).slice(5,7)+'/'+(+String(e.d).slice(8,10))))}</span><span class="dot"></span><div class="tx">${wf==='all'?`<span class="wn">${esc(e.tk.name)}</span>`:''}<span class="tg${e.tag==='緊張緩和'?' ease':''}">${esc(e.tag)}</span>${esc(e.t)}<span class="src">出典 ${A(e.url,e.src)}</span></div></div>`});
+  return `<h1>戦争の続報</h1><p class="lead">${esc(W.note)}<span class="num">${esc(data.updated)}</span>更新。</p>
+    <div class="two">${tr.map(t=>`<section class="box top" style="--c:${hueCss(t.hue)}"><h2>${esc(t.name)}の現状</h2>${oneBox(tOne('war',t.id))}<p style="margin:8px 0 0">${esc(t.now)}</p></section>`).join('')}</div>
+    <div class="filt" role="group" aria-label="戦争で絞り込み"><button data-wf="all" aria-pressed="${wf==='all'}">両方</button>${tr.map(t=>`<button data-wf="${esc(t.id)}" aria-pressed="${wf===t.id}">${esc(t.name)}</button>`).join('')}</div>
+    <div>${rows||'<div class="empty">出来事はまだない</div>'}</div>`;
+}
+
+// ---- 図で解説（AI） ----
+const IP={up:'M3 17l6-6 4 4 8-8M15 7h6v6',down:'M3 7l6 6 4-4 8 8M15 17h6v-6',cold:'M12 2v20M4.9 6l14.2 12M19.1 6L4.9 18M9 4l3 2 3-2M9 20l3-2 3 2',heat:'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+rain:'M6 14a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 17 7a3.5 3.5 0 0 1 1 7H6zM8 18l-1 3M12 18l-1 3M16 18l-1 3',ship:'M3 16l2 4h14l2-4H3zM6 16V9h8v7M14 12h4v4M9 9V5h3v4',factory:'M3 21V10l6 4V10l6 4V6h4v15H3zM7 18h2M12 18h2',
+stock:'M4 7c0-2.7 16-2.7 16 0v12c0 2.7-16 2.7-16 0V7zM4 7c0 2.7 16 2.7 16 0M4 13c0 2.7 16 2.7 16 0',people:'M9 5a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 6.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM15.5 14.5A5 5 0 0 1 21 19',
+plant:'M12 21V11M12 11C12 7 9 5 5 5c0 4 3 6 7 6zM12 13c0-4 3-6 7-6 0 4-3 6-7 6z',money:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM9 7l3 5 3-5M8 12h8M8 15h8M12 12v6',bank:'M3 10l9-6 9 6H3zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18',
+globe:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18',alert:'M12 3l10 18H2L12 3zM12 10v5M12 18v.5',policy:'M6 3h9l4 4v14H6V3zM15 3v4h4M9 12h7M9 16h7',
+fire:'M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4.5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z',drop:'M12 3c4 5.5 6 8.5 6 11.5a6 6 0 0 1-12 0C6 11.5 8 8.5 12 3z',cube:'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9',
+goldbar:'M6 9h12l3 9H3l3-9zM9 13h6',chart:'M4 20V10M10 20V4M16 20v-7M2 20h20',clock:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2',pipe:'M2 9h8v6H2M22 9h-8v6h8M10 10h4v4h-4z',trade:'M4 8h14l-3-3M20 16H6l3 3',
+q:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17v.5'};
+const IK=Object.keys(IP).filter(k=>k!=='q');
+const pict=k=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IP[IP[k]?k:'q']}"/></svg>`;
+let sample=null;const EX=new Map();const EXC=new Set();
+(async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}if(sample)document.body.classList.add('ai')})();
+const hsh=s=>{let h=5381;for(const c of s)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
+const str=(v,n)=>String(v??'').slice(0,n);
+function clean(j){if(!j||typeof j!=='object')throw new Error('bad');
+  const flow=(Array.isArray(j.flow)?j.flow:[]).slice(0,5).map(f=>({icon:IK.includes(f?.icon)?f.icon:'q',label:str(f?.label,30),note:str(f?.note,80)})).filter(f=>f.label);
+  if(flow.length<2)throw new Error('bad');
+  const numbers=(Array.isArray(j.numbers)?j.numbers:[]).slice(0,4).map(n=>({label:str(n?.label,24),value:Number(n?.value),display:str(n?.display,30)})).filter(n=>n.label&&isFinite(n.value));
+  return {title:str(j.title,40),summary:str(j.summary,200),flow,numbers:numbers.length>=2?numbers:[],
+    terms:(Array.isArray(j.terms)?j.terms:[]).slice(0,3).map(t=>({term:str(t?.term,24),desc:str(t?.desc,100)})).filter(t=>t.term&&t.desc),talk:str(j.talk,140)}}
+function exHtml(k){const s=EX.get(k);if(!s)return '';
+  if(s.st==='ld')return `<div class="ex ld" role="status"><span class="spin"></span>図解を作成中。10〜30秒ほどかかる</div>`;
+  if(s.st==='err')return `<div class="ex er">${esc(s.msg)}${s.retry?` <button class="exb2" data-exr="${esc(k)}">もう一度</button>`:''}</div>`;
+  const d=s.d,mx=Math.max(...d.numbers.map(n=>Math.abs(n.value)),0)||1;
+  return `<div class="ex"><div class="exh"><b>${esc(d.title)}</b></div>${d.summary?`<p class="exs">${esc(d.summary)}</p>`:''}
+    <ol class="flow" style="--n:${d.flow.length}">${d.flow.map((f,i)=>`<li class="${i===d.flow.length-1?'last':''}"><span class="fi f-${f.icon}">${pict(f.icon)}</span><b>${esc(f.label)}</b>${f.note?`<span>${esc(f.note)}</span>`:''}</li>`).join('')}</ol>
+    ${d.numbers.length?`<div class="exn"><b class="t">数字で見る</b>${d.numbers.map(n=>`<div class="br"><span class="l">${esc(n.label)}</span><span class="tk"><i style="width:${Math.max(3,Math.abs(n.value)/mx*100)}%;background:${n.value<0?'var(--red)':'var(--c)'}"></i></span><span class="v">${esc(n.display||String(n.value))}</span></div>`).join('')}</div>`:''}
+    ${d.terms.length?`<dl class="ext">${d.terms.map(t=>`<dt>${esc(t.term)}</dt><dd>${esc(t.desc)}</dd>`).join('')}</dl>`:''}
+    ${d.talk?`<div class="extk"><b>お客様への伝え方</b>${esc(d.talk)}</div>`:''}
+    ${s.pre?'<p class="exf">朝の配布作業で作り、数字を材料と照らし合わせた図解。</p>':`<p class="exf">AIが材料の文面をもとに作った図解。数字と事実は上の本文と出典を優先。<button class="exb2" data-exr="${esc(k)}">作り直す</button></p>`}</div>`}
+function exPaint(k){const el=document.getElementById('x-'+hsh(k));if(el)el.innerHTML=exHtml(k);
+  document.querySelectorAll(`[data-ex="${CSS.escape(k)}"]`).forEach(b=>{const s=EX.get(k);b.setAttribute('aria-expanded',!!s);b.lastChild.textContent=s?'図解を閉じる':'図で解説'})}
+async function explain(k,force){
+  const [pid,name,i]=k.split('|'),p=posts.find(x=>x.id===pid),it=(p?.items||[]).find(x=>x.name===name),raw=us((it?.buys||[])[+i]);if(!raw)return;
+  const pre=(it.ex||[])[+i];if(pre){try{EX.set(k,{st:'ok',pre:1,d:clean(pre)});exPaint(k);return}catch(e){}}
+  if(!sample)return;
+  const ck='ex1:'+hsh(raw);
+  if(!force){try{const c=JSON.parse(localStorage.getItem(ck)||'null');if(c){EX.set(k,{st:'ok',d:clean(c)});exPaint(k);return}}catch(e){}}
+  EX.set(k,{st:'ld'});exPaint(k);
+  const prompt=`あなたは商品先物の営業担当向けに、市況の材料を図解する編集者だ。次の材料を、初めて聞く顧客にも伝わるように図解用のデータにして、JSONだけを返す。
+
+銘柄：${name}
+日付：${p.date}
+材料：${raw}
+
+形式：
+{"title":"図のタイトル（20字以内）","summary":"何が起きて、なぜ${name}の価格の支えになるのかを2文以内で","flow":[{"icon":"アイコン名","label":"短い見出し（12字以内）","note":"補足（30字以内）"}],"numbers":[{"label":"項目名（10字以内）","value":数値,"display":"単位付きの表示（例：17.57セント）"}],"terms":[{"term":"用語","desc":"40字以内の説明"}],"talk":"顧客に話すときの一言（60字以内、です・ます調）"}
+
+決まり：
+- flow は原因から価格への影響までの因果を3〜5段で。最後の段は${name}の価格への影響にし、icon は up にする。
+- icon は次から選ぶ：${IK.join('、')}（up=上昇 down=下落・減少 cold=寒さ heat=暑さ rain=天候 ship=輸出入・船 factory=生産・工場 stock=在庫・タンク people=需要・消費者 plant=作物・農業 money=お金・通貨 bank=中央銀行・金利 globe=世界・地政学 alert=リスク・紛争 policy=政策・規制・統計 fire=ガス・燃料 drop=原油 cube=砂糖 goldbar=金 chart=相場・指標 clock=時期・季節 pipe=パイプライン・供給網 trade=取引・売買）。
+- numbers は材料に書かれている数字だけを使う。同じ単位で並べて比べられるものが2〜4個あるときだけ入れ、なければ空の配列にする。数字を作ったり計算したりしない。value は表示と同じ数値（マイナスはマイナス）。
+- terms は材料に出てくる専門用語を0〜3個。
+- 材料に書かれていない出来事や数字を事実として足さない。一般的な仕組みの説明はよい。誇張しない。`;
+  try{const j=await sample.json(prompt,{modelTier:'default'});const d=clean(j);EX.set(k,{st:'ok',d});try{localStorage.setItem(ck,JSON.stringify(d))}catch(e){}}
+  catch(e){const c=e&&e.code;
+    if(c==='not_granted'){sample=null;document.body.classList.remove('ai');EX.delete(k)}
+    else EX.set(k,{st:'err',retry:c!=='rate_limited',msg:c==='rate_limited'?'いま混み合っている。少し時間をおいて押し直してくれ。':'図解を作れなかった。'})}
+  exPaint(k);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ex],[data-exr]');if(!b)return;
+  if(b.dataset.exr){if(sample)explain(b.dataset.exr,true);return}
+  const k=b.dataset.ex,s=EX.get(k);if(s&&s.st!=='ld'){EX.delete(k);EXC.add(k);exPaint(k)}else if(!s){EXC.delete(k);explain(k)}
+});
+
+function glossView(){
+  const ks=Object.keys(GL).sort((a,b)=>a.localeCompare(b,'ja'));
+  return `<h1>用語集</h1><p class="lead">記事に出てくる相場の言葉を、やさしく言いかえた一覧。記事の中で点線の下線がある言葉は、押すとその場で同じ説明が出る。</p>
+  <input id="gq" class="gq" type="search" placeholder="言葉で探す（例：限月、逆ざや、LNG）" aria-label="用語を検索">
+  <p class="gc" id="gc">${ks.length}語</p>
+  <dl class="gls">${ks.map(k=>`<div class="gi" data-k="${esc((k+' '+GL[k]).toLowerCase())}"><dt>${esc(k)}</dt><dd>${esc(GL[k])}</dd></div>`).join('')}</dl>
+  <p class="gn">「3月限」「5月限」のような〇月限は、〇月が期限の先物の取引のこと。</p>`;
+}
+document.addEventListener('input',e=>{if(e.target.id!=='gq')return;const q=e.target.value.trim().toLowerCase();let n=0;
+  document.querySelectorAll('.gi').forEach(d=>{const h=!q||d.dataset.k.includes(q);d.hidden=!h;if(h)n++});$('gc').textContent=n+'語'});
+function kabuView(){
+  if(!KB||!Array.isArray(KB.items))return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
+  return nwPage(KB,{cat:'株式市況',pid:'kabu',back:false});
+}
+const viewName=()=>({'#kabu':'kabu','#stock':'stock','#data':'data','#war':'war','#gloss':'gloss'})[location.hash]||'daily';
+function render(keepFocus){
+  const v=viewName();document.querySelectorAll('nav.views a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+  const el=$('view');
+  if((v==='daily'||v==='stock')&&!loaded){el.innerHTML='<div class="empty"><b>読み込み中</b>記事を取得している</div>';return}
+  if(v==='kabu'&&KB===undefined){el.innerHTML='<div class="empty"><b>読み込み中</b>データを取得している</div>';return}
+  if((v==='data'||v==='war')&&data===undefined){el.innerHTML='<div class="empty"><b>読み込み中</b>データを取得している</div>';return}
+  const ae=document.activeElement,f=keepFocus&&ae&&ae.id,pos=f?ae.selectionStart:0;
+  el.innerHTML=v==='kabu'?kabuView():v==='stock'?stock():v==='data'?dataView():v==='war'?war():v==='gloss'?glossView():daily();
+  if(v==='data')el.querySelectorAll('[data-st]').forEach(s=>{const x=(data.stocks||[]).find(y=>y.id===s.dataset.st);if(x)stockFig(s,x)});
+  if(v==='daily'){const d=el.querySelector('.day[aria-current=true]'),box=el.querySelector('.days');if(d&&box){const r=d.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.left<q.left||r.right>q.right)box.scrollLeft+=r.left-q.left-8;else if(d===box.firstElementChild)box.scrollLeft=0}}
+  if(f&&$(f)){const n=$(f);n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}
+}
+const setHH=()=>document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px');
+new ResizeObserver(setHH).observe($('hdr'));
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-open],[data-openday],[data-go],[data-jump],[data-wf]');if(!b)return;
+  if(b.dataset.jump){e.preventDefault();$(b.dataset.jump)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  if(b.dataset.wf){wf=b.dataset.wf;render();return}
+  if(b.dataset.open){sel=b.dataset.open;render();window.scrollTo(0,0);return}
+  if(b.dataset.openday){sel=b.dataset.openday;if(location.hash&&location.hash!=='#')location.hash='';else{render();window.scrollTo(0,0)}return}
+  if(b.dataset.go!==undefined){const p=strip()[+b.dataset.go];if(p){sel=p.id;render();window.scrollTo(0,0)}}
+});
+function partial(ids){const v=viewName(),t=document.createElement('div');t.innerHTML=v==='stock'?stock():daily();ids.forEach(id=>{const a=$(id),b=t.querySelector('#'+id);if(a&&b)a.innerHTML=b.innerHTML})}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){q=t.value;partial(['ares'])}else if(t.id==='sQ'){sQ=t.value;partial(['shead','sres'])}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='fItem'){fItem=t.value;render()}else if(t.id==='sItem'){sItem=t.value;render()}});
+
+let filePosts=[],dbPosts=null;
+const merge=()=>{const m=new Map();(dbPosts||[]).forEach(p=>p&&p.id&&m.set(p.id,p));filePosts.forEach(p=>p&&p.id&&m.set(p.id,p));posts=[...m.values()];loaded=true;render()};
+(async()=>{try{const r=await fetch('../kabu.json',{cache:'no-store'});KB=r.ok?await r.json():null}catch(e){KB=null}if(viewName()==='kabu'||viewName()==='daily')render()})();
+(async()=>{try{const r=await fetch('../data.json',{cache:'no-store'});data=r.ok?await r.json():null}catch(e){data=null}const v=viewName();if(v==='data'||v==='war')render()})();
+(async()=>{try{const r=await fetch('../glossary.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const t=j&&j.terms;if(!t||typeof t!=='object')return;let n=0;
+  for(const [k,v] of Object.entries(t)){if(typeof k!=='string'||typeof v!=='string')continue;const kk=k.trim(),vv=v.trim();if(!kk||kk.length>20||!vv||vv.length>200||/[<>"'&\u0000-\u001f]/.test(kk)||/^\d+$/.test(kk)||GL[kk])continue;GL[kk]=vv;n++}
+  if(n){glBuild();if(typeof loaded==='undefined'||loaded)render()}}catch(e){}})();
+(async()=>{try{const r=await fetch('../tabs.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&typeof j==='object'){TONE=j;const v=viewName();if(v==='data'||v==='war')render()}}catch(e){}})();
+const fileP=(async()=>{try{const r=await fetch('../posts.json',{cache:'no-store'});const j=r.ok?await r.json():[];filePosts=Array.isArray(j)?j:[]}catch(e){filePosts=[]}})();
+const timer=setTimeout(async()=>{if(!loaded){await fileP;merge()}},8000);
+(async()=>{
+  let db=null;try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  await fileP;
+  if(!db){clearTimeout(timer);merge();return}
+  try{db.collection('posts').onSnapshot(s=>{clearTimeout(timer);dbPosts=s.docs.map(d=>({id:d.id,...d.data()}));merge()},()=>{clearTimeout(timer);merge()})}catch(e){clearTimeout(timer);merge()}
+})();
+let FL=[],flAll=false;
+const flD=s=>{const d=new Date(s);return isNaN(d)?null:d};
+const flF=new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const flT=s=>{const d=flD(s);if(!d)return '';const p=flF.formatToParts(d),g=t=>(p.find(x=>x.type===t)||{}).value||'';return `${g('month')}/${g('day')} ${g('hour')}:${g('minute')}`};
+function flPaint(){const el=$('flash'),ul=$('fll');if(!el||!ul)return;const now=Date.now();
+  const xs=FL.filter(x=>x&&typeof x==='object'&&x.title&&flD(x.t)&&now-flD(x.t)<96*3600e3&&flD(x.t)-now<3600e3).sort((a,b)=>flD(b.t)-flD(a.t)).slice(0,1);
+  if(!xs.length){el.hidden=true;return}
+  const open=new Set([...ul.querySelectorAll('details[open]')].map(d=>d.dataset.k));
+  const show=xs;
+  ul.innerHTML=show.map(x=>{const k=esc(x.id||x.t+x.title);return `<li><details data-k="${k}"${open.has(k)?' open':''}><summary><span class="ft num">${flT(x.t)}</span>${x.tag?`<span class="ftag">${esc(x.tag)}</span>`:''}<span class="fti">${esc(x.title)}</span></summary><div class="fb">${x.body?`<p>${fmt(x.body,true)}</p>`:''}${x.rel?`<p class="note">関係する銘柄：${esc(x.rel)}</p>`:''}${x.src?`<span class="src">出典 ${A(x.url,x.src)}</span>`:''}</div></details></li>`}).join('');
+  el.hidden=false;setHH()}
+document.addEventListener('click',e=>{if(e.target.id==='flmore'){e.preventDefault();flAll=!flAll;flPaint()}});
+async function flLoad(){try{const r=await fetch('../flash.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();FL=Array.isArray(j&&j.items)?j.items:[];flPaint()}catch(e){}}
+flLoad();setInterval(flLoad,5*60e3);
+render();
+}
+</script>
+
+</body></html>
