@@ -455,7 +455,6 @@ ol.buys b.h{font-size:1em!important}
 
 <main class="g"><div class="w" id="view"><div class="empty"><b>読み込み中</b>記事を取得している</div></div></main>
 
-<footer class="g"><div class="w">砂糖・天然ガス・原油・金と株式の市況のまとめ。投資の勧誘を目的としたものではない。数字と見通しは各号の作成時点のもので、各材料の下に出典と日付を記し、元記事が確認できるものはリンクを付けた。</div></footer>
 
 <script>
 {
@@ -659,10 +658,7 @@ function daily(){
   const ql=q.trim(),AL=sorted().filter(x=>(!fItem||(x.items||[]).some(y=>y.name===fItem))&&(!ql||[x.title,x.lead,JSON.stringify(x.items||[])].join(' ').includes(ql)));
   return `<div class="dsel"><label for="daysel">号を選ぶ</label><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;const d=ymd(x.p.date);return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${k===0?'【最新】':''}${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`:esc(x.p.date)}</option>`}).join('')}</select></div>
   ${mk?monthBody(mk):dayBody(p,S[0].id===p.id)}
-  <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>
-  <section class="arch"><h2>バックナンバー</h2>
-    <div class="tools"><input id="q" type="search" placeholder="見出し・材料で検索" value="${esc(q)}"><select id="fItem" aria-label="銘柄"><option value="">すべての銘柄</option>${names().map(n=>`<option ${n===fItem?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
-    <div id="ares">${AL.map(x=>isM(x)?`<button class="row" data-open="m:${esc(mkey(x))}" aria-current="${'m:'+mkey(x)===cur}"><span class="d">${mLong(mkey(x))}のまとめ</span><span class="t">${esc(x.title||'')}</span></button>`:`<button class="row" data-open="${esc(x.id)}" aria-current="${x.id===cur}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')||'<div class="empty">該当する号はない</div>'}</div></section>`;
+  <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>`;
 }
 const HLO=['原油','天然ガス','砂糖','金','日経平均','米国株'];
 function hlBlock(items,title){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b)=>HLO.indexOf(a.name)-HLO.indexOf(b.name));
