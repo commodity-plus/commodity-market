@@ -884,7 +884,7 @@ function dataView(){
   return `<h1>在庫・需給データ</h1><p class="lead">米国の天然ガス・原油の週間在庫と市場予想、EIA・IEAのエネルギー見通し、砂糖の生産速報と需給見通し。<span class="num">${esc(data.updated)}</span>更新。</p>
   ${st.map(x=>`<section class="box top" data-k="${esc(x.id)}" style="--c:${hueCss(x.hue)}"><h2>${esc(x.title)}</h2>${oneBox(tOne('data',x.id))}<p class="note">${esc(x.note)}</p><span class="nx">${esc(x.next)}</span>
     ${(()=>{const r=(x.rows||[]).slice(-1)[0];if(!r)return '';const df=Math.round((r.a-r.f)*10)/10,u=String(x.unit||'');
-      const j=df<0?`在庫は予想より<b>${esc(String(Math.abs(df)).replace(/\B(?=(\d{3})+(?!\d))/g,','))}${esc(u)}少なかった</b><span class="ar">→</span><b class="up">価格の支え</b>`:df>0?`在庫は予想より<b>${esc(String(df).replace(/\B(?=(\d{3})+(?!\d))/g,','))}${esc(u)}多かった</b><span class="ar">→</span><b class="dn">価格の重し</b>`:'ほぼ予想どおり';
+      const j=df<0?`在庫は予想より<b>${esc(String(Math.abs(df)).replace(/\B(?=(\d{3})+(?!\d))/g,','))}${esc(u)}少なかった</b>。<b class="up">価格の支え</b>となる材料`:df>0?`在庫は予想より<b>${esc(String(df).replace(/\B(?=(\d{3})+(?!\d))/g,','))}${esc(u)}多かった</b>。<b class="dn">価格の重し</b>となる材料`:'ほぼ予想どおり';
       return `<div class="rf"><span class="rfw">${esc(r.wk)}週（${esc(r.rel)}発表）</span><div class="rfg"><div class="rfa"><small>結果</small><b class="num">${esc(sgn(r.a))}</b></div><div class="rff"><small>予想</small><b class="num">${esc(sgn(r.f))}</b></div></div><p class="rfj">${j}</p><p class="rfu">単位：${esc(u)}。マイナスは在庫の減少</p></div>`})()}
     <div class="leg"><span><i style="background:var(--c)"></i>結果</span><span><i style="background:color-mix(in srgb,var(--c) 30%,var(--line))"></i>予想</span><span>単位：${esc(x.unit)}</span></div>
     <div class="sfig" data-st="${esc(x.id)}"></div>
