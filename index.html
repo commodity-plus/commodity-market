@@ -399,12 +399,24 @@ h1.hls{text-wrap:wrap;display:grid;gap:6px;font-size:clamp(20px,2.6vw,27px);line
 .hlm{margin:.15em 0 0!important;font-size:.75em!important}
 @media(max-width:600px){h1.hls{font-size:19px;line-height:1.5}.hl{gap:0 8px}.hl b{width:5.6em;font-size:12px}
 .dsel label{display:none}.dsel select{max-width:none;font-size:15px}}
+/* 文字の大きさを全体でそろえる（見出しだけ大きすぎないように） */
+h1{font-size:clamp(20px,2.4vw,26px)!important;line-height:1.45!important}
+h1.hls{font-size:clamp(17px,1.9vw,20px)!important;gap:2px!important}
+.hl{padding:6px 0!important}
+.hl b{font-size:12px!important;width:5.8em!important;padding:4px 0!important;margin-top:3px!important}
+.hlm{font-size:13px!important}
+.cmh h2{font-size:clamp(19px,2vw,22px)!important}
+.cmh svg{width:44px;height:44px}
+.one p{font-size:16px!important;line-height:1.8!important;font-weight:700!important}
+ol.buys b.h{font-size:1em!important}
+.lead{font-size:15.5px!important}
+@media(max-width:600px){h1{font-size:19px!important}h1.hls{font-size:16px!important}.cmh h2{font-size:19px!important}.one p{font-size:15.5px!important}}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
   <a class="brand" href="#">商品市況まとめ</a>
   <nav class="views" aria-label="ページ">
-    <a href="#" data-v="daily"><span class="lg">日々の</span>市況</a><a href="#kabu" data-v="kabu">株式</a><a href="#stock" data-v="stock"><span class="lg">過去の</span>材料</a><a href="#data" data-v="data"><span class="lg">在庫・</span>需給<span class="lg">データ</span></a><a href="#war" data-v="war">戦争<span class="lg">の続報</span></a><a href="#gloss" data-v="gloss">用語集</a>
+    <a href="#" data-v="daily"><span class="lg">日々の</span>市況</a><a href="#kabu" data-v="kabu">株式</a><a href="#stock" data-v="stock"><span class="lg">過去の</span>材料</a><a href="#data" data-v="data"><span class="lg">在庫・</span>需給<span class="lg">データ</span></a><a href="#war" data-v="war">戦争<span class="lg">の続報</span></a>
   </nav>
 </div></header>
 
@@ -828,7 +840,7 @@ function kabuView(){
   ${items.map(x=>section(x,'kabu')).join('')}
   ${calHtml(KB)}`;
 }
-const viewName=()=>({'#kabu':'kabu','#stock':'stock','#data':'data','#war':'war','#gloss':'gloss'})[location.hash]||'daily';
+const viewName=()=>({'#kabu':'kabu','#stock':'stock','#data':'data','#war':'war','#gloss':'daily'})[location.hash]||'daily';
 function render(keepFocus){
   const v=viewName();document.querySelectorAll('nav.views a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
   const el=$('view');
