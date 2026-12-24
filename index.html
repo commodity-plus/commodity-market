@@ -645,7 +645,6 @@ function hlBlock(items,title){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b)=
 function dayBody(p,latest){const items=p.items||[];
   return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div>${hlBlock(items,p.title)}${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}</div>
   <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`).join('')}</div>
-  ${(p.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${p.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
   <nav class="chips" aria-label="銘柄へ移動">${items.map(x=>`<a href="#" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,22)}${esc(x.name)}</a>`).join('')}</nav>
   ${items.map(x=>section(x,p.id)).join('')}
   ${calHtml(p)}`}
