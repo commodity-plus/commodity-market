@@ -485,6 +485,7 @@ strong.key{background:linear-gradient(transparent 70%,#fff1a8 70%)!important;fon
 .gl{border-bottom:1px dotted #bbb!important}
 .lead,.pglead{font-size:15px!important;line-height:1.8!important}
 .fti{font-size:14.5px!important}
+.ar{display:inline-block;color:var(--c,#b3261e);font-weight:900;margin:0 .3em;transform:scale(1.15)}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -661,6 +662,7 @@ function numB(seg){return seg.replace(NUM,(m,a,off,all)=>{const pv=all[off-1];re
 function fmt(t,sent,tail='',g=true){const parts=String(t??'').replace(/\*\*([^*]+?)([。．！？]+)\*\*/g,'**$1**$2').split(/\*\*/);
   const seg=x=>{if(!g)return numB(esc(x));const [w,keep]=glWrap(esc(x));return glBack(numB(w),keep)};
   let h=parts.map((x,i)=>i%2?`<strong class="key">${seg(x)}</strong>`:seg(x)).join('');
+  h=h.replace(/\s*→\s*/g,'<span class="ar">→</span>');
   if(sent){const ss=h.split(/(?<=。)(?!$)/);if(ss.length>1)return ss.map((x,i)=>`<span class="sn">${x}${i===ss.length-1?tail:''}</span>`).join('')}
   return h+tail}
 
