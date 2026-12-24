@@ -35,41 +35,36 @@ h2::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--c
 <body>
 <header><a href="./">商品市況</a><span>相場一覧の試作</span></header>
 <main>
-<p class="note">試作ページです（本番のサイトには出ていません）。値段はTradingViewの無料表示で、遅れて表示されることがあります。出ない銘柄があれば教えてください。</p>
+<p class="note">試作ページです（本番のサイトには出ていません）。先物は無料の表示では出せないため、ほぼ同じ動きをするCFDの値段です。先物の値段とは少しずれます。</p>
 <div id="groups"></div>
 </main>
 <script>
 const G=[
  ['為替・商品','#2b2b2b',[
   ['FX_IDC:USDJPY','米ドル／円','為替','🇯🇵'],
-  ['TOCOM:TCL1!','ドバイ原油','大阪','🇯🇵'],
-  ['ICEUS:SB1!','粗糖先物','ICE','🇺🇸'],
-  ['NYMEX:NG1!','天然ガス期近','NYMEX','🇺🇸'],
-  ['NYMEX:CL1!','WTI原油先物','NYMEX','🇺🇸'],
-  ['TOCOM:TGD1!','金先物','大阪','🇯🇵'],
-  ['COMEX:HG1!','銅先物','COMEX','🇺🇸'],
-  ['CBOT:ZC1!','トウモロコシ','CBOT','🇺🇸'],
-  ['ICEUS:CC1!','ココア先物','ICE','🇺🇸'],
-  ['ICEUS:KC1!','コーヒー先物','ICE','🇺🇸'],
-  ['NYMEX:NG2!','天然ガス2番','NYMEX','🇺🇸'],
-  ['COMEX:GC1!','金先物','COMEX','🇺🇸'],
-  ['COMEX:SI1!','銀先物','COMEX','🇺🇸'],
-  ['NYMEX:PL1!','プラチナ','NYMEX','🇺🇸'],
-  ['NYMEX:PA1!','パラジウム','NYMEX','🇺🇸'],
-  ['CBOT:ZW1!','小麦先物','CBOT','🇺🇸'],
-  ['CBOT:ZS1!','大豆先物','CBOT','🇺🇸']]],
+  ['TVC:USOIL','WTI原油','CFD','🇺🇸'],
+  ['TVC:UKOIL','ブレント原油','CFD','🇬🇧'],
+  ['CAPITALCOM:SUGAR','粗糖','CFD','🇺🇸'],
+  ['CAPITALCOM:NATURALGAS','天然ガス','CFD','🇺🇸'],
+  ['TVC:GOLD','金','CFD','🇺🇸'],
+  ['FX_IDC:XAUJPY','金 円建て','CFD','🇯🇵'],
+  ['TVC:SILVER','銀','CFD','🇺🇸'],
+  ['TVC:PLATINUM','プラチナ','CFD','🇺🇸'],
+  ['TVC:PALLADIUM','パラジウム','CFD','🇺🇸'],
+  ['CAPITALCOM:COPPER','銅','CFD','🇺🇸'],
+  ['CAPITALCOM:CORN','トウモロコシ','CFD','🇺🇸'],
+  ['CAPITALCOM:WHEAT','小麦','CFD','🇺🇸'],
+  ['CAPITALCOM:SOYBEAN','大豆','CFD','🇺🇸'],
+  ['CAPITALCOM:COFFEE','コーヒー','CFD','🇺🇸'],
+  ['CAPITALCOM:COCOA','ココア','CFD','🇺🇸']]],
  ['株','#b3261e',[
-  ['OSE:NK2251!','日経225先物','大阪','🇯🇵'],
-  ['TVC:NI225','日経平均株価','','🇯🇵'],
-  ['TVC:TOPIX','TOPIX','','🇯🇵'],
-  ['CBOT_MINI:YM1!','NYダウ先物','CBOT','🇺🇸'],
-  ['TVC:DJI','NYダウ','','🇺🇸'],
-  ['CME_MINI:ES1!','S&P500先物','CME','🇺🇸'],
-  ['SP:SPX','S&P500','','🇺🇸'],
-  ['CME_MINI:NQ1!','ナスダック先物','CME','🇺🇸'],
-  ['NASDAQ:IXIC','ナスダック総合','','🇺🇸'],
-  ['TVC:VIX','VIX 恐怖指数','','🇺🇸'],
-  ['TVC:US10Y','米10年債利回り','','🇺🇸']]]
+  ['PEPPERSTONE:JPN225','日経225','CFD','🇯🇵'],
+  ['CAPITALCOM:J225','日経225 その2','CFD','🇯🇵'],
+  ['FOREXCOM:DJI','NYダウ','CFD','🇺🇸'],
+  ['FOREXCOM:SPXUSD','S&P500','CFD','🇺🇸'],
+  ['FOREXCOM:NSXUSD','ナスダック100','CFD','🇺🇸'],
+  ['CAPITALCOM:VIX','VIX 恐怖指数','CFD','🇺🇸'],
+  ['TVC:US10Y','米10年債利回り','金利','🇺🇸']]]
 ];
 function quote(el){el.innerHTML='<div class="ph">読み込み中</div>';
  const w=document.createElement('div');w.className='tradingview-widget-container';const d=document.createElement('div');d.className='tradingview-widget-container__widget';w.appendChild(d);
