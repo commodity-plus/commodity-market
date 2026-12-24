@@ -11,6 +11,7 @@ body{line-break:strict}
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://commodity-plus.github.io/commodity-market/">
 <link rel="canonical" href="https://commodity-plus.github.io/commodity-market/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <meta name="claude:search" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載するサイト。日付を選んで銘柄ごとの要約・買い材料・注意・予備知識を読み、新しい材料にはnewの印が付き、前日の日米株・仮想通貨・為替・債券の動きも一言ずつ載る。過去の材料のタブでは、これまでの買い材料を銘柄ごとに検索でき、在庫・需給データでは米国の在庫と予想や EIA・IEA の見通しを表とグラフで、戦争の続報ではイランとロシア・ウクライナの出来事を時系列で見られる。マーケットレポート、相場ニュースレター。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -490,7 +491,7 @@ h1.hls{margin-bottom:0!important}
 #pane .two:not(:has(section:not([hidden]))){display:none}
 #pane .two{grid-template-columns:1fr!important}
 /* 読みやすさ：端末の標準の日本語フォントにし、文字を少し小さく・太さを控えめに */
-:root{--jp:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif}
+:root{--jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif}
 body,button,input,select,h1,h2,h3,.one p,.accn,.pgb,.flh2,.one .ol,.cols h3,.hl b,.num,.q,.nnw,.latest{font-family:var(--jp)!important}
 body{font-size:15.5px!important;line-height:1.75!important;-webkit-font-smoothing:antialiased;color:#222}
 @media(max-width:600px){body{font-size:15px!important}}
@@ -1015,7 +1016,7 @@ function render(keepFocus){
 }
 function fitHl(){const T=[...document.querySelectorAll('.hlt')];if(!T.length)return;T.forEach(t=>t.style.fontSize='');let fs=parseFloat(getComputedStyle(T[0]).fontSize);const over=()=>T.some(t=>t.scrollWidth>t.clientWidth+1);while(over()&&fs>11){fs-=0.5;T.forEach(t=>t.style.fontSize=fs+'px')}}
 window.addEventListener('resize',()=>{clearTimeout(window.__fh);window.__fh=setTimeout(fitHl,120)});
-document.fonts&&document.fonts.ready.then(()=>fitHl());
+document.fonts&&(document.fonts.ready.then(()=>fitHl()),document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>fitHl()));
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px');
 new ResizeObserver(setHH).observe($('hdr'));
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
