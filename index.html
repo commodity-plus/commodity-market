@@ -411,6 +411,11 @@ h1.hls{font-size:clamp(17px,1.9vw,20px)!important;gap:2px!important}
 ol.buys b.h{font-size:1em!important}
 .lead{font-size:15.5px!important}
 @media(max-width:600px){h1{font-size:19px!important}h1.hls{font-size:16px!important}.cmh h2{font-size:19px!important}.one p{font-size:15.5px!important}}
+/* 見出しは1行で：文字数はそのまま、入りきらないときは文字を少し小さくして収める */
+.hl{grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:0 8px!important}
+.hlt{white-space:nowrap;overflow:hidden;display:block;word-break:normal}
+.hl b{width:auto!important;min-width:3.6em;padding:3px 6px!important;margin-top:0!important;font-size:11.5px!important}
+@media(max-width:600px){.ed{padding:18px 14px 14px!important;border-radius:12px}.g{padding-left:12px!important;padding-right:12px!important}h1.hls{font-size:16px!important}.hl{gap:0 6px!important}.hl b{font-size:10.5px!important;min-width:3.4em;padding:3px 4px!important}.hlm{display:none}}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -851,8 +856,12 @@ function render(keepFocus){
   el.innerHTML=v==='kabu'?kabuView():v==='stock'?stock():v==='data'?dataView():v==='war'?war():v==='gloss'?glossView():daily();
   if(v==='data')el.querySelectorAll('[data-st]').forEach(s=>{const x=(data.stocks||[]).find(y=>y.id===s.dataset.st);if(x)stockFig(s,x)});
   if(v==='daily'){const d=el.querySelector('.day[aria-current=true]'),box=el.querySelector('.days');if(d&&box){const r=d.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.left<q.left||r.right>q.right)box.scrollLeft+=r.left-q.left-8;else if(d===box.firstElementChild)box.scrollLeft=0}}
+  fitHl();
   if(f&&$(f)){const n=$(f);n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}
 }
+function fitHl(){const T=[...document.querySelectorAll('.hlt')];if(!T.length)return;T.forEach(t=>t.style.fontSize='');let fs=parseFloat(getComputedStyle(T[0]).fontSize);const over=()=>T.some(t=>t.scrollWidth>t.clientWidth+1);while(over()&&fs>11){fs-=0.5;T.forEach(t=>t.style.fontSize=fs+'px')}}
+window.addEventListener('resize',()=>{clearTimeout(window.__fh);window.__fh=setTimeout(fitHl,120)});
+document.fonts&&document.fonts.ready.then(()=>fitHl());
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px');
 new ResizeObserver(setHH).observe($('hdr'));
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
