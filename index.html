@@ -531,8 +531,8 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 @media(max-width:600px){.dsel label{display:inline!important}.dsel select{font-size:13px!important}}
 .ed{padding-top:14px!important}
 /* 株式は下落要因を先に */
-.cols.dfirst>div:last-child{order:-1}
-@media(min-width:861px){.cols.dfirst{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.kbs{display:grid;gap:18px;margin-top:14px}.kbs h3{margin-top:0}
+
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -728,9 +728,10 @@ function section(x,pid){const bd=pid==='kabu'?(KB&&KB.date):((posts.find(q=>q.id
   const warns=(x.warns||[]).map((r,i)=>{const o=split(r,false);return `<li>${srcDay(o.src,bd)}${fvHtml(o.t,(x.warnsNew||[])[i]?NW:'')}${srcHtml(o.src,x.refs)}</li>`}).join('');
   return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
     <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
-    ${x.one?`<div class="one"><span class="ol">要点</span><p>${fmt(x.one,true)}</p></div>`:''}
-    <div class="cols${pid==='kabu'?' dfirst':''}"><div><h3>上昇材料</h3><ol class="buys">${buys||'<li>目立った新しい上昇材料なし</li>'}</ol></div>
-    <div>${warns?`<div class="warn"><h3>下落材料</h3><ul>${warns}</ul></div>`:''}${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></div></section>`;
+    ${x.one?`<div class="one"><span class="ol">${pid==='kabu'?'相場の状況':'要点'}</span><p>${fmt(x.one,true)}</p></div>`:''}
+    ${pid==='kabu'?`<div class="kbs">${warns?`<div class="warn"><h3>リスク：決済・見送りを考える理由</h3><ul>${warns}</ul></div>`:''}<div><h3>強気の材料</h3><ol class="buys">${buys||'<li>目立った強気の材料なし</li>'}</ol></div>${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></section>`:''}
+    <div class="cols"><div><h3>上昇材料</h3><ol class="buys">${buys||'<li>目立った新しい上昇材料なし</li>'}</ol></div>
+    <div>${warns?`<div class="warn"><h3>下落材料</h3><ul>${warns}</ul></div>`:''}${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></div></section>`.replace(/(<\/section>)[\s\S]*$/,'$1');
 }
 const isM=p=>!!p&&p.kind==='month';
 const mkey=p=>isM(p)?String(p.month||p.date||'').slice(0,7):String(p.date||'').slice(0,7);
