@@ -572,7 +572,7 @@ function section(x,pid){
   const warns=(x.warns||[]).map((r,i)=>{const o=split(r,false);return `<li>${fmt(o.t,true,(x.warnsNew||[])[i]?NW:'')}${srcHtml(o.src,x.refs)}</li>`}).join('');
   return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
     <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
-    ${x.one?`<div class="one"><span class="ol">ひとことで言うと</span><p>${fmt(x.one,true)}</p></div>`:''}
+    ${x.one?`<div class="one"><span class="ol">要点</span><p>${fmt(x.one,true)}</p></div>`:''}
     <div class="cols"><div><h3>買い材料</h3><ol class="buys">${buys||'<li>目立った新規の買い材料なし</li>'}</ol></div>
     <div>${warns?`<div class="warn"><h3>注意</h3><ul>${warns}</ul></div>`:''}${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></div></section>`;
 }
@@ -603,7 +603,7 @@ function daily(){
     <div id="ares">${AL.map(x=>isM(x)?`<button class="row" data-open="m:${esc(mkey(x))}" aria-current="${'m:'+mkey(x)===cur}"><span class="d">${mLong(mkey(x))}のまとめ</span><span class="t">${esc(x.title||'')}</span></button>`:`<button class="row" data-open="${esc(x.id)}" aria-current="${x.id===cur}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')||'<div class="empty">該当する号はない</div>'}</div></section>`;
 }
 function dayBody(p,latest){const items=p.items||[];
-  return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div><h1>${esc(p.title)}</h1>${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}${wxBoard(items,'きょうの相場の天気')}</div>
+  return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div><h1>${esc(p.title)}</h1>${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}</div>
   <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`).join('')}</div>
   ${(p.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${p.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
   <nav class="chips" aria-label="銘柄へ移動">${items.map(x=>`<a href="#" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,22)}${esc(x.name)}</a>`).join('')}</nav>
@@ -613,7 +613,7 @@ function monthBody(mk){
   const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk),N=[];
   (e?.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name));D.forEach(p=>(p.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name)));
   const it=n=>(e?.items||[]).find(x=>x.name===n)||{name:n};
-  return `<div class="ed"><div class="edmeta"><span class="latest">月のまとめ</span><span>${mLong(mk)}</span></div><h1>${esc(e?.title||mLabel(mk)+'のまとめ')}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}${wxBoard(N.map(it),'この月の相場の天気')}</div>
+  return `<div class="ed"><div class="edmeta"><span class="latest">月のまとめ</span><span>${mLong(mk)}</span></div><h1>${esc(e?.title||mLabel(mk)+'のまとめ')}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}</div>
   <div class="pts" aria-label="この月の要点">${N.map(n=>{const x=it(n);return x.one||x.summary?`<a href="#" class="pt" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,48)}<div><b>${esc(n)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`:''}).join('')}</div>
   <nav class="chips" aria-label="銘柄へ移動">${N.map(n=>`<a href="#" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,22)}${esc(n)}</a>`).join('')}</nav>
   ${N.map(n=>monthSec(it(n),D)).join('')}
@@ -668,7 +668,7 @@ function stock(){
   const sec=n=>{const rs=P.map(p=>({p,x:(p.items||[]).find(y=>y.name===n)})).filter(r=>r.x&&(r.x.one||r.x.summary));if(!rs.length)return '';
     return `<section class="box top" style="--c:${hue(n)}"><h2 style="color:var(--c);display:flex;align-items:center;gap:10px">${ico(n,40)}${esc(n)} <span class="note num" style="font-size:15px">${rs.length}件</span></h2>
     <ol class="ones">${rs.map(({p,x})=>isM(p)?`<li><button class="od" data-openday="m:${esc(mkey(p))}"><b>${mLabel(mkey(p))}</b><span>まとめ</span></button><div class="otx">${mvHtml(x.move)}${x.one?'':'<span class="osm">要約</span>'}${fmt(x.one||x.summary,true)}</div></li>`:oneRow(p,x)).join('')}</ol></section>`};
-  return `<div id="shead"><h1>過去の材料</h1><p class="lead">銘柄ごとに、その日の「ひとことで言うと」を新しい順に並べた。前の月の分は月のまとめ1件にまとめてある。日付を押すとその日の号が開き、細かい材料はそこで読める。材料を探すときは検索に言葉を入れると、過去の買い材料から当てはまるものが出る。</p></div>
+  return `<div id="shead"><h1>過去の材料</h1><p class="lead">銘柄ごとに、その日の「要点」を新しい順に並べた。前の月の分は月のまとめ1件にまとめてある。日付を押すとその日の号が開き、細かい材料はそこで読める。材料を探すときは検索に言葉を入れると、過去の買い材料から当てはまるものが出る。</p></div>
     ${tools}<div id="sres">${(sItem?[sItem]:N).map(sec).join('')}</div>`;
 }
 function hbars(c){const bars=(c.bars||[]).filter(b=>isFinite(Number(b.v)));if(!bars.length)return '';
@@ -689,7 +689,7 @@ function stockFig(el,st){
   draw();new ResizeObserver(draw).observe(el);
 }
 let TONE=null,KB;
-const oneBox=t=>t?`<div class="one tone"><span class="ol">ひとことで言うと</span><p>${fmt(t,true)}</p></div>`:'';
+const oneBox=t=>t?`<div class="one tone"><span class="ol">要点</span><p>${fmt(t,true)}</p></div>`:'';
 const tOne=(g,k)=>TONE&&TONE[g]&&typeof TONE[g][k]==='string'?TONE[g][k]:'';
 const oKey=o=>String(o.org||'').split(/[（(\s]/)[0].toLowerCase();
 function dataView(){
@@ -799,7 +799,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='gq')return;const q=e.tar
 function kabuView(){
   if(!KB||!Array.isArray(KB.items))return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
   const items=KB.items;
-  return `<div class="ed"><div class="edmeta"><span class="latest">株式</span><span>${fmtDate(KB.date)}</span></div><h1>${esc(KB.title)}</h1>${KB.lead?`<p class="lead">${fmt(KB.lead)}</p>`:''}${wxBoard(items,'きょうの株の天気')}</div>
+  return `<div class="ed"><div class="edmeta"><span class="latest">株式</span><span>${fmtDate(KB.date)}</span></div><h1>${esc(KB.title)}</h1>${KB.lead?`<p class="lead">${fmt(KB.lead)}</p>`:''}</div>
   <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b> ${mvHtml(x.move)}<span>${fmt(x.one,false,'',false)}</span></div></a>`).join('')}</div>
   ${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
   ${items.map(x=>section(x,'kabu')).join('')}
