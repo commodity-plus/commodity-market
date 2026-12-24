@@ -1,8 +1,8 @@
 <!doctype html><html lang="ja"><head><meta name="google-site-verification" content="z3fvlTIZuuJuXRbr1KRZUKB6T6so8Qw3PFXilE_UFN0" /><meta charset=utf8><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
-<title>Commodity Market Daily｜商品市況まとめ</title>
+<title>商品市況</title>
 <meta name="description" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載。銘柄ごとの要約・買い材料・注意点、在庫・需給データ、戦争の続報を掲載。">
-<meta property="og:title" content="Commodity Market Daily｜商品市況まとめ">
+<meta property="og:title" content="商品市況">
 <meta property="og:description" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載。銘柄ごとの要約・買い材料・注意点、在庫・需給データ、戦争の続報を掲載。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://commodity-plus.github.io/commodity-market/">
@@ -528,7 +528,8 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 .dsel{margin:6px 0 6px!important}
 .dsel select{font-size:13.5px!important;font-weight:700!important;border:1.5px solid #999!important;border-radius:8px!important;padding:5px 32px 5px 10px!important;min-height:34px;background-size:14px!important;background-position:right 10px center!important;max-width:240px!important;flex:0 1 auto!important}
 .dsel label{font-size:13px!important;font-weight:700!important;color:var(--mute)}
-@media(max-width:600px){.dsel label{display:inline!important}.dsel select{font-size:13px!important}}
+@media(max-width:600px){.dsel select{font-size:13px!important}}
+.dhint{font-size:12px;color:var(--mute);opacity:.8;white-space:nowrap}
 .ed{padding-top:14px!important}
 /* 株式は下落要因を先に */
 .kbs{display:grid;gap:18px;margin-top:14px}.kbs h3{margin-top:0}
@@ -536,7 +537,7 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
-  <a class="brand" href="#">商品市況まとめ</a>
+  <a class="brand" href="#">商品市況</a>
 </div></header>
 
 <section class="g flash" id="flash" aria-label="注目ニュース" hidden><div class="w fl"><span class="flh">注目ニュース</span><div style="flex:1;width:100%"><ul class="fll" id="fll"></ul></div></div></section>
@@ -752,7 +753,7 @@ function daily(){
   sel=cur;const mk=mOf(cur),p=mk?null:posts.find(x=>x.id===cur);
   const sid=mk?cur:(S.some(x=>x.id===cur)?cur:'m:'+mkey(p)),i=Math.max(0,S.findIndex(x=>x.id===sid));
   const ql=q.trim(),AL=sorted().filter(x=>(!fItem||(x.items||[]).some(y=>y.name===fItem))&&(!ql||[x.title,x.lead,JSON.stringify(x.items||[])].join(' ').includes(ql)));
-  return `<div class="dsel"><label for="daysel">号を選ぶ</label><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;const d=ymd(x.p.date);return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${k===0?'【最新】':''}${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`:esc(x.p.date)}</option>`}).join('')}</select></div>
+  return `<div class="dsel"><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;const d=ymd(x.p.date);return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`:esc(x.p.date)}</option>`}).join('')}</select><span class="dhint">←日付を選択</span></div>
   ${mk?monthBody(mk):dayBody(p,S[0].id===p.id)}
   <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>`;
 }
