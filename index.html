@@ -383,7 +383,22 @@ details.tip summary{color:var(--c);font-weight:900}
 /* 号の日付はプルダウンで選ぶ */
 .dsel{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
 .dsel label{font-weight:900;font-size:15px;white-space:nowrap}
-.dsel select{width:auto;min-width:260px;max-width:100%;font-weight:800;font-size:16px;border:2px solid var(--ink);border-radius:10px;padding:8px 40px 8px 14px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center/18px no-repeat;-webkit-appearance:none;appearance:none;cursor:pointer}
+.dsel select{flex:1 1 auto;width:auto;min-width:0;max-width:340px;font-weight:800;font-size:16px;border:2px solid var(--ink);border-radius:10px;padding:8px 40px 8px 14px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center/18px no-repeat;-webkit-appearance:none;appearance:none;cursor:pointer}
+/* 見出し：銘柄ごとに1行（原油：〇〇） */
+h1.hls{text-wrap:wrap;display:grid;gap:6px;font-size:clamp(20px,2.6vw,27px);line-height:1.45;margin:4px 0 12px}
+.hl{display:block;text-wrap:pretty;color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:1px dashed var(--line)}
+.hl:last-child{border-bottom:0}
+.hl b{font-weight:900;white-space:nowrap}
+.hl .hlc{font-weight:900}
+.hl:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.hlm{font-style:normal;font-size:.7em;margin-left:8px;vertical-align:.15em;white-space:nowrap}.hlm.u{color:var(--red)}.hlm.d{color:#1f5fa8}.hlm.f{color:var(--mute)}
+/* 見出しの折り返しを読みやすく：銘柄名をラベルにして、文は右の欄で折り返す */
+.hl{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:0 12px}
+.hl b{display:inline-block;justify-self:start;font-size:.62em;line-height:1;color:#fff;background:var(--c);border-radius:6px;padding:.42em .3em;margin-top:.32em;width:5.4em;text-align:center}
+.hlt{word-break:auto-phrase;line-break:strict}
+.hlm{margin:.15em 0 0!important;font-size:.75em!important}
+@media(max-width:600px){h1.hls{font-size:19px;line-height:1.5}.hl{gap:0 8px}.hl b{width:5.6em;font-size:12px}
+.dsel label{display:none}.dsel select{max-width:none;font-size:15px}}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -599,15 +614,19 @@ function daily(){
   sel=cur;const mk=mOf(cur),p=mk?null:posts.find(x=>x.id===cur);
   const sid=mk?cur:(S.some(x=>x.id===cur)?cur:'m:'+mkey(p)),i=Math.max(0,S.findIndex(x=>x.id===sid));
   const ql=q.trim(),AL=sorted().filter(x=>(!fItem||(x.items||[]).some(y=>y.name===fItem))&&(!ql||[x.title,x.lead,JSON.stringify(x.items||[])].join(' ').includes(ql)));
-  return `<div class="dsel"><label for="daysel">号を選ぶ</label><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)}のまとめ</option>`;return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${fmtDate(x.p.date)}${k===0?'　最新号':''}</option>`}).join('')}</select></div>
+  return `<div class="dsel"><label for="daysel">号を選ぶ</label><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;const d=ymd(x.p.date);return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${k===0?'【最新】':''}${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`:esc(x.p.date)}</option>`}).join('')}</select></div>
   ${mk?monthBody(mk):dayBody(p,S[0].id===p.id)}
   <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>
   <section class="arch"><h2>バックナンバー</h2>
     <div class="tools"><input id="q" type="search" placeholder="見出し・材料で検索" value="${esc(q)}"><select id="fItem" aria-label="銘柄"><option value="">すべての銘柄</option>${names().map(n=>`<option ${n===fItem?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
     <div id="ares">${AL.map(x=>isM(x)?`<button class="row" data-open="m:${esc(mkey(x))}" aria-current="${'m:'+mkey(x)===cur}"><span class="d">${mLong(mkey(x))}のまとめ</span><span class="t">${esc(x.title||'')}</span></button>`:`<button class="row" data-open="${esc(x.id)}" aria-current="${x.id===cur}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')||'<div class="empty">該当する号はない</div>'}</div></section>`;
 }
+const HLO=['原油','天然ガス','砂糖','金','日経平均','米国株'];
+function hlBlock(items,title){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b)=>HLO.indexOf(a.name)-HLO.indexOf(b.name));
+  if(!L.length)return `<h1>${esc(title)}</h1>`;
+  return `<h1 class="hls">${L.map(x=>`<a href="#" class="hl" data-jump="c-${esc(x.name)}"><b style="--c:${hue(x.name)}">${esc(x.name)}</b><span class="hlt">${esc(x.hl)}</span>${x.move&&x.move.dir?`<em class="hlm ${({'上昇':'u','下落':'d'})[x.move.dir]||'f'}">${({'上昇':'▲','下落':'▼'})[x.move.dir]||'―'}</em>`:''}</a>`).join('')}</h1>`}
 function dayBody(p,latest){const items=p.items||[];
-  return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div><h1>${esc(p.title)}</h1>${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}</div>
+  return `<div class="ed"><div class="edmeta">${latest?'<span class="latest">最新号</span>':''}<span>${fmtDate(p.date)}</span></div>${hlBlock(items,p.title)}${p.lead?`<p class="lead">${fmt(p.lead)}</p>`:''}</div>
   <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`).join('')}</div>
   ${(p.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${p.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
   <nav class="chips" aria-label="銘柄へ移動">${items.map(x=>`<a href="#" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,22)}${esc(x.name)}</a>`).join('')}</nav>
@@ -803,7 +822,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='gq')return;const q=e.tar
 function kabuView(){
   if(!KB||!Array.isArray(KB.items))return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
   const items=KB.items;
-  return `<div class="ed"><div class="edmeta"><span class="latest">株式</span><span>${fmtDate(KB.date)}</span></div><h1>${esc(KB.title)}</h1>${KB.lead?`<p class="lead">${fmt(KB.lead)}</p>`:''}</div>
+  return `<div class="ed"><div class="edmeta"><span class="latest">株式</span><span>${fmtDate(KB.date)}</span></div>${hlBlock(items,KB.title)}${KB.lead?`<p class="lead">${fmt(KB.lead)}</p>`:''}</div>
   <div class="pts" aria-label="今日の要点">${items.map(x=>`<a href="#" class="pt" data-jump="c-${esc(x.name)}" style="--c:${hue(x.name)}">${ico(x.name,48)}<div><b>${esc(x.name)}</b> ${mvHtml(x.move)}<span>${fmt(x.one,false,'',false)}</span></div></a>`).join('')}</div>
   ${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}
   ${items.map(x=>section(x,'kabu')).join('')}
