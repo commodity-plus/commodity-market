@@ -662,7 +662,7 @@ function numB(seg){return seg.replace(NUM,(m,a,off,all)=>{const pv=all[off-1];re
 function fmt(t,sent,tail='',g=true){const parts=String(t??'').replace(/\*\*([^*]+?)([。．！？]+)\*\*/g,'**$1**$2').split(/\*\*/);
   const seg=x=>{if(!g)return numB(esc(x));const [w,keep]=glWrap(esc(x));return glBack(numB(w),keep)};
   let h=parts.map((x,i)=>i%2?`<strong class="key">${seg(x)}</strong>`:seg(x)).join('');
-  h=h.replace(/\s*→\s*/g,'<span class="ar">→</span>');
+  h=h.replace(/\s*→\s*/g,'<span class="ar">→</span>');h=h.replace(/継続注意（重要）：/g,'継続（重要）：').replace(/目立った新規の買い材料なし/g,'目立った新しい上昇要因なし');
   if(sent){const ss=h.split(/(?<=。)(?!$)/);if(ss.length>1)return ss.map((x,i)=>`<span class="sn">${x}${i===ss.length-1?tail:''}</span>`).join('')}
   return h+tail}
 
@@ -676,8 +676,8 @@ function section(x,pid){
   return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
     <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
     ${x.one?`<div class="one"><span class="ol">要点</span><p>${fmt(x.one,true)}</p></div>`:''}
-    <div class="cols"><div><h3>買い材料</h3><ol class="buys">${buys||'<li>目立った新規の買い材料なし</li>'}</ol></div>
-    <div>${warns?`<div class="warn"><h3>注意</h3><ul>${warns}</ul></div>`:''}${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></div></section>`;
+    <div class="cols"><div><h3>上昇要因</h3><ol class="buys">${buys||'<li>目立った新しい上昇要因なし</li>'}</ol></div>
+    <div>${warns?`<div class="warn"><h3>下落要因</h3><ul>${warns}</ul></div>`:''}${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></div></section>`;
 }
 const isM=p=>!!p&&p.kind==='month';
 const mkey=p=>isM(p)?String(p.month||p.date||'').slice(0,7):String(p.date||'').slice(0,7);
