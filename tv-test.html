@@ -17,75 +17,67 @@ header a{color:var(--ink);font-weight:800;text-decoration:none;font-size:17px}
 header span{font-size:12px;color:var(--mute)}
 main{max-width:1100px;margin:0 auto;padding:10px 8px 40px}
 .note{font-size:12px;color:var(--mute);margin:0 4px 8px;line-height:1.6}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 8px;display:flex;gap:6px;flex-wrap:wrap}
-.p{border:1.5px solid #3d4a5c;background:var(--card);color:#3d4a5c;border-radius:8px;padding:6px 12px;font:800 13.5px "Noto Sans JP",sans-serif;cursor:pointer}
-.p[aria-pressed=true]{background:#3d4a5c;color:#fff}
-.p:active{transform:translateY(1px)}
 h2{font-size:15px;margin:14px 4px 6px;display:flex;align-items:center;gap:8px}
 h2::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--c)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
-.tile{background:var(--card);border-radius:10px;overflow:hidden;height:170px;position:relative;border-top:4px solid var(--c)}
-.tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--mute);text-align:center;padding:8px}
+.tile{background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tile .hd{display:flex;align-items:baseline;gap:6px;padding:7px 9px 5px;background:linear-gradient(#fafafa,#ececec);border-bottom:1px solid var(--line)}
+.tile .fl{font-size:16px;line-height:1}
+.tile .nm{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tile .ex{font-size:10.5px;font-weight:700;color:var(--mute);white-space:nowrap}
+.tile .qb{height:82px;position:relative}
+.tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mute)}
 .tile .tradingview-widget-container{position:relative;z-index:1}
-.tile .lb{position:absolute;left:0;right:0;bottom:0;z-index:2;font-size:11px;font-weight:700;background:rgba(255,255,255,.92);padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 </style>
 </head>
 <body>
 <header><a href="./">商品市況</a><span>相場一覧の試作</span></header>
 <main>
 <p class="note">試作ページです（本番のサイトには出ていません）。値段はTradingViewの無料表示で、遅れて表示されることがあります。出ない銘柄があれば教えてください。</p>
-<div class="bar" id="bar"></div>
 <div id="groups"></div>
 </main>
 <script>
 const G=[
  ['為替・商品','#2b2b2b',[
-  ['FX_IDC:USDJPY','米ドル／円'],
-  ['TOCOM:TCL1!','ドバイ原油先物（東京）'],
-  ['ICEUS:SB1!','粗糖先物'],
-  ['NYMEX:NG1!','天然ガス先物（期近）'],
-  ['NYMEX:CL1!','WTI原油先物'],
-  ['TOCOM:TGD1!','金先物（東京）'],
-  ['COMEX:HG1!','銅先物'],
-  ['CBOT:ZC1!','トウモロコシ先物'],
-  ['ICEUS:CC1!','ココア先物'],
-  ['ICEUS:KC1!','コーヒー先物'],
-  ['NYMEX:NG2!','天然ガス先物（2番限）'],
-  ['COMEX:GC1!','金先物（NY）'],
-  ['COMEX:SI1!','銀先物'],
-  ['NYMEX:PL1!','プラチナ先物'],
-  ['NYMEX:PA1!','パラジウム先物'],
-  ['CBOT:ZW1!','小麦先物'],
-  ['CBOT:ZS1!','大豆先物']]],
+  ['FX_IDC:USDJPY','米ドル／円','為替','🇯🇵'],
+  ['TOCOM:TCL1!','ドバイ原油','大阪','🇯🇵'],
+  ['ICEUS:SB1!','粗糖先物','ICE','🇺🇸'],
+  ['NYMEX:NG1!','天然ガス期近','NYMEX','🇺🇸'],
+  ['NYMEX:CL1!','WTI原油先物','NYMEX','🇺🇸'],
+  ['TOCOM:TGD1!','金先物','大阪','🇯🇵'],
+  ['COMEX:HG1!','銅先物','COMEX','🇺🇸'],
+  ['CBOT:ZC1!','トウモロコシ','CBOT','🇺🇸'],
+  ['ICEUS:CC1!','ココア先物','ICE','🇺🇸'],
+  ['ICEUS:KC1!','コーヒー先物','ICE','🇺🇸'],
+  ['NYMEX:NG2!','天然ガス2番','NYMEX','🇺🇸'],
+  ['COMEX:GC1!','金先物','COMEX','🇺🇸'],
+  ['COMEX:SI1!','銀先物','COMEX','🇺🇸'],
+  ['NYMEX:PL1!','プラチナ','NYMEX','🇺🇸'],
+  ['NYMEX:PA1!','パラジウム','NYMEX','🇺🇸'],
+  ['CBOT:ZW1!','小麦先物','CBOT','🇺🇸'],
+  ['CBOT:ZS1!','大豆先物','CBOT','🇺🇸']]],
  ['株','#b3261e',[
-  ['OSE:NK2251!','日経225先物（大阪）'],
-  ['TVC:NI225','日経平均株価'],
-  ['TVC:TOPIX','TOPIX'],
-  ['CBOT_MINI:YM1!','NYダウ先物'],
-  ['TVC:DJI','NYダウ'],
-  ['CME_MINI:ES1!','S&P500先物'],
-  ['SP:SPX','S&P500'],
-  ['CME_MINI:NQ1!','ナスダック100先物'],
-  ['NASDAQ:IXIC','ナスダック総合'],
-  ['TVC:VIX','VIX（恐怖指数）'],
-  ['TVC:US10Y','米10年債利回り']]]
+  ['OSE:NK2251!','日経225先物','大阪','🇯🇵'],
+  ['TVC:NI225','日経平均株価','','🇯🇵'],
+  ['TVC:TOPIX','TOPIX','','🇯🇵'],
+  ['CBOT_MINI:YM1!','NYダウ先物','CBOT','🇺🇸'],
+  ['TVC:DJI','NYダウ','','🇺🇸'],
+  ['CME_MINI:ES1!','S&P500先物','CME','🇺🇸'],
+  ['SP:SPX','S&P500','','🇺🇸'],
+  ['CME_MINI:NQ1!','ナスダック先物','CME','🇺🇸'],
+  ['NASDAQ:IXIC','ナスダック総合','','🇺🇸'],
+  ['TVC:VIX','VIX 恐怖指数','','🇺🇸'],
+  ['TVC:US10Y','米10年債利回り','','🇺🇸']]]
 ];
-const P=[['1D','1日'],['5D','5日'],['1M','1か月'],['3M','3か月'],['12M','1年']];
-let per='1D';
-function tile(el){const [sym,name]=[el.dataset.s,el.dataset.n];el.innerHTML=`<div class="ph">${name}<br>読み込み中</div>`;
- const w=document.createElement('div');w.className='tradingview-widget-container';w.style.height='100%';const d=document.createElement('div');d.className='tradingview-widget-container__widget';d.style.height='100%';w.appendChild(d);
- const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';s.async=true;
- s.text=JSON.stringify({symbol:sym,width:'100%',height:'100%',locale:'ja',dateRange:per,colorTheme:'light',isTransparent:true,autosize:true,trendLineColor:el.dataset.c,underLineColor:el.dataset.c+'1f',underLineBottomColor:'rgba(255,255,255,0)',noTimeScale:false,chartOnly:false});
- w.appendChild(s);el.appendChild(w);const lb=document.createElement('div');lb.className='lb';lb.textContent=name;el.appendChild(lb);el.dataset.done=per}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.target.dataset.done!==per)tile(e.target)}),{rootMargin:'300px'});
-function paint(){document.getElementById('bar').innerHTML=P.map(([k,l])=>`<button class="p" aria-pressed="${k===per}" data-p="${k}">${l}</button>`).join('');
- const g=document.getElementById('groups');
- if(!g.children.length){g.innerHTML=G.map(([t,c,l])=>`<h2 style="--c:${c}">${t}</h2><div class="grid">${l.map(([s,n])=>`<div class="tile" style="--c:${c}" data-s="${s}" data-n="${n}" data-c="${c}"></div>`).join('')}</div>`).join('');document.querySelectorAll('.tile').forEach(t=>io.observe(t))}
- else document.querySelectorAll('.tile').forEach(t=>{const r=t.getBoundingClientRect();if(r.bottom>-300&&r.top<innerHeight+300)tile(t)})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){per=b.dataset.p;paint()}});
-paint();
+function quote(el){el.innerHTML='<div class="ph">読み込み中</div>';
+ const w=document.createElement('div');w.className='tradingview-widget-container';const d=document.createElement('div');d.className='tradingview-widget-container__widget';w.appendChild(d);
+ const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js';s.async=true;
+ s.text=JSON.stringify({symbol:el.dataset.s,width:'100%',isTransparent:true,colorTheme:'light',locale:'ja'});w.appendChild(s);el.appendChild(w)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);quote(e.target)}}),{rootMargin:'400px'});
+document.getElementById('groups').innerHTML=G.map(([t,c,l])=>`<h2 style="--c:${c}">${t}</h2><div class="grid">${l.map(([s,n,x,f])=>`<div class="tile"><div class="hd"><span class="fl">${f}</span><span class="nm">${n}</span>${x?`<span class="ex">${x}</span>`:''}</div><div class="qb" data-s="${s}"></div></div>`).join('')}</div>`).join('');
+document.querySelectorAll('.qb').forEach(q=>io.observe(q));
 </script>
 </body>
 </html>
