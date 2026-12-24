@@ -339,7 +339,6 @@ ol.buys>li{padding-left:30px}
 .qch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.qch button{padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:13.5px;cursor:pointer}.qch button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .qc{background:var(--paper);border-radius:14px;padding:12px 14px;margin:0 0 12px;border-left:6px solid var(--c)}
 .qc .qt{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}.qc .qg{background:var(--c);color:#fff;border-radius:6px;padding:2px 8px;font-weight:800}
-.qc .qcp{margin-left:auto;font-size:12.5px;font-weight:800;border:1.5px solid var(--c);color:var(--c);background:var(--card);border-radius:8px;padding:4px 10px;cursor:pointer}
 .qc .qq{font-size:17px;font-weight:700;line-height:1.65;margin:8px 0 6px}
 .qc .qw{margin:0;font-size:13.5px;line-height:1.5}.qc .qw b{display:block}.qc .qw span{color:var(--mute)}
 .qc .qcond{margin:6px 0 0;font-size:13px;background:#fff6e5;border-radius:8px;padding:6px 8px}.qc .src{display:inline-block;margin-top:8px}
@@ -1052,14 +1051,10 @@ const QCH=[['all','すべて'],['原油','原油'],['天然ガス','天然ガス
 function quotesView(){if(QT===undefined)return '<div class="empty"><b>読み込み中</b></div>';
   const L=QT.filter(x=>x&&x.q&&(QF==='all'||(QF==='株'?/株/.test(x.item):x.item===QF))).sort((a,b)=>String(b.d).localeCompare(String(a.d)));
   const md=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?`${+m[2]}/${+m[3]}`:esc(d)};
-  return `<div class="pane-in qs"><p class="qsl">号に載った発言を新しい順に。銘柄で絞り込み、「コピー」でそのままLINEなどに貼れる。</p>
+  return `<div class="pane-in qs"><p class="qsl">号に載った発言を新しい順に。銘柄で絞り込める。</p>
   <div class="qch" role="group">${QCH.map(([k,l])=>`<button data-qf="${esc(k)}" aria-pressed="${QF===k}">${esc(l)}</button>`).join('')}</div>
-  ${L.length?L.map(x=>{const c=x.side==='bear'?'#b3261e':(hue(x.item)||'#c2410c');return `<div class="qc" style="--c:${c}"><div class="qt"><span class="qg">${esc(x.item)}${x.side==='bear'?'・弱気':''}</span><span class="num">${md(x.d)}</span><button class="qcp" data-cq="${esc(x.id)}">コピー</button></div><p class="qq">『${esc(x.q)}』</p><p class="qw"><b>${esc(x.who)}</b>${x.org?`<span>${esc(x.org)}</span>`:''}</p>${x.cond?`<p class="qcond">${esc(x.cond)}</p>`:''}<span class="src">出典 ${A(x.url,x.src)}</span></div>`}).join(''):'<div class="empty">この銘柄の発言はまだありません。</div>'}</div>`}
-document.addEventListener('click',async e=>{const f=e.target.closest('[data-qf]');if(f){QF=f.dataset.qf;paintPane(false);return}
-  const b=e.target.closest('[data-cq]');if(!b)return;const x=(QT||[]).find(y=>y.id===b.dataset.cq);if(!x)return;
-  const t=`${x.who}${x.org?`（${x.org}）`:''}は『${x.q}』と述べた。${x.cond?x.cond+'。':''}（出典：${x.src}${x.url?' '+x.url:''}）`;
-  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(err){try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}
-  b.textContent=ok?'コピーしました':'コピーできません';setTimeout(()=>{b.textContent='コピー'},1600)});
+  ${L.length?L.map(x=>{const c=x.side==='bear'?'#b3261e':(hue(x.item)||'#c2410c');return `<div class="qc" style="--c:${c}"><div class="qt"><span class="qg">${esc(x.item)}${x.side==='bear'?'・弱気':''}</span><span class="num">${md(x.d)}</span></div><p class="qq">『${esc(x.q)}』</p><p class="qw"><b>${esc(x.who)}</b>${x.org?`<span>${esc(x.org)}</span>`:''}</p>${x.cond?`<p class="qcond">${esc(x.cond)}</p>`:''}<span class="src">出典 ${A(x.url,x.src)}</span></div>`}).join(''):'<div class="empty">この銘柄の発言はまだありません。</div>'}</div>`}
+document.addEventListener('click',async e=>{const f=e.target.closest('[data-qf]');if(f){QF=f.dataset.qf;paintPane(false)}});
 (async()=>{try{const r=await fetch('kabu.json',{cache:'no-store'});KB=r.ok?await r.json():null}catch(e){KB=null}if(viewName()==='kabu')render()})();
 (async()=>{try{const r=await fetch('data.json',{cache:'no-store'});data=r.ok?await r.json():null}catch(e){data=null}const v=viewName();if(v==='data'||v==='war')render();else if(v==='daily'&&(PANE==='data'||PANE==='war'))paintPane()})();
 (async()=>{try{const r=await fetch('glossary.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();const t=j&&j.terms;if(!t||typeof t!=='object')return;let n=0;
