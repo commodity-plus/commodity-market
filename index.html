@@ -580,7 +580,7 @@ const NW='<span class="nw">new</span>';
 const sgn=(v,d)=>{const n=Number(v);return (n>0?'+':'')+n.toLocaleString('ja-JP',{maximumFractionDigits:d??1})};
 const hueCss=h=>/^(#[0-9a-fA-F]{3,8}|var\(--[a-z]+\)|light-dark\(#[0-9a-fA-F]{3,8},#[0-9a-fA-F]{3,8}\))$/.test(String(h||''))?h:'var(--link)';
 function cut(t){t=String(t||'').trim();let src='';if(t.endsWith('）')){let d=0;for(let i=t.length-1;i>=0;i--){if(t[i]==='）')d++;else if(t[i]==='（'){d--;if(!d){src=t.slice(i+1,-1);t=t.slice(0,i);break}}}}return [t,src]}
-function split(raw,head){let [t,src]=cut(raw);let cont=false;if(t.startsWith('継続：')){cont=true;t=t.slice(3)}let h='';if(head){const k=t.indexOf('：');if(k>0&&k<30){h=t.slice(0,k);t=t.slice(k+1)}}return {t,src,cont,h}}
+function split(raw,head){let [t,src]=cut(raw);let cont=false;if(t.startsWith('継続：')){cont=true;t=t.slice(3)}let h='';if(head){const m=t.indexOf('：【事実】');const k=m>0?m:t.indexOf('：');if(k>0&&(m>0||k<30)){h=t.slice(0,k);t=t.slice(k+1)}}return {t,src,cont,h}}
 
 // ---- 用語の説明（押すと出る） ----
 const GL={
