@@ -930,7 +930,7 @@ function weekBody(wk){const e=posts.find(p=>isW(p)&&wkey(p)===wk),D=dailyL().fil
   const days=D.length?`<section class="wkdays"><h2 class="wkh">日ごとのまとめ</h2>${D.map(p=>{const d=ymd(p.date),d2=p.date2?ymd(p.date2):null;
     return `<details class="wkday"><summary class="wkdh"><b>${md(p.date)}${d2?'〜'+d2.getDate():''}</b><span>${d?(d2?'土日':WD[d.getDay()]+'曜'):''}</span><i class="wkdo">▼ 開く</i></summary><ul>${accOrd(p.items||[]).map(x=>{const t=x.hl||plain(x.one||x.summary).split('。')[0]+'。';return `<li><b style="--c:${hue(x.name)}">${esc(x.name)}</b><span>${x.move&&x.move.dir?`<em class="wkmv">${mvHtml(x.move)}</em>`:''}${x.hl?hlK(x.hl):esc(t)}</span></li>`}).join('')}</ul><button class="wkopen" data-open="${esc(p.id)}">この日の号を開く ›</button></details>`}).join('')}</section>`:'';
   CURP=D.length?D[D.length-1]:(dailyL()[0]||null);WKMODE=true;
-  return top+wsec+days}
+  return top+days}
 function monthBody(mk){const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk);CURP=D[0]||dailyL()[0]||null;WKMODE=true;
   return periodBody(e,D,{tag:'月のまとめ',label:mLong(mk),title:mLabel(mk)+'のまとめ',u:'この月',arch:'この月の号'})}
 function periodBody(e,D,L){const N=[];
