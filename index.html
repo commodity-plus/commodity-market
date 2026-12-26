@@ -593,14 +593,6 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 .wkday li .wkmv{display:block;font-style:normal;margin-bottom:2px}.wkday li .mv{font-size:12px;white-space:nowrap}
 .wkday .lo{color:var(--mute);font-weight:500}.wkday .hi{font-weight:800}.wkday .mk{font-weight:900;padding:0 .15em;border-radius:3px;background:#fde8e6;color:#b3261e}.wkday .mk.d{background:#e6eefb;color:#1f5fa8}.wkday .mk.f{background:var(--line);color:var(--ink)}
 .wkhl .lo{color:var(--mute);font-weight:500}.wkhl .hi{font-weight:900}.wkhl .mk{font-weight:900;padding:0 .15em;border-radius:3px;background:#fde8e6;color:#b3261e}.wkhl .mk.d{background:#e6eefb;color:#1f5fa8}.wkhl .mk.f{background:var(--line)}
-.dbar{display:flex;align-items:stretch;gap:6px;margin:8px 0 10px}
-.dchips{flex:1;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px}
-.dchips::-webkit-scrollbar{display:none}
-.dchip{flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:58px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
-.dchip b{font:900 16px/1.2 "Libre Franklin","Noto Sans JP",sans-serif}.dchip small{font-size:11px;font-weight:700;color:var(--mute);margin-top:2px;white-space:nowrap}
-.dchip.we small{color:#1f5fa8}.dchip.wk{background:color-mix(in srgb,var(--card) 85%,#d9c27a)}.dchip.wk b{font-size:13.5px}.dchip.mo{background:color-mix(in srgb,var(--card) 85%,#9fb3c8)}
-.dchip.on{background:var(--ink);border-color:var(--ink);color:var(--card)}.dchip.on small{color:color-mix(in srgb,var(--card) 80%,transparent)}
-.dnav{flex:0 0 34px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;font-size:22px;font-weight:900;color:var(--ink);cursor:pointer}.dnav:disabled{opacity:.3;cursor:default}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -817,7 +809,7 @@ const isW=p=>!!p&&p.kind==='week';
 const monOf=s=>{const d=ymd(s);if(!d)return '';d.setDate(d.getDate()-((d.getDay()+6)%7));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const wkey=p=>isW(p)?String(p.week||monOf(p.date)):monOf(p.date);
 const wOf=id=>String(id||'').startsWith('w:')?String(id).slice(2):null;
-const wLabel=k=>{const a=ymd(k);if(!a)return esc(k);const b=new Date(a);b.setDate(b.getDate()+4);return `${a.getMonth()+1}/${a.getDate()}〜${b.getMonth()!==a.getMonth()?(b.getMonth()+1)+'/':''}${b.getDate()}`};
+const wLabel=k=>{const a=ymd(k);if(!a)return esc(k);const b=new Date(a);b.setDate(b.getDate()+4);return `${a.getMonth()+1}月${a.getDate()}日〜${b.getMonth()!==a.getMonth()?(b.getMonth()+1)+'月':''}${b.getDate()}日`};
 const mkey=p=>isM(p)?String(p.month||p.date||'').slice(0,7):String(p.date||'').slice(0,7);
 const dailyL=()=>sorted().filter(p=>!isM(p)&&!isW(p));
 const curMonth=()=>{const d=dailyL()[0];return d?mkey(d):''};
@@ -839,12 +831,7 @@ function daily(){
   sel=cur;const mk=mOf(cur),wk=wOf(cur),p=(mk||wk)?null:posts.find(x=>x.id===cur);
   const sid=(mk||wk)?cur:(S.some(x=>x.id===cur)?cur:(S.some(x=>x.id==='w:'+wkey(p))?'w:'+wkey(p):'m:'+mkey(p))),i=Math.max(0,S.findIndex(x=>x.id===sid));
   const ql=q.trim(),AL=sorted().filter(x=>(!fItem||(x.items||[]).some(y=>y.name===fItem))&&(!ql||[x.title,x.lead,JSON.stringify(x.items||[])].join(' ').includes(ql)));
-  const chip=x=>{if(x.mk){const m=/^(\d{4})-(\d{2})$/.exec(x.mk);return `<button class="dchip mo${x.id===sid?' on':''}" data-sel="m:${esc(x.mk)}"><b>${m?+m[2]+'月':esc(x.mk)}</b><small>まとめ</small></button>`}
-    if(x.wk)return `<button class="dchip wk${x.id===sid?' on':''}" data-sel="w:${esc(x.wk)}"><b>${wLabel(x.wk)}</b><small>週まとめ</small></button>`;
-    const d=ymd(x.p.date),d2=x.p.date2?ymd(x.p.date2):null,today=k===0;
-    return `<button class="dchip dy${x.id===sid?' on':''}${d&&(d.getDay()===6||d.getDay()===0)?' we':''}" data-sel="${esc(x.id)}"><b>${d?`${d.getMonth()+1}/${d.getDate()}${d2?'–'+d2.getDate():''}`:esc(x.p.date)}</b><small>${today?'最新・':''}${d?(d2?'土日':WD[d.getDay()]):''}</small></button>`};
-  let k=-1;const chips=S.map(x=>{k++;return chip(x)}).reverse();
-  return `<div class="dbar"><button class="dnav" data-go="${i+1}" ${i+1>=S.length?'disabled':''} aria-label="前の号">‹</button><div class="dchips" role="group" aria-label="号を選ぶ">${chips.join('')}</div><button class="dnav" data-go="${i-1}" ${i<=0?'disabled':''} aria-label="次の号">›</button></div>
+  return `<div class="dsel"><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;if(x.wk)return `<option value="w:${esc(x.wk)}" ${x.id===sid?'selected':''}>${wLabel(x.wk)} 週間まとめ</option>`;const d=ymd(x.p.date),d2=x.p.date2?ymd(x.p.date2):null;return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})${d2?`〜${d2.getMonth()!==d.getMonth()?(d2.getMonth()+1)+'/':''}${d2.getDate()}(${WD[d2.getDay()]})`:''}`:esc(x.p.date)}</option>`}).join('')}</select><span class="dhint">←日付を選択</span></div>
   ${mk?monthBody(mk):wk?weekBody(wk):dayBody(p,S[0].id===p.id)}
   <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>`;
 }
@@ -1147,7 +1134,6 @@ function render(keepFocus){
   const ae=document.activeElement,f=keepFocus&&ae&&ae.id,pos=f?ae.selectionStart:0;
   el.innerHTML=v==='kabu'?kabuView():v==='stock'?stock():v==='data'?dataView():v==='war'?war():v==='gloss'?glossView():daily();
   if(v==='daily')applySub();
-  if(v==='daily'){const c=el.querySelector('.dchip.on'),bx=el.querySelector('.dchips');if(c&&bx){bx.scrollLeft=c.offsetLeft-bx.clientWidth/2+c.offsetWidth/2}}
   if(v==='data')el.querySelectorAll('[data-st]').forEach(s=>{const x=(data.stocks||[]).find(y=>y.id===s.dataset.st);if(x)stockFig(s,x)});
   if(v==='daily'){const d=el.querySelector('.day[aria-current=true]'),box=el.querySelector('.days');if(d&&box){const r=d.getBoundingClientRect(),q=box.getBoundingClientRect();if(r.left<q.left||r.right>q.right)box.scrollLeft+=r.left-q.left-8;else if(d===box.firstElementChild)box.scrollLeft=0}}
   fitHl();
@@ -1165,7 +1151,6 @@ document.addEventListener('click',e=>{
     if(!clipsSet(a)){alert('このブラウザでは保存できませんでした。');return}
     document.querySelectorAll(`[data-clip="${CSS.escape(id)}"]`).forEach(b=>{const on=a.some(c=>c.id===id);b.setAttribute('aria-pressed',on);b.innerHTML=(on?'★':'☆')+`<span>${on?'保存済み':'保存'}</span>`});return}
    const ub=e.target.closest('[data-unclip]');if(ub){e.preventDefault();clipsSet(clipsGet().filter(c=>c.id!==ub.dataset.unclip));paintPane(false);return}}
-  {const ds=e.target.closest('[data-sel]');if(ds){sel=ds.dataset.sel;render();window.scrollTo(0,0);return}}
   {const pb=e.target.closest('[data-pane]');if(pb){PANE=PANE===pb.dataset.pane?null:pb.dataset.pane;paintPane(true);return}}
   {const ds=e.target.closest('[data-dsub]');if(ds){DSUB=ds.dataset.dsub;paintPane(false);return}const ws=e.target.closest('[data-wsub]');if(ws){WSUB=ws.dataset.wsub;paintPane(false);return}}
   const b=e.target.closest('[data-open],[data-openday],[data-go],[data-jump],[data-wf]');if(!b)return;
