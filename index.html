@@ -793,7 +793,23 @@ const clipId=(name,r)=>name+'|'+normH(String(r).replace(/^継続(注意（重要
 function clipBtn(x,r,kind,bd){const id=clipId(x.name,r),on=clipsGet().some(c=>c.id===id);
   return `<button class="clipb" data-clip="${esc(id)}" data-cn="${esc(x.name)}" data-ck="${kind}" data-cd="${esc(bd||'')}" aria-pressed="${on}" aria-label="${on?'保存を外す':'この材料を保存'}">${on?'★':'☆'}<span>${on?'保存済み':'保存'}</span></button>`}
 function fabN(){const b=document.getElementById('clipfab');if(!b)return;const n=clipsGet().length;b.querySelector('.fn').textContent=n;b.querySelector('.fn').hidden=!n;b.setAttribute('aria-pressed',PANE==='clip')}
-function clipView(){const a=clipsGet();if(!a.length)return '<div class="empty"><b>保存した材料はまだありません</b>各材料の「☆保存」を押すと、ここにたまります（このスマホの中にだけ保存されます）。</div>';
+const SHU='';let SHARED=null,SHLOAD=0,CSUB='all';
+function uid(){try{let u=localStorage.getItem('uid_v1');if(!u){u=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('uid_v1',u)}return u}catch(e){return ''}}
+function shPost(id,on){if(!SHU)return;const u=uid();if(!u)return;try{fetch(SHU,{method:'POST',mode:'no-cors',body:JSON.stringify({id,op:on?'add':'del',u})}).catch(()=>{})}catch(e){}
+  if(SHARED){SHARED[id]=Math.max(0,(SHARED[id]||0)+(on?1:-1));if(!SHARED[id])delete SHARED[id]}}
+function shLoad(force){if(!SHU||(!force&&SHARED)||SHLOAD)return;SHLOAD=1;fetch(SHU).then(r=>r.json()).then(j=>{SHARED=j&&typeof j==='object'?j:{}}).catch(()=>{SHARED=SHARED||{}}).finally(()=>{SHLOAD=0;if(PANE==='clip')paintPane(false)})}
+function clipItem(c,mine,n){const o=split(c.r,c.k==='u'?true:'w');return `<li class="${c.k}"><div class="clipm"><span class="clipd">${c.d?esc(c.d.slice(5).replace('-','/'))+'の号':''}</span><span class="clipk">${c.k==='u'?'▲上昇材料':'▼下落材料'}</span>${n?`<span class="clipc">${n}人が保存</span>`:''}${mine?`<button class="clipx" data-unclip="${esc(c.id)}" aria-label="保存を外す">外す</button>`:clipBtn({name:c.name},c.r,c.k,c.d)}</div>${o.h?`<b class="h">${fmt(us(o.h))}</b>`:''}${fvHtml(o.t)}${srcHtml(o.src,c.refs||{})}</li>`}
+function clipGroups(a,mine,cnt){const N=accOrd([...new Set(a.map(c=>c.name))].map(n=>({name:n}))).map(x=>x.name);
+  return N.map(n=>`<div class="clipg" style="--c:${hue(n)}"><b class="clipn">${esc(n)}</b><ul>${a.filter(c=>c.name===n).sort((p,q)=>cnt?(cnt[q.id]-cnt[p.id])||(q.d||'').localeCompare(p.d||''):(q.d||'').localeCompare(p.d||'')).map(c=>clipItem(c,mine,cnt&&cnt[c.id])).join('')}</ul></div>`).join('')}
+function allView(){if(!SHARED){shLoad();return '<div class="empty"><b>読み込み中</b>みんなの保存を取得しています。</div>'}
+  const L=[];Object.keys(SHARED).forEach(id=>{const name=id.split('|')[0],f=clipFind(name,id);if(f)L.push({id,name,k:f.k,r:f.r,refs:f.refs,d:f.d})});
+  if(!L.length)return '<div class="empty"><b>まだ誰も保存していません</b>各材料の「☆保存」を押すと、ここに集まります。</div>';
+  return `<p class="cliph">みんなが保存した材料です。保存した人数の多い順に並んでいます（名前は記録されません）。</p>${clipGroups(L,false,SHARED)}`}
+function clipView(){const a=clipsGet();
+  if(SHU){const tabs=`<div class="ctab" role="tablist"><button data-csub="all" aria-pressed="${CSUB==='all'}">みんなの保存</button><button data-csub="me" aria-pressed="${CSUB==='me'}">自分の保存 ${a.length}</button></div>`;
+    if(CSUB==='all')return `<section class="clips"><h2>★ 保存した材料</h2>${tabs}${allView()}</section>`;
+    return `<section class="clips"><h2>★ 保存した材料</h2>${tabs}${a.length?clipGroups(a,true):'<div class="empty"><b>自分の保存はまだありません</b>各材料の「☆保存」を押すと、ここにたまります。</div>'}</section>`}
+  if(!a.length)return '<div class="empty"><b>保存した材料はまだありません</b>各材料の「☆保存」を押すと、ここにたまります（このスマホの中にだけ保存されます）。</div>';
   const N=accOrd([...new Set(a.map(c=>c.name))].map(n=>({name:n}))).map(x=>x.name);
   return `<section class="clips"><h2>☆ 保存した材料 <small>${a.length}件</small></h2>${N.map(n=>`<div class="clipg" style="--c:${hue(n)}"><b class="clipn">${esc(n)}</b><ul>${a.filter(c=>c.name===n).sort((p,q)=>(q.d||'').localeCompare(p.d||'')).map(c=>{const o=split(c.r,c.k==='u'?true:'w');return `<li class="${c.k}"><div class="clipm"><span class="clipd">${c.d?esc(c.d.slice(5).replace('-','/'))+'の号':''}</span><span class="clipk">${c.k==='u'?'▲上昇材料':'▼下落材料'}</span><button class="clipx" data-unclip="${esc(c.id)}" aria-label="保存を外す">外す</button></div>${o.h?`<b class="h">${fmt(us(o.h))}</b>`:''}${fvHtml(o.t)}${srcHtml(o.src,c.refs||{})}</li>`}).join('')}</ul></div>`).join('')}</section>`}
 function clipFind(name,id){const sp=[];(CURP?[CURP]:[]).concat(posts).forEach(p=>(p.items||[]).forEach(x=>{if(x.name===name)sp.push([p,x])}));if(KB&&KB.items)KB.items.forEach(x=>{if(x.name===name)sp.push([{date:KB.date},x])});
@@ -1154,11 +1170,12 @@ setTimeout(fabN,0);window.addEventListener('hashchange',()=>{render();window.scr
 document.addEventListener('click',e=>{
   {const cb=e.target.closest('[data-clip]');if(cb){e.preventDefault();const id=cb.dataset.clip;let a=clipsGet();
     if(a.some(c=>c.id===id)){a=a.filter(c=>c.id!==id)}else{const f=clipFind(cb.dataset.cn,id);if(f){const keep={};const o=split(f.r,true);String(o.src||'').split(/[、,]/).forEach(s=>{s=s.trim();if(f.refs[s])keep[s]=f.refs[s]});a.unshift({id,name:cb.dataset.cn,k:f.k,r:f.r,refs:keep,d:f.d||cb.dataset.cd,at:Date.now()})}}
-    if(!clipsSet(a)){alert('このブラウザでは保存できませんでした。');return}
+    if(!clipsSet(a)){alert('このブラウザでは保存できませんでした。');return}shPost(id,a.some(c=>c.id===id));
     document.querySelectorAll(`[data-clip="${CSS.escape(id)}"]`).forEach(b=>{const on=a.some(c=>c.id===id);b.setAttribute('aria-pressed',on);b.innerHTML=(on?'★':'☆')+`<span>${on?'保存済み':'保存'}</span>`});fabN();return}
-   const ub=e.target.closest('[data-unclip]');if(ub){e.preventDefault();clipsSet(clipsGet().filter(c=>c.id!==ub.dataset.unclip));paintPane(false);fabN();return}}
+   const ub=e.target.closest('[data-unclip]');if(ub){e.preventDefault();clipsSet(clipsGet().filter(c=>c.id!==ub.dataset.unclip));shPost(ub.dataset.unclip,false);paintPane(false);fabN();return}}
+  {const cs=e.target.closest('[data-csub]');if(cs){e.preventDefault();CSUB=cs.dataset.csub;if(CSUB==='all')shLoad(true);paintPane(false);return}}
   {const pb=e.target.closest('[data-pane]');if(pb&&WKMODE&&!pb.classList.contains('chgi')){const t=$('c-'+pb.dataset.pane);if(t){e.preventDefault();t.scrollIntoView({block:'start',behavior:'smooth'});return}}
-   if(pb){PANE=PANE===pb.dataset.pane?null:pb.dataset.pane;paintPane(true);return}}
+   if(pb){PANE=PANE===pb.dataset.pane?null:pb.dataset.pane;if(PANE==='clip')shLoad(true);paintPane(true);return}}
   {const ds=e.target.closest('[data-dsub]');if(ds){DSUB=ds.dataset.dsub;paintPane(false);return}const ws=e.target.closest('[data-wsub]');if(ws){WSUB=ws.dataset.wsub;paintPane(false);return}}
   const b=e.target.closest('[data-open],[data-openday],[data-go],[data-jump],[data-wf]');if(!b)return;
   if(b.dataset.jump&&viewName()==='daily'&&$('pane')){e.preventDefault();PANE=b.dataset.jump.slice(2);paintPane(true);return}if(b.dataset.jump){e.preventDefault();{const t=$(b.dataset.jump),d=t&&t.closest('details');if(d)d.open=true}$(b.dataset.jump)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
@@ -1220,7 +1237,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.pgb');if(
 <button id="clipfab" type="button" data-pane="clip" aria-label="保存した材料を開く"><span class="fs">★</span><small>保存</small><span class="fn" hidden>0</span></button>
 <style>#clipfab{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(88px + env(safe-area-inset-bottom));z-index:51;width:56px;height:56px;border-radius:50%;border:0;background:#b8860b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 22px/1 system-ui,sans-serif;box-shadow:0 4px 0 #7a5a00,0 6px 16px rgb(0 0 0/.2);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #clipfab small{font:800 10px/1 system-ui,sans-serif;margin-top:1px}#clipfab .fn{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#b3261e;color:#fff;font:800 12px/22px system-ui,sans-serif;box-sizing:border-box}
-#clipfab:active{transform:translateY(4px);box-shadow:0 0 0 #7a5a00}main{padding-bottom:150px}@media print{#clipfab{display:none}}</style>
+#clipfab:active{transform:translateY(4px);box-shadow:0 0 0 #7a5a00}main{padding-bottom:150px}.ctab{display:flex;gap:8px;margin:0 0 12px}.ctab button{flex:1;padding:10px 6px;border-radius:999px;border:1.5px solid #b8860b;background:#fff;color:#7a5a00;font:800 14px system-ui,sans-serif}.ctab button[aria-pressed=true]{background:#b8860b;color:#fff}.clipc{background:#fff4cc;color:#7a5a00;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800}.cliph{font-size:13px;color:#666;margin:0 0 10px}.clipm .clipb{margin-left:auto}@media print{#clipfab{display:none}}</style>
 <button id="totop" type="button" aria-label="ページの先頭に戻る"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg><span>上へ</span></button>
 <style>#totop{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;border-radius:50%;border:0;background:#1f63b0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:800 11px/1 system-ui,sans-serif;box-shadow:0 4px 0 #123d6e,0 6px 16px rgb(0 0 0/.18);cursor:pointer;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .2s,transform .2s;-webkit-tap-highlight-color:transparent}
 #totop.on{opacity:1;transform:none;pointer-events:auto}#totop:active{transform:translateY(4px);box-shadow:0 0 0 #123d6e,0 2px 6px rgb(0 0 0/.18)}
