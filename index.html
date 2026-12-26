@@ -570,9 +570,10 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 .edd{font:900 32px/1 "Libre Franklin","Noto Sans JP",sans-serif;letter-spacing:-.01em}.edd small{font-size:.6em}
 .edl{font-size:13px;font-weight:800;padding-bottom:2px}
 .edt{margin-left:auto;font-size:11px;color:var(--mute);padding-bottom:3px;white-space:nowrap}
-.hl .hlt{font-size:18px!important;font-weight:900!important;line-height:1.5!important;letter-spacing:.01em}
-.hlt .hk{font-style:normal;font-size:.72em;font-weight:500;letter-spacing:0}
-@media(max-width:600px){.hl .hlt{font-size:17px!important}}
+.hl .hlt{font-size:17px!important;font-weight:500!important;line-height:1.65!important}
+.hlt .lo{font-weight:500;color:var(--mute)}.hlt .hi{font-weight:900;color:var(--ink)}
+.hlt .mk{font-weight:900;padding:0 .15em;border-radius:3px;background:#fde8e6;color:#b3261e}.hlt .mk.d{background:#e6eefb;color:#1f5fa8}.hlt .mk.f{background:var(--line);color:var(--ink)}
+@media(max-width:600px){.hl .hlt{font-size:16.5px!important}}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -797,7 +798,9 @@ function daily(){
   <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>`;
 }
 const HLO=['原油','天然ガス','砂糖','金','日経平均','米国株'];
-const hlK=s=>esc(s).replace(/([ぁ-ゖ、。]+)/g,'<i class="hk">$1</i>');
+const hlK=s=>{const t=String(s||''),i=t.lastIndexOf('、');const a=i>0?t.slice(0,i+1):'',z=i>0?t.slice(i+1):t;
+  const mk=esc(z).replace(/(小幅続落|小幅続伸|小反発|小反落|大幅続伸|大幅続落|続伸|反発|続落|反落|急伸|急落|上伸|休場)/g,m=>`<mark class="mk ${/続落|反落|急落/.test(m)?'d':/休場/.test(m)?'f':'u'}">${m}</mark>`);
+  return `${a?`<span class="lo">${esc(a)}</span>`:''}<span class="hi">${mk}</span>`};
 function edHead(p){const d=ymd(p&&p.date);if(!d)return '';const d2=p.date2?ymd(p.date2):null;
   const t=p.edited||p.at,tm=t?new Date(t):null;
   return `<div class="edh"><span class="edd">${d.getMonth()+1}.${d.getDate()}${d2?`<small>–${d2.getMonth()!==d.getMonth()?(d2.getMonth()+1)+'.':''}${d2.getDate()}</small>`:''}</span><span class="edl">${d2?'土日':WD[d.getDay()]+'曜'}　今朝の要点</span>${tm&&!isNaN(tm)?`<span class="edt">${tm.getHours()}:${String(tm.getMinutes()).padStart(2,'0')}更新</span>`:''}</div>`}
