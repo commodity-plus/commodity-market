@@ -783,7 +783,7 @@ function daily(){
   sel=cur;const mk=mOf(cur),p=mk?null:posts.find(x=>x.id===cur);
   const sid=mk?cur:(S.some(x=>x.id===cur)?cur:'m:'+mkey(p)),i=Math.max(0,S.findIndex(x=>x.id===sid));
   const ql=q.trim(),AL=sorted().filter(x=>(!fItem||(x.items||[]).some(y=>y.name===fItem))&&(!ql||[x.title,x.lead,JSON.stringify(x.items||[])].join(' ').includes(ql)));
-  return `<div class="dsel"><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;const d=ymd(x.p.date);return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`:esc(x.p.date)}</option>`}).join('')}</select><span class="dhint">←日付を選択</span></div>
+  return `<div class="dsel"><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;const d=ymd(x.p.date),d2=x.p.date2?ymd(x.p.date2):null;return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})${d2?`〜${d2.getMonth()!==d.getMonth()?(d2.getMonth()+1)+'/':''}${d2.getDate()}(${WD[d2.getDay()]})`:''}`:esc(x.p.date)}</option>`}).join('')}</select><span class="dhint">←日付を選択</span></div>
   ${mk?monthBody(mk):dayBody(p,S[0].id===p.id)}
   <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>`;
 }
@@ -821,16 +821,21 @@ function paintPane(scroll){const el=$('pane');if(!el)return;el.innerHTML=paneHtm
   document.querySelectorAll('.pgb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===PANE));
   applySub();
   if(scroll&&PANE)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function srcBest(src,base){const b=ymd(base);if(!b||!src)return null;let best=null;
+  String(src).replace(/(\d{1,2})\/(\d{1,2})/g,(m,mo,d)=>{mo=+mo;d=+d;let y=b.getFullYear();if(mo>b.getMonth()+2)y--;const t=new Date(y,mo-1,d);if(!best||t>best)best=t;return m});return best}
 function chgBlock(p){const src=(p.items||[]).slice();
   if(KB&&KB.items&&KB.date===p.date)KB.items.forEach(x=>src.push(x));
+  const prev=dailyL().find(q=>(q.date||'')<(p.date||'')),pd=prev?ymd(prev.date):null;
+  const nz=s=>String(s||'').replace(/^継続(注意（重要）)?：/,'').replace(/[\s　*]/g,'');
+  const old=new Set();if(KB&&KB.prev&&KB.date===p.date)(KB.prev.items||[]).forEach(x=>(x.heads||[]).forEach(t=>old.add(x.name+'|'+nz(t))));(prev?prev.items||[]:[]).forEach(x=>{(x.buys||[]).forEach(r=>{const o=split(r,true);old.add(x.name+'|'+nz(o.h||o.t.slice(0,40)))});(x.warns||[]).forEach(r=>{const o=split(r,'w');old.add(x.name+'|'+nz(o.h||o.t.slice(0,40)))})});
+  const fresh=(x,o)=>{const h=o.h||o.t.slice(0,40);if(old.has(x.name+'|'+nz(h)))return false;if(pd){const s=srcBest(o.src,p.date);if(!s||s<pd)return false}return true};
   const G=accOrd(src).map(x=>{const L=[];
-    (x.buys||[]).forEach((r,i)=>{if(!(x.buysNew||[])[i])return;const o=split(r,true);if(o.cont)return;L.push(['u',o.h||o.t.slice(0,40)])});
-    (x.warns||[]).forEach((r,i)=>{if(!(x.warnsNew||[])[i])return;const o=split(r,'w');L.push(['d',o.h||o.t.slice(0,40)])});
+    (x.buys||[]).forEach((r,i)=>{if(!(x.buysNew||[])[i])return;const o=split(r,true);if(o.cont||!fresh(x,o))return;L.push(['u',o.h||o.t.slice(0,40)])});
+    (x.warns||[]).forEach((r,i)=>{if(!(x.warnsNew||[])[i])return;const o=split(r,'w');if(String(r).startsWith('継続')||!fresh(x,o))return;L.push(['d',o.h||o.t.slice(0,40)])});
     return {x,L}}).filter(g=>g.L.length);
   const n=G.reduce((s,g)=>s+g.L.length,0);if(!n)return '';
   const kb=x=>x.name==='日経平均'||x.name==='米国株';
-  let op=true;try{op=localStorage.getItem('chgClosed')!=='1'}catch(e){}
-  return `<details class="chg"${op?' open':''} ontoggle="try{localStorage.setItem('chgClosed',this.open?'0':'1')}catch(e){}"><summary><span class="chgt">昨日から変わったこと</span><span class="chgn">新しい材料 ${n}件</span></summary><div class="chgl">${G.map(({x,L})=>`<a href="#" class="chgi" ${kb(x)?`data-pane="${x.name==='日経平均'?'日本株':'米国株'}"`:`data-jump="c-${esc(x.name)}"`} style="--c:${hue(x.name)}"><b>${esc(x.name)}</b><ul>${L.map(([k,h])=>`<li class="${k}"><i>${k==='u'?'▲':'▼'}</i><span>${esc(String(h).replace(/\*\*/g,''))}</span></li>`).join('')}</ul></a>`).join('')}</div><p class="chgh">▲上昇材料（株式は強気の材料）　▼下落材料（株式はリスク）。押すと本文が開きます。</p></details>`}
+  return `<details class="chg"><summary><span class="chgt">昨日から変わったこと</span><span class="chgn">新しい材料 ${n}件</span></summary><div class="chgl">${G.map(({x,L})=>`<a href="#" class="chgi" ${kb(x)?`data-pane="${x.name==='日経平均'?'日本株':'米国株'}"`:`data-jump="c-${esc(x.name)}"`} style="--c:${hue(x.name)}"><b>${esc(x.name)}</b><ul>${L.map(([k,h])=>`<li class="${k}"><i>${k==='u'?'▲':'▼'}</i><span>${esc(String(h).replace(/\*\*/g,''))}</span></li>`).join('')}</ul></a>`).join('')}</div><p class="chgh">▲上昇材料（株式は強気の材料）　▼下落材料（株式はリスク）。押すと本文が開きます。</p></details>`}
 function dayBody(p,latest){const items=p.items||[];CURP=p;
   return `<div class="ed">${hlBlock(items,p.title)}</div>
   ${chgBlock(p)}
