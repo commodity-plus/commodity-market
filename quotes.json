@@ -2,6 +2,30 @@
  "note": "号に載った強気の発言（商品）と弱気の発言（株）。毎朝の作業で追加する。サイトの「強気発言」ボタンで表示する。",
  "items": [
   {
+   "id": "q20261224-bartels-sp",
+   "d": "2026-12-24",
+   "item": "米国株",
+   "side": "bear",
+   "q": "3月の安値である6,300前後を実際に試す可能性を懸念している",
+   "who": "メアリー・アン・バーテルズ氏",
+   "org": "米資産運用会社サンクチュアリー・ウェルスの投資戦略の責任者（テレビで）",
+   "cond": "S&P500について。時期は示していない",
+   "src": "12/25 24/7ウォール・ストリート",
+   "url": "https://247wallst.com/investing/2026/12/25/strategist-warns-the-sp-500-could-fall-15-back-to-its-march-lows/"
+  },
+  {
+   "id": "q20261225-irgc-halt",
+   "d": "2026-12-25",
+   "item": "原油",
+   "side": "bull",
+   "q": "（攻撃が再開されれば、地域の日量2,500万バレルの原油と20億立方メートルの天然ガスの生産が）完全に止まる可能性がある",
+   "who": "イラン革命防衛隊",
+   "org": "イランの精鋭部隊。米国民に向けたクリスマスのメッセージで",
+   "cond": "攻撃が再開された場合。イラン側の主張で裏付けはない",
+   "src": "12/25 ガルフ・ニュース",
+   "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-us-controls-irans-oil-and-hormuz-as-tehran-says-three-us-drones-downed-1.500795685"
+  },
+  {
    "id": "q20261224-price-ea",
    "d": "2026-12-24",
    "item": "原油",
