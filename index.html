@@ -848,7 +848,7 @@ function hlBlock(items,title,p){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b
   return `${p?edHead(p):''}<h1 class="hls">${L.map(x=>`<a href="#" class="hl" data-jump="c-${esc(x.name)}"><b style="--c:${hue(x.name)}">${esc(x.name)}</b><span class="hlt">${hlK(x.hl)}</span>${x.move&&x.move.dir?`<em class="hlm ${({'上昇':'u','下落':'d'})[x.move.dir]||'f'}">${({'上昇':'▲','下落':'▼'})[x.move.dir]||'―'}</em>`:''}</a>`).join('')}</h1>`}
 const accOrd=items=>(items||[]).slice().sort((a,b)=>{const i=HLO.indexOf(a.name),j=HLO.indexOf(b.name);return (i<0?99:i)-(j<0?99:j)});
 function accList(items,pid){return `<div class="accs">${accOrd(items).map(x=>`<details class="acc" style="--c:${hue(x.name)}"><summary class="accb">${ico(x.name,44)}<span class="accn">${esc(x.name)}</span><span class="acct"><span class="o">材料を見る</span><span class="c">閉じる</span></span></summary>${section(x,pid)}</details>`).join('')}</div>`}
-let PANE=null,CURP=null;
+let PANE=null,CURP=null,WKMODE=false;
 const PB=[['原油','原油'],['天然ガス','天然ガス'],['日本株','日本株'],['砂糖','砂糖'],['金','金'],['米国株','米国株'],['data','在庫'],['war','戦争'],['quotes','強気発言'],['cal','今週の重要イベント'],['clip','☆ 保存']];
 const PHUE={'日本株':'#b3261e','米国株':'#0d7a5f','data':'#3d4a5c','war':'#6b3d2e','quotes':'#c2410c','cal':'#7a5a00','clip':'#b8860b'};
 let DSUB=null,WSUB=null;
@@ -905,7 +905,7 @@ function chgBlock(p){
   const kb=x=>x.name==='日経平均'||x.name==='米国株';
   const ttl=gap&&pd?`${WD[pd.getDay()]}曜から変わったこと`:'昨日から変わったこと';
   return `<details class="chg"><summary><span class="chgt">${ttl}</span><span class="chgn">新しい材料 ${n}件</span></summary><div class="chgl">${G.map(({x,L})=>`<a href="#" class="chgi" ${kb(x)?`data-pane="${x.name==='日経平均'?'日本株':'米国株'}"`:`data-jump="c-${esc(x.name)}"`} style="--c:${hue(x.name)}"><b>${esc(x.name)}</b><ul>${L.map(([k,h,dw])=>`<li class="${k}">${dw?`<em class="chgd w${dw}">${dw}</em>`:''}<i>${k==='u'?'▲':'▼'}</i><span>${esc(String(h).replace(/\*\*/g,''))}</span></li>`).join('')}</ul></a>`).join('')}</div><p class="chgh">${gap?`${pd.getMonth()+1}/${pd.getDate()}（${WD[pd.getDay()]}）の号から後に出た材料をまとめています（札は材料の出た曜日）。`:''}▲上昇材料（株式は強気の材料）　▼下落材料（株式はリスク）。押すと本文が開きます。</p></details>`}
-function dayBody(p,latest){const items=p.items||[];CURP=p;
+function dayBody(p,latest){const items=p.items||[];CURP=p;WKMODE=false;
   return `<div class="ed">${hlBlock(items,p.title,p)}</div>
   ${chgBlock(p)}
   ${paneGrid('')}`}
@@ -922,13 +922,15 @@ function weekBody(wk){const e=posts.find(p=>isW(p)&&wkey(p)===wk),D=dailyL().fil
       ${buys||warns?`<details class="wkd"><summary>この週の主な材料を見る</summary><div class="cols"><div><h3>上昇材料</h3><ol class="buys">${buys||'<li>なし</li>'}</ol></div><div>${warns?`<div class="warn"><h3>下落材料</h3><ul>${warns}</ul></div>`:''}</div></div></details>`:''}</section>`}).join('')}</section>`:`<p class="pghint">この週のまとめ文はまだありません。下に日ごとのまとめを出しています。</p>`;
   const days=D.length?`<section class="wkdays"><h2 class="wkh">日ごとのまとめ</h2>${D.map(p=>{const d=ymd(p.date),d2=p.date2?ymd(p.date2):null;
     return `<div class="wkday"><button class="wkdh" data-open="${esc(p.id)}"><b>${md(p.date)}${d2?'〜'+d2.getDate():''}</b><span>${d?(d2?'土日':WD[d.getDay()]+'曜'):''}</span><i>この日の号を開く ›</i></button><ul>${accOrd(p.items||[]).map(x=>{const t=x.hl||plain(x.one||x.summary).split('。')[0]+'。';return `<li><b style="--c:${hue(x.name)}">${esc(x.name)}</b><span>${x.move&&x.move.dir?`<em class="wkmv">${mvHtml(x.move)}</em>`:''}${x.hl?hlK(x.hl):esc(t)}</span></li>`}).join('')}</ul></div>`}).join('')}</section>`:'';
-  return top+wsec+days}
-function monthBody(mk){const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk);
+  CURP=D.length?D[D.length-1]:(dailyL()[0]||null);WKMODE=true;
+  return top+paneGrid('')+wsec+days}
+function monthBody(mk){const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk);CURP=D[0]||dailyL()[0]||null;WKMODE=true;
   return periodBody(e,D,{tag:'月のまとめ',label:mLong(mk),title:mLabel(mk)+'のまとめ',u:'この月',arch:'この月の号'})}
 function periodBody(e,D,L){const N=[];
   (e?.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name));D.forEach(p=>(p.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name)));
   const it=n=>(e?.items||[]).find(x=>x.name===n)||{name:n};
   return `<div class="ed"><div class="edmeta"><span class="latest">${L.tag}</span><span>${L.label}</span></div><h1>${esc(e?.title||L.title)}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}</div>
+  ${paneGrid('')}
   <div class="pts" aria-label="${L.u}の要点">${N.map(n=>{const x=it(n);return x.one||x.summary?`<a href="#" class="pt" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,48)}<div><b>${esc(n)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`:''}).join('')}</div>
   <nav class="chips" aria-label="銘柄へ移動">${N.map(n=>`<a href="#" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,22)}${esc(n)}</a>`).join('')}</nav>
   ${N.map(n=>monthSec(it(n),D,L.u)).join('')}
@@ -1152,7 +1154,8 @@ document.addEventListener('click',e=>{
     if(!clipsSet(a)){alert('このブラウザでは保存できませんでした。');return}
     document.querySelectorAll(`[data-clip="${CSS.escape(id)}"]`).forEach(b=>{const on=a.some(c=>c.id===id);b.setAttribute('aria-pressed',on);b.innerHTML=(on?'★':'☆')+`<span>${on?'保存済み':'保存'}</span>`});return}
    const ub=e.target.closest('[data-unclip]');if(ub){e.preventDefault();clipsSet(clipsGet().filter(c=>c.id!==ub.dataset.unclip));paintPane(false);return}}
-  {const pb=e.target.closest('[data-pane]');if(pb){PANE=PANE===pb.dataset.pane?null:pb.dataset.pane;paintPane(true);return}}
+  {const pb=e.target.closest('[data-pane]');if(pb&&WKMODE&&!pb.classList.contains('chgi')){const t=$('c-'+pb.dataset.pane);if(t){e.preventDefault();t.scrollIntoView({block:'start',behavior:'smooth'});return}}
+   if(pb){PANE=PANE===pb.dataset.pane?null:pb.dataset.pane;paintPane(true);return}}
   {const ds=e.target.closest('[data-dsub]');if(ds){DSUB=ds.dataset.dsub;paintPane(false);return}const ws=e.target.closest('[data-wsub]');if(ws){WSUB=ws.dataset.wsub;paintPane(false);return}}
   const b=e.target.closest('[data-open],[data-openday],[data-go],[data-jump],[data-wf]');if(!b)return;
   if(b.dataset.jump&&viewName()==='daily'&&$('pane')){e.preventDefault();PANE=b.dataset.jump.slice(2);paintPane(true);return}if(b.dataset.jump){e.preventDefault();{const t=$(b.dataset.jump),d=t&&t.closest('details');if(d)d.open=true}$(b.dataset.jump)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
