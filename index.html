@@ -830,6 +830,7 @@ function chgBlock(p){
   const isWk=q=>{const d=ymd(q&&q.date);return !!q&&(!!q.date2||(!!d&&(d.getDay()===6||d.getDay()===0)))};
   if(pdt&&pdt.getDay()!==6&&pdt.getDay()!==0&&isWk(prev)){wk=prev;prev=before(wk.date)}
   const pd=prev?ymd(prev.date):null;
+  const gap=!!wk||(!!pd&&!!pdt&&(pdt-pd)>36e5*30);
   const nz=s=>String(s||'').replace(/^継続(注意（重要）)?：/,'').replace(/[\s　*]/g,'');
   const hd=o=>o.h||o.t.slice(0,40);
   const old=new Set();if(KB&&KB.prev&&KB.date===p.date)(KB.prev.items||[]).forEach(x=>(x.heads||[]).forEach(t=>old.add(x.name+'|'+nz(t))));
@@ -842,13 +843,13 @@ function chgBlock(p){
       if(!wk&&!(flags||[])[i])return;
       const key=x.name+'|'+nz(hd(o));if(old.has(key)||seen.has(key))return;
       const sd=srcBest(o.src,(from||p).date);if(pd&&(!sd||sd<pd))return;
-      seen.add(key);g.L.push([k,hd(o),wk&&sd?WD[sd.getDay()]+'曜':''])};
+      seen.add(key);g.L.push([k,hd(o),gap&&sd?WD[sd.getDay()]+'曜':''])};
     (x.buys||[]).forEach((r,i)=>take(r,i,'u',x.buysNew));(x.warns||[]).forEach((r,i)=>take(r,i,'d',x.warnsNew))});
   const G=accOrd([...byName.values()].map(g=>g.x)).map(x=>byName.get(x.name)).filter(g=>g.L.length);
   const n=G.reduce((s,g)=>s+g.L.length,0);if(!n)return '';
   const kb=x=>x.name==='日経平均'||x.name==='米国株';
-  const ttl=wk&&pd?`${WD[pd.getDay()]}曜から変わったこと`:'昨日から変わったこと';
-  return `<details class="chg"><summary><span class="chgt">${ttl}</span><span class="chgn">新しい材料 ${n}件</span></summary><div class="chgl">${G.map(({x,L})=>`<a href="#" class="chgi" ${kb(x)?`data-pane="${x.name==='日経平均'?'日本株':'米国株'}"`:`data-jump="c-${esc(x.name)}"`} style="--c:${hue(x.name)}"><b>${esc(x.name)}</b><ul>${L.map(([k,h,dw])=>`<li class="${k}">${dw?`<em class="chgd w${dw}">${dw}</em>`:''}<i>${k==='u'?'▲':'▼'}</i><span>${esc(String(h).replace(/\*\*/g,''))}</span></li>`).join('')}</ul></a>`).join('')}</div><p class="chgh">${wk?'土日に出た材料と今朝の材料をまとめています（札は材料の出た曜日）。':''}▲上昇材料（株式は強気の材料）　▼下落材料（株式はリスク）。押すと本文が開きます。</p></details>`}
+  const ttl=gap&&pd?`${WD[pd.getDay()]}曜から変わったこと`:'昨日から変わったこと';
+  return `<details class="chg"><summary><span class="chgt">${ttl}</span><span class="chgn">新しい材料 ${n}件</span></summary><div class="chgl">${G.map(({x,L})=>`<a href="#" class="chgi" ${kb(x)?`data-pane="${x.name==='日経平均'?'日本株':'米国株'}"`:`data-jump="c-${esc(x.name)}"`} style="--c:${hue(x.name)}"><b>${esc(x.name)}</b><ul>${L.map(([k,h,dw])=>`<li class="${k}">${dw?`<em class="chgd w${dw}">${dw}</em>`:''}<i>${k==='u'?'▲':'▼'}</i><span>${esc(String(h).replace(/\*\*/g,''))}</span></li>`).join('')}</ul></a>`).join('')}</div><p class="chgh">${gap?`${pd.getMonth()+1}/${pd.getDate()}（${WD[pd.getDay()]}）の号から後に出た材料をまとめています（札は材料の出た曜日）。`:''}▲上昇材料（株式は強気の材料）　▼下落材料（株式はリスク）。押すと本文が開きます。</p></details>`}
 function dayBody(p,latest){const items=p.items||[];CURP=p;
   return `<div class="ed">${hlBlock(items,p.title)}</div>
   ${chgBlock(p)}
