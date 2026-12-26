@@ -574,6 +574,14 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 .hlt .lo{font-weight:500;color:var(--mute)}.hlt .hi{font-weight:900;color:var(--ink)}
 .hlt .mk{font-weight:900;padding:0 .15em;border-radius:3px;background:#fde8e6;color:#b3261e}.hlt .mk.d{background:#e6eefb;color:#1f5fa8}.hlt .mk.f{background:var(--line);color:var(--ink)}
 @media(max-width:600px){.hl .hlt{font-size:16.5px!important}}
+.clipb{display:inline-flex;align-items:center;gap:4px;margin:6px 0 0;padding:3px 10px;border-radius:999px;border:1.5px solid #d4b45a;background:var(--card);color:#9a7400;font:700 12px/1.4 "Noto Sans JP",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.clipb[aria-pressed="true"]{background:#fff4cc;border-color:#b8860b;color:#7a5a00}
+.clips h2{font-size:18px;margin:6px 2px 10px}.clips h2 small{font-size:13px;color:var(--mute)}
+.clipg{background:var(--card);border-radius:12px;border-left:5px solid var(--c);padding:10px 12px;margin-bottom:10px}
+.clipn{display:inline-block;color:#fff;background:var(--c);border-radius:999px;font-size:12px;padding:2px 10px}
+.clipg ul{list-style:none;margin:6px 0 0;padding:0}.clipg li{padding:10px 0;border-top:1px dashed var(--line)}.clipg li:first-child{border-top:0}
+.clipm{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin-bottom:4px}.clipk{font-weight:800}.clipg li.u .clipk{color:var(--red)}.clipg li.d .clipk{color:#1f5fa8}
+.clipx{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12px;padding:2px 10px;color:var(--mute);cursor:pointer}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -764,9 +772,20 @@ function fvHtml(t,tail=''){t=String(t||'');const k=t.indexOf('【見方】');if(
 function srcDay(src,base){const b=ymd(base);if(!b||!src)return '';let best=null;
   String(src).replace(/(\d{1,2})\/(\d{1,2})/g,(m,mo,d)=>{mo=+mo;d=+d;let y=b.getFullYear();if(mo>b.getMonth()+2)y--;const t=new Date(y,mo-1,d);if(!best||t>best)best=t;return m});
   if(!best)return '';return `<span class="dday">${best.getMonth()+1}/${best.getDate()}(${WD[best.getDay()]})</span>`}
+const CLK='clips_v1';
+function clipsGet(){try{const a=JSON.parse(localStorage.getItem(CLK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function clipsSet(a){try{localStorage.setItem(CLK,JSON.stringify(a));return true}catch(e){return false}}
+const clipId=(name,r)=>name+'|'+normH(String(r).replace(/^継続(注意（重要）)?：/,'')).slice(0,80);
+function clipBtn(x,r,kind,bd){const id=clipId(x.name,r),on=clipsGet().some(c=>c.id===id);
+  return `<button class="clipb" data-clip="${esc(id)}" data-cn="${esc(x.name)}" data-ck="${kind}" data-cd="${esc(bd||'')}" aria-pressed="${on}" aria-label="${on?'保存を外す':'この材料を保存'}">${on?'★':'☆'}<span>${on?'保存済み':'保存'}</span></button>`}
+function clipView(){const a=clipsGet();if(!a.length)return '<div class="empty"><b>保存した材料はまだありません</b>各材料の「☆保存」を押すと、ここにたまります（このスマホの中にだけ保存されます）。</div>';
+  const N=accOrd([...new Set(a.map(c=>c.name))].map(n=>({name:n}))).map(x=>x.name);
+  return `<section class="clips"><h2>☆ 保存した材料 <small>${a.length}件</small></h2>${N.map(n=>`<div class="clipg" style="--c:${hue(n)}"><b class="clipn">${esc(n)}</b><ul>${a.filter(c=>c.name===n).sort((p,q)=>(q.d||'').localeCompare(p.d||'')).map(c=>{const o=split(c.r,c.k==='u'?true:'w');return `<li class="${c.k}"><div class="clipm"><span class="clipd">${c.d?esc(c.d.slice(5).replace('-','/'))+'の号':''}</span><span class="clipk">${c.k==='u'?'▲上昇材料':'▼下落材料'}</span><button class="clipx" data-unclip="${esc(c.id)}" aria-label="保存を外す">外す</button></div>${o.h?`<b class="h">${fmt(us(o.h))}</b>`:''}${fvHtml(o.t)}${srcHtml(o.src,c.refs||{})}</li>`}).join('')}</ul></div>`).join('')}</section>`}
+function clipFind(name,id){const sp=[];(CURP?[CURP]:[]).concat(posts).forEach(p=>(p.items||[]).forEach(x=>{if(x.name===name)sp.push([p,x])}));if(KB&&KB.items)KB.items.forEach(x=>{if(x.name===name)sp.push([{date:KB.date},x])});
+  for(const [p,x] of sp){for(const [k,arr] of [['u',x.buys||[]],['d',x.warns||[]]])for(const r of arr)if(clipId(name,r)===id)return {r,k,refs:x.refs||{},d:p.date}}return null}
 function section(x,pid){const bd=pid==='kabu'?(KB&&KB.date):((posts.find(q=>q.id===pid)||{}).date);
-  const buys=(x.buys||[]).map((r,i)=>{const o=split(r,true),k=`${pid}|${x.name}|${i}`,pre=(x.ex||[])[i];const on=EX.has(k),showB=!!pre||!!sample;return `<li>${srcDay(o.src,bd)}${o.h?`<b class="h">${o.cont?'<span class="cont">継続</span>':''}${fmt(us(o.h))}${(x.buysNew||[])[i]?NW:''}</b>`:''}${fvHtml(o.t)}${srcHtml(o.src,x.refs)}${showB?`<button class="exb${pre?' pre':''}" data-ex="${esc(k)}" aria-expanded="${on}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v14H3zM7 13l3-3 3 2 4-5M8 21h8M12 17v4"/></svg><span>${on?'図解を閉じる':'図で解説'}</span></button>`:''}<div class="exw" id="x-${hsh(k)}">${exHtml(k)}</div></li>`}).join('');
-  const warns=(x.warns||[]).map((r,i)=>{const o=split(r,'w');const nw=(x.warnsNew||[])[i]?NW:'';return `<li>${srcDay(o.src,bd)}${o.h?`<b class="h wh">${o.cont?'<span class="cont">継続</span>':''}${fmt(us(o.h))}${nw}</b>`:''}${fvHtml(o.t,o.h?'':nw)}${srcHtml(o.src,x.refs)}</li>`}).join('');
+  const buys=(x.buys||[]).map((r,i)=>{const o=split(r,true),k=`${pid}|${x.name}|${i}`,pre=(x.ex||[])[i];const on=EX.has(k),showB=!!pre||!!sample;return `<li>${srcDay(o.src,bd)}${o.h?`<b class="h">${o.cont?'<span class="cont">継続</span>':''}${fmt(us(o.h))}${(x.buysNew||[])[i]?NW:''}</b>`:''}${fvHtml(o.t)}${srcHtml(o.src,x.refs)}${/^目立った/.test(r)?'':clipBtn(x,r,'u',bd)}${showB?`<button class="exb${pre?' pre':''}" data-ex="${esc(k)}" aria-expanded="${on}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v14H3zM7 13l3-3 3 2 4-5M8 21h8M12 17v4"/></svg><span>${on?'図解を閉じる':'図で解説'}</span></button>`:''}<div class="exw" id="x-${hsh(k)}">${exHtml(k)}</div></li>`}).join('');
+  const warns=(x.warns||[]).map((r,i)=>{const o=split(r,'w');const nw=(x.warnsNew||[])[i]?NW:'';return `<li>${srcDay(o.src,bd)}${o.h?`<b class="h wh">${o.cont?'<span class="cont">継続</span>':''}${fmt(us(o.h))}${nw}</b>`:''}${fvHtml(o.t,o.h?'':nw)}${srcHtml(o.src,x.refs)}${clipBtn(x,r,'d',bd)}</li>`}).join('');
   return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
     <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
     ${x.one?`<div class="one"><span class="ol">${pid==='kabu'?'相場の状況':'要点'}</span><p>${fmt(x.one,true)}</p></div>`:''}
@@ -775,26 +794,34 @@ function section(x,pid){const bd=pid==='kabu'?(KB&&KB.date):((posts.find(q=>q.id
     <div>${warns?`<div class="warn"><h3>下落材料</h3><ul>${warns}</ul></div>`:''}${x.tip?`<details class="tip"><summary>予備知識</summary><p>${fmt(x.tip)}</p></details>`:''}</div></div></section>`.replace(/(<\/section>)[\s\S]*$/,'$1');
 }
 const isM=p=>!!p&&p.kind==='month';
+const isW=p=>!!p&&p.kind==='week';
+const monOf=s=>{const d=ymd(s);if(!d)return '';d.setDate(d.getDate()-((d.getDay()+6)%7));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const wkey=p=>isW(p)?String(p.week||monOf(p.date)):monOf(p.date);
+const wOf=id=>String(id||'').startsWith('w:')?String(id).slice(2):null;
+const wLabel=k=>{const a=ymd(k);if(!a)return esc(k);const b=new Date(a);b.setDate(b.getDate()+4);return `${a.getMonth()+1}/${a.getDate()}〜${b.getMonth()!==a.getMonth()?(b.getMonth()+1)+'/':''}${b.getDate()}`};
 const mkey=p=>isM(p)?String(p.month||p.date||'').slice(0,7):String(p.date||'').slice(0,7);
-const dailyL=()=>sorted().filter(p=>!isM(p));
+const dailyL=()=>sorted().filter(p=>!isM(p)&&!isW(p));
 const curMonth=()=>{const d=dailyL()[0];return d?mkey(d):''};
 const hasMonth=k=>posts.some(q=>isM(q)&&mkey(q)===k);
 const mOf=id=>String(id||'').startsWith('m:')?String(id).slice(2):null;
 const mLabel=k=>{const m=/^(\d{4})-(\d{2})$/.exec(k||'');return m?`${+m[2]}月`:esc(k)};
 const mLong=k=>{const m=/^(\d{4})-(\d{2})$/.exec(k||'');return m?`${+m[1]}年${+m[2]}月`:esc(k)};
-function strip(){const cm=curMonth(),out=dailyL().filter(p=>mkey(p)===cm).map(p=>({id:p.id,p}));
+function strip(){const cm=curMonth(),D=dailyL(),cw=D[0]?wkey(D[0]):'';
+  const W=new Set([...posts.filter(p=>isW(p)&&mkey(p)===cm),...D.filter(p=>mkey(p)===cm)].map(wkey));
+  const out=D.filter(p=>mkey(p)===cm&&wkey(p)===cw).map(p=>({id:p.id,p}));
+  [...W].filter(k=>k!==cw).sort().reverse().forEach(k=>out.push({id:'w:'+k,wk:k}));
   const ms=new Set();posts.forEach(p=>{const k=mkey(p);if(k&&(!cm||k<cm))ms.add(k)});
   [...ms].sort().reverse().forEach(k=>out.push({id:'m:'+k,mk:k}));return out}
 const oneRow=(p,x)=>{const d=ymd(p.date);return `<li><button class="od" data-openday="${esc(p.id)}"><b>${md(p.date)}</b><span>${d?WD[d.getDay()]+'曜':''}</span></button><div class="otx">${mvHtml(x.move)}${x.one?'':'<span class="osm">要約</span>'}${fmt(x.one||x.summary,true)}</div></li>`};
 function daily(){
   const S=strip();if(!S.length)return '<div class="empty"><b>まだ号がない</b>掲載をお待ちください。</div>';
-  let cur=sel;const mp=posts.find(p=>p.id===cur&&isM(p));if(mp)cur='m:'+mkey(mp);
-  if(!cur||(!mOf(cur)&&!posts.some(p=>p.id===cur&&!isM(p)))||(mOf(cur)&&!S.some(x=>x.id===cur)))cur=S[0].id;
-  sel=cur;const mk=mOf(cur),p=mk?null:posts.find(x=>x.id===cur);
-  const sid=mk?cur:(S.some(x=>x.id===cur)?cur:'m:'+mkey(p)),i=Math.max(0,S.findIndex(x=>x.id===sid));
+  let cur=sel;const mp=posts.find(p=>p.id===cur&&isM(p));if(mp)cur='m:'+mkey(mp);const wp=posts.find(p=>p.id===cur&&isW(p));if(wp)cur='w:'+wkey(wp);
+  if(!cur||(!mOf(cur)&&!wOf(cur)&&!posts.some(p=>p.id===cur&&!isM(p)&&!isW(p)))||((mOf(cur)||wOf(cur))&&!S.some(x=>x.id===cur)))cur=S[0].id;
+  sel=cur;const mk=mOf(cur),wk=wOf(cur),p=(mk||wk)?null:posts.find(x=>x.id===cur);
+  const sid=(mk||wk)?cur:(S.some(x=>x.id===cur)?cur:(S.some(x=>x.id==='w:'+wkey(p))?'w:'+wkey(p):'m:'+mkey(p))),i=Math.max(0,S.findIndex(x=>x.id===sid));
   const ql=q.trim(),AL=sorted().filter(x=>(!fItem||(x.items||[]).some(y=>y.name===fItem))&&(!ql||[x.title,x.lead,JSON.stringify(x.items||[])].join(' ').includes(ql)));
-  return `<div class="dsel"><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;const d=ymd(x.p.date),d2=x.p.date2?ymd(x.p.date2):null;return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})${d2?`〜${d2.getMonth()!==d.getMonth()?(d2.getMonth()+1)+'/':''}${d2.getDate()}(${WD[d2.getDay()]})`:''}`:esc(x.p.date)}</option>`}).join('')}</select><span class="dhint">←日付を選択</span></div>
-  ${mk?monthBody(mk):dayBody(p,S[0].id===p.id)}
+  return `<div class="dsel"><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;if(x.wk)return `<option value="w:${esc(x.wk)}" ${x.id===sid?'selected':''}>${wLabel(x.wk)} 週間まとめ</option>`;const d=ymd(x.p.date),d2=x.p.date2?ymd(x.p.date2):null;return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})${d2?`〜${d2.getMonth()!==d.getMonth()?(d2.getMonth()+1)+'/':''}${d2.getDate()}(${WD[d2.getDay()]})`:''}`:esc(x.p.date)}</option>`}).join('')}</select><span class="dhint">←日付を選択</span></div>
+  ${mk?monthBody(mk):wk?weekBody(wk):dayBody(p,S[0].id===p.id)}
   <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>`;
 }
 const HLO=['原油','天然ガス','砂糖','金','日経平均','米国株'];
@@ -810,8 +837,8 @@ function hlBlock(items,title,p){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b
 const accOrd=items=>(items||[]).slice().sort((a,b)=>{const i=HLO.indexOf(a.name),j=HLO.indexOf(b.name);return (i<0?99:i)-(j<0?99:j)});
 function accList(items,pid){return `<div class="accs">${accOrd(items).map(x=>`<details class="acc" style="--c:${hue(x.name)}"><summary class="accb">${ico(x.name,44)}<span class="accn">${esc(x.name)}</span><span class="acct"><span class="o">材料を見る</span><span class="c">閉じる</span></span></summary>${section(x,pid)}</details>`).join('')}</div>`}
 let PANE=null,CURP=null;
-const PB=[['原油','原油'],['天然ガス','天然ガス'],['日本株','日本株'],['砂糖','砂糖'],['金','金'],['米国株','米国株'],['data','在庫'],['war','戦争'],['quotes','強気発言'],['cal','今週の重要イベント']];
-const PHUE={'日本株':'#b3261e','米国株':'#0d7a5f','data':'#3d4a5c','war':'#6b3d2e','quotes':'#c2410c','cal':'#7a5a00'};
+const PB=[['原油','原油'],['天然ガス','天然ガス'],['日本株','日本株'],['砂糖','砂糖'],['金','金'],['米国株','米国株'],['data','在庫'],['war','戦争'],['quotes','強気発言'],['cal','今週の重要イベント'],['clip','☆ 保存']];
+const PHUE={'日本株':'#b3261e','米国株':'#0d7a5f','data':'#3d4a5c','war':'#6b3d2e','quotes':'#c2410c','cal':'#7a5a00','clip':'#b8860b'};
 let DSUB=null,WSUB=null;
 function subBar(kind){if(!data)return '';let L=[];
   if(kind==='data'){L=[...(data.stocks||[]).map(x=>[x.id,(x.name||x.id)+'在庫']),...(data.outlooks||[]).map(o=>[oKey(o),String(o.org||'').split(/[（(\s]/)[0]+'見通し']),...(data.sugar?[['sugar','砂糖需給']]:[])]}
@@ -827,12 +854,13 @@ function applySub(){const el=$('pane');if(!el)return;
 function paneHtml(){const p=CURP;if(!PANE||!p)return '';
   if(PANE==='data')return `<div class="pane-in">${data===undefined?'<div class="empty"><b>読み込み中</b>データを取得している</div>':subBar('data')+(DSUB?dataView():'')}</div>`;
   if(PANE==='quotes')return quotesView();
+  if(PANE==='clip')return clipView();
   if(PANE==='cal')return calHtml(p)||'<div class="empty">今週の予定はまだ入っていません。</div>';
   if(PANE==='war'){if(WSUB)wf=WSUB;return `<div class="pane-in">${data===undefined?'<div class="empty"><b>読み込み中</b>データを取得している</div>':subBar('war')+(WSUB?war():'')}</div>`}
   if(PANE==='日本株'||PANE==='米国株'){if(!KB||!KB.items)return '<div class="empty"><b>読み込み中</b>データを取得している</div>';const x=KB.items.find(y=>y.name===(PANE==='日本株'?'日経平均':'米国株'));
     return x?`${section(x,'kabu')}${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}`:''}
   const x=(p.items||[]).find(y=>y.name===PANE);return x?section(x,p.id):''}
-function paneGrid(lead=''){return `<div class="pg" role="group" aria-label="見たい項目を選ぶ">${PB.map(([k,l])=>{const c=hue(k==='日本株'?'日経平均':k)||PHUE[k]||'#3d4a5c';return `<button class="pgb${k==='data'||k==='war'||k==='quotes'?' wide':k==='cal'?' half':''}" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${PHUE[k]||c}">${k==='data'||k==='war'||k==='quotes'||k==='cal'?'':ico(k==='日本株'?'日経平均':k,30)}<span>${esc(l)}</span></button>`}).join('')}<a class="pgb half lnk" href="https://sekai-kabuka.com/commodity.html" target="_blank" rel="noopener" style="--c:#0b57a4"><span>価格 ↗</span></a></div>${lead}<div id="pane" class="pane">${paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>'}</div>`}
+function paneGrid(lead=''){return `<div class="pg" role="group" aria-label="見たい項目を選ぶ">${PB.map(([k,l])=>{const c=hue(k==='日本株'?'日経平均':k)||PHUE[k]||'#3d4a5c';return `<button class="pgb${k==='data'||k==='war'||k==='quotes'||k==='cal'||k==='clip'?' wide':''}" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${PHUE[k]||c}">${k==='data'||k==='war'||k==='quotes'||k==='cal'||k==='clip'?'':ico(k==='日本株'?'日経平均':k,30)}<span>${esc(l)}</span></button>`}).join('')}<a class="pgb wide lnk" href="https://sekai-kabuka.com/commodity.html" target="_blank" rel="noopener" style="--c:#0b57a4"><span>価格 ↗</span></a></div>${lead}<div id="pane" class="pane">${paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>'}</div>`}
 function paintPane(scroll){const el=$('pane');if(!el)return;el.innerHTML=paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>';
   document.querySelectorAll('.pgb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===PANE));
   applySub();
@@ -869,26 +897,29 @@ function dayBody(p,latest){const items=p.items||[];CURP=p;
   return `<div class="ed">${hlBlock(items,p.title,p)}</div>
   ${chgBlock(p)}
   ${paneGrid('')}`}
-function monthBody(mk){
-  const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk),N=[];
+function weekBody(wk){const e=posts.find(p=>isW(p)&&wkey(p)===wk),D=dailyL().filter(p=>wkey(p)===wk);
+  return periodBody(e,D,{tag:'週のまとめ',label:wLabel(wk),title:wLabel(wk)+'の週のまとめ',u:'この週',arch:'この週の号'})}
+function monthBody(mk){const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk);
+  return periodBody(e,D,{tag:'月のまとめ',label:mLong(mk),title:mLabel(mk)+'のまとめ',u:'この月',arch:'この月の号'})}
+function periodBody(e,D,L){const N=[];
   (e?.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name));D.forEach(p=>(p.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name)));
   const it=n=>(e?.items||[]).find(x=>x.name===n)||{name:n};
-  return `<div class="ed"><div class="edmeta"><span class="latest">月のまとめ</span><span>${mLong(mk)}</span></div><h1>${esc(e?.title||mLabel(mk)+'のまとめ')}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}</div>
-  <div class="pts" aria-label="この月の要点">${N.map(n=>{const x=it(n);return x.one||x.summary?`<a href="#" class="pt" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,48)}<div><b>${esc(n)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`:''}).join('')}</div>
+  return `<div class="ed"><div class="edmeta"><span class="latest">${L.tag}</span><span>${L.label}</span></div><h1>${esc(e?.title||L.title)}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}</div>
+  <div class="pts" aria-label="${L.u}の要点">${N.map(n=>{const x=it(n);return x.one||x.summary?`<a href="#" class="pt" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,48)}<div><b>${esc(n)}</b><span>${fmt(x.one||x.summary,false,'',false)}</span></div></a>`:''}).join('')}</div>
   <nav class="chips" aria-label="銘柄へ移動">${N.map(n=>`<a href="#" data-jump="c-${esc(n)}" style="--c:${hue(n)}">${ico(n,22)}${esc(n)}</a>`).join('')}</nav>
-  ${N.map(n=>monthSec(it(n),D)).join('')}
-  ${D.length?`<section class="arch"><h2>この月の号</h2><div>${D.map(x=>`<button class="row" data-open="${esc(x.id)}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')}</div></section>`:''}`;
+  ${N.map(n=>monthSec(it(n),D,L.u)).join('')}
+  ${D.length?`<section class="arch"><h2>${L.arch}</h2><div>${D.map(x=>`<button class="row" data-open="${esc(x.id)}"><span class="d">${fmtDate(x.date)}</span><span class="t">${esc(x.title)}</span></button>`).join('')}</div></section>`:''}`;
 }
-function monthSec(x,D){
+function monthSec(x,D,U='この月'){
   const rs=D.map(p=>({p,y:(p.items||[]).find(z=>z.name===x.name)})).filter(r=>r.y&&(r.y.one||r.y.summary));
   const buys=(x.buys||[]).map(r=>{const o=split(r,true);return `<li>${o.h?`<b class="h">${fmt(us(o.h))}</b>`:''}<span class="bd">${fmt(o.t,true)}</span>${srcHtml(o.src,x.refs)}</li>`}).join('');
   const warns=(x.warns||[]).map(r=>{const o=split(r,false);return `<li>${fmt(o.t,true)}${srcHtml(o.src,x.refs)}</li>`}).join('');
   return `<section class="cm" id="c-${esc(x.name)}" style="--c:${hue(x.name)}">
     <div class="cmh">${ico(x.name,60)}<h2>${esc(x.name)}</h2></div>
     ${x.move?`<div class="mmv">${mvHtml(x.move)}</div>`:''}
-    ${x.one?`<div class="one"><span class="ol">この月をひとことで</span><p>${fmt(x.one,true)}</p></div>`:''}
-    ${x.summary?`<p class="sum"><span class="mlb">月の流れ</span>${fmt(x.summary)}</p>`:''}
-    ${buys||warns?`<div class="cols"><div><h3>この月の主な買い材料</h3><ol class="buys">${buys||'<li>なし</li>'}</ol></div><div>${warns?`<div class="warn"><h3>この月の主な注意</h3><ul>${warns}</ul></div>`:''}</div></div>`:''}
+    ${x.one?`<div class="one"><span class="ol">${U}をひとことで</span><p>${fmt(x.one,true)}</p></div>`:''}
+    ${x.summary?`<p class="sum"><span class="mlb">${U==='この週'?'週':'月'}の流れ</span>${fmt(x.summary)}</p>`:''}
+    ${buys||warns?`<div class="cols"><div><h3>${U}の主な買い材料</h3><ol class="buys">${buys||'<li>なし</li>'}</ol></div><div>${warns?`<div class="warn"><h3>${U}の主な注意</h3><ul>${warns}</ul></div>`:''}</div></div>`:''}
     ${rs.length?`<h3 class="mh">日ごとのひとこと</h3><ol class="ones">${rs.map(r=>oneRow(r.p,r.y)).join('')}</ol>`:''}</section>`;
 }
 
@@ -898,7 +929,7 @@ function calHtml(p){const c=Array.isArray(p.cal)?p.cal.filter(e=>e&&e.what):[];i
 const normH=h=>String(h||'').replace(/[\s　]/g,'');
 function stockList(){
   const g=new Map();
-  posts.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(p=>(p.items||[]).forEach(x=>(x.buys||[]).forEach((r,i)=>{
+  posts.filter(p=>!isW(p)).sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(p=>(p.items||[]).forEach(x=>(x.buys||[]).forEach((r,i)=>{
     const o=split(r,true),key=x.name+'|'+normH(o.h||o.t.slice(0,24));
     const e=g.get(key)||{name:x.name,h:o.h,first:p.date,dates:[]};
     e.last=p.date;e.t=o.t;e.src=o.src;e.refs=x.refs;e.nw=!!(x.buysNew||[])[i];if(!e.dates.includes(p.date))e.dates.push(p.date);g.set(key,e)})));
@@ -1092,6 +1123,11 @@ const setHH=()=>document.documentElement.style.setProperty('--hh',$('hdr').offse
 new ResizeObserver(setHH).observe($('hdr'));
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{
+  {const cb=e.target.closest('[data-clip]');if(cb){e.preventDefault();const id=cb.dataset.clip;let a=clipsGet();
+    if(a.some(c=>c.id===id)){a=a.filter(c=>c.id!==id)}else{const f=clipFind(cb.dataset.cn,id);if(f){const keep={};const o=split(f.r,true);String(o.src||'').split(/[、,]/).forEach(s=>{s=s.trim();if(f.refs[s])keep[s]=f.refs[s]});a.unshift({id,name:cb.dataset.cn,k:f.k,r:f.r,refs:keep,d:f.d||cb.dataset.cd,at:Date.now()})}}
+    if(!clipsSet(a)){alert('このブラウザでは保存できませんでした。');return}
+    document.querySelectorAll(`[data-clip="${CSS.escape(id)}"]`).forEach(b=>{const on=a.some(c=>c.id===id);b.setAttribute('aria-pressed',on);b.innerHTML=(on?'★':'☆')+`<span>${on?'保存済み':'保存'}</span>`});return}
+   const ub=e.target.closest('[data-unclip]');if(ub){e.preventDefault();clipsSet(clipsGet().filter(c=>c.id!==ub.dataset.unclip));paintPane(false);return}}
   {const pb=e.target.closest('[data-pane]');if(pb){PANE=PANE===pb.dataset.pane?null:pb.dataset.pane;paintPane(true);return}}
   {const ds=e.target.closest('[data-dsub]');if(ds){DSUB=ds.dataset.dsub;paintPane(false);return}const ws=e.target.closest('[data-wsub]');if(ws){WSUB=ws.dataset.wsub;paintPane(false);return}}
   const b=e.target.closest('[data-open],[data-openday],[data-go],[data-jump],[data-wf]');if(!b)return;
