@@ -565,6 +565,14 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 .chgi:hover span{text-decoration:underline}
 .chgd{font-style:normal;flex:0 0 auto;font-size:10.5px;font-weight:900;border-radius:4px;padding:1px 5px;margin-top:2px;background:#eee;color:#333;line-height:1.5;height:fit-content}.chgd.w土曜{background:#e8eefc;color:#1f4fa8}.chgd.w日曜{background:#fde8e6;color:#b3261e}
 .chgh{font-size:11.5px;color:var(--mute);margin:6px 14px 12px}
+.ed::before{display:none!important}
+.edh{display:flex;align-items:flex-end;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:6px}
+.edd{font:900 32px/1 "Libre Franklin","Noto Sans JP",sans-serif;letter-spacing:-.01em}.edd small{font-size:.6em}
+.edl{font-size:13px;font-weight:800;padding-bottom:2px}
+.edt{margin-left:auto;font-size:11px;color:var(--mute);padding-bottom:3px;white-space:nowrap}
+.hl .hlt{font-size:18px!important;font-weight:900!important;line-height:1.5!important;letter-spacing:.01em}
+.hlt .hk{font-style:normal;font-size:.72em;font-weight:500;letter-spacing:0}
+@media(max-width:600px){.hl .hlt{font-size:17px!important}}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -789,9 +797,13 @@ function daily(){
   <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>`;
 }
 const HLO=['原油','天然ガス','砂糖','金','日経平均','米国株'];
-function hlBlock(items,title){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b)=>HLO.indexOf(a.name)-HLO.indexOf(b.name));
+const hlK=s=>esc(s).replace(/([ぁ-ゖ、。]+)/g,'<i class="hk">$1</i>');
+function edHead(p){const d=ymd(p&&p.date);if(!d)return '';const d2=p.date2?ymd(p.date2):null;
+  const t=p.edited||p.at,tm=t?new Date(t):null;
+  return `<div class="edh"><span class="edd">${d.getMonth()+1}.${d.getDate()}${d2?`<small>–${d2.getMonth()!==d.getMonth()?(d2.getMonth()+1)+'.':''}${d2.getDate()}</small>`:''}</span><span class="edl">${d2?'土日':WD[d.getDay()]+'曜'}　今朝の要点</span>${tm&&!isNaN(tm)?`<span class="edt">${tm.getHours()}:${String(tm.getMinutes()).padStart(2,'0')}更新</span>`:''}</div>`}
+function hlBlock(items,title,p){const L=(items||[]).filter(x=>x&&x.hl).sort((a,b)=>HLO.indexOf(a.name)-HLO.indexOf(b.name));
   if(!L.length)return `<h1>${esc(title)}</h1>`;
-  return `<h1 class="hls">${L.map(x=>`<a href="#" class="hl" data-jump="c-${esc(x.name)}"><b style="--c:${hue(x.name)}">${esc(x.name)}</b><span class="hlt">${esc(x.hl)}</span>${x.move&&x.move.dir?`<em class="hlm ${({'上昇':'u','下落':'d'})[x.move.dir]||'f'}">${({'上昇':'▲','下落':'▼'})[x.move.dir]||'―'}</em>`:''}</a>`).join('')}</h1>`}
+  return `${p?edHead(p):''}<h1 class="hls">${L.map(x=>`<a href="#" class="hl" data-jump="c-${esc(x.name)}"><b style="--c:${hue(x.name)}">${esc(x.name)}</b><span class="hlt">${hlK(x.hl)}</span>${x.move&&x.move.dir?`<em class="hlm ${({'上昇':'u','下落':'d'})[x.move.dir]||'f'}">${({'上昇':'▲','下落':'▼'})[x.move.dir]||'―'}</em>`:''}</a>`).join('')}</h1>`}
 const accOrd=items=>(items||[]).slice().sort((a,b)=>{const i=HLO.indexOf(a.name),j=HLO.indexOf(b.name);return (i<0?99:i)-(j<0?99:j)});
 function accList(items,pid){return `<div class="accs">${accOrd(items).map(x=>`<details class="acc" style="--c:${hue(x.name)}"><summary class="accb">${ico(x.name,44)}<span class="accn">${esc(x.name)}</span><span class="acct"><span class="o">材料を見る</span><span class="c">閉じる</span></span></summary>${section(x,pid)}</details>`).join('')}</div>`}
 let PANE=null,CURP=null;
@@ -851,7 +863,7 @@ function chgBlock(p){
   const ttl=gap&&pd?`${WD[pd.getDay()]}曜から変わったこと`:'昨日から変わったこと';
   return `<details class="chg"><summary><span class="chgt">${ttl}</span><span class="chgn">新しい材料 ${n}件</span></summary><div class="chgl">${G.map(({x,L})=>`<a href="#" class="chgi" ${kb(x)?`data-pane="${x.name==='日経平均'?'日本株':'米国株'}"`:`data-jump="c-${esc(x.name)}"`} style="--c:${hue(x.name)}"><b>${esc(x.name)}</b><ul>${L.map(([k,h,dw])=>`<li class="${k}">${dw?`<em class="chgd w${dw}">${dw}</em>`:''}<i>${k==='u'?'▲':'▼'}</i><span>${esc(String(h).replace(/\*\*/g,''))}</span></li>`).join('')}</ul></a>`).join('')}</div><p class="chgh">${gap?`${pd.getMonth()+1}/${pd.getDate()}（${WD[pd.getDay()]}）の号から後に出た材料をまとめています（札は材料の出た曜日）。`:''}▲上昇材料（株式は強気の材料）　▼下落材料（株式はリスク）。押すと本文が開きます。</p></details>`}
 function dayBody(p,latest){const items=p.items||[];CURP=p;
-  return `<div class="ed">${hlBlock(items,p.title)}</div>
+  return `<div class="ed">${hlBlock(items,p.title,p)}</div>
   ${chgBlock(p)}
   ${paneGrid('')}`}
 function monthBody(mk){
