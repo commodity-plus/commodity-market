@@ -2,7 +2,7 @@
 /* 日本語を文節の切れ目でだけ改行する（JSが <wbr> を入れる） */
 body{line-break:strict}
 .ph{word-break:keep-all;overflow-wrap:anywhere}.nb{white-space:nowrap}
-</style></head><body>
+.pgl{margin:14px 2px 6px;font:800 13px system-ui,sans-serif;color:#777;letter-spacing:.05em}.pgm{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}.pgm .pgb.pgb{grid-column:auto!important;min-height:76px!important}.pg2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pgs{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 6px;border:1.5px solid var(--c);border-radius:10px;background:color-mix(in srgb,var(--c) 7%,#fff);color:var(--c);font:800 14px system-ui,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pgs i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:0 0 auto}.pgs[aria-pressed=true]{background:var(--c);color:#fff}.pgs[aria-pressed=true] i{background:#fff}.pgs:active{transform:translateY(1px)}</style></head><body>
 <meta charset="utf-8">
 <title>商品市況</title>
 <meta name="description" content="砂糖・天然ガス・原油・金の商品市況を毎営業日まとめて掲載。銘柄ごとの要約・買い材料・注意点、在庫・需給データ、戦争の続報を掲載。">
@@ -833,7 +833,7 @@ function daily(){
   const ql=q.trim(),AL=sorted().filter(x=>(!fItem||(x.items||[]).some(y=>y.name===fItem))&&(!ql||[x.title,x.lead,JSON.stringify(x.items||[])].join(' ').includes(ql)));
   return `<div class="dsel"><select id="daysel" aria-label="号の日付">${S.map((x,k)=>{if(x.mk)return `<option value="m:${esc(x.mk)}" ${x.id===sid?'selected':''}>${mLong(x.mk)} まとめ</option>`;if(x.wk)return `<option value="w:${esc(x.wk)}" ${x.id===sid?'selected':''}>${wLabel(x.wk)} 週間まとめ</option>`;const d=ymd(x.p.date),d2=x.p.date2?ymd(x.p.date2):null;return `<option value="${esc(x.id)}" ${x.id===sid?'selected':''}>${d?`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})${d2?`〜${d2.getMonth()!==d.getMonth()?(d2.getMonth()+1)+'/':''}${d2.getDate()}(${WD[d2.getDay()]})`:''}`:esc(x.p.date)}</option>`}).join('')}</select><span class="dhint">←日付を選択</span></div>
   ${mk?monthBody(mk):wk?weekBody(wk):dayBody(p,S[0].id===p.id)}
-  <div class="pn"><button class="btn" data-go="${i+1}" ${i+1>=S.length?'disabled':''}>← 前の号</button><button class="btn" data-go="${i-1}" ${i<=0?'disabled':''}>次の号 →</button></div>`;
+  `;
 }
 const HLO=['原油','天然ガス','砂糖','金','日経平均','米国株'];
 const hlK=s=>{const t=String(s||''),i=t.lastIndexOf('、');const a=i>0?t.slice(0,i+1):'',z=i>0?t.slice(i+1):t;
@@ -871,9 +871,12 @@ function paneHtml(){const p=CURP;if(!PANE||!p)return '';
   if(PANE==='日本株'||PANE==='米国株'){if(!KB||!KB.items)return '<div class="empty"><b>読み込み中</b>データを取得している</div>';const x=KB.items.find(y=>y.name===(PANE==='日本株'?'日経平均':'米国株'));
     return x?`${section(x,'kabu')}${(KB.markets||[]).length?`<section class="mkt"><h3>前日の市場</h3><dl>${KB.markets.map(m=>`<dt>${esc(m.k)}</dt><dd>${esc(m.t)}${m.src?`<span class="src">（${A(m.url,m.src)}）</span>`:''}</dd>`).join('')}</dl></section>`:''}`:''}
   const x=(p.items||[]).find(y=>y.name===PANE);return x?section(x,p.id):''}
-function paneGrid(lead=''){return `<div class="pg" role="group" aria-label="見たい項目を選ぶ">${PB.map(([k,l])=>{const c=hue(k==='日本株'?'日経平均':k)||PHUE[k]||'#3d4a5c';return `<button class="pgb${k==='data'||k==='war'||k==='quotes'||k==='cal'||k==='clip'?' wide':''}" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${PHUE[k]||c}">${k==='data'||k==='war'||k==='quotes'||k==='cal'||k==='clip'?'':ico(k==='日本株'?'日経平均':k,30)}<span>${esc(l)}</span></button>`}).join('')}<a class="pgb wide lnk" href="https://sekai-kabuka.com/commodity.html" target="_blank" rel="noopener" style="--c:#0b57a4"><span>価格 ↗</span></a></div>${lead}<div id="pane" class="pane">${paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>'}</div>`}
+function paneGrid(lead=''){const SUB=['data','war','quotes','cal','clip'];const col=k=>PHUE[k]||hue(k==='日本株'?'日経平均':k)||'#3d4a5c';
+  const main=PB.filter(([k])=>!SUB.includes(k)).map(([k,l])=>`<button class="pgb" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${col(k)}">${ico(k==='日本株'?'日経平均':k,30)}<span>${esc(l)}</span></button>`).join('');
+  const sub=PB.filter(([k])=>SUB.includes(k)).map(([k,l])=>`<button class="pgs" data-pane="${esc(k)}" aria-pressed="${PANE===k}" style="--c:${col(k)}">${k==='clip'?'':'<i></i>'}<span>${esc(l.replace('今週の重要イベント','今週の予定'))}</span></button>`).join('');
+  return `<p class="pgl">銘柄</p><div class="pg pgm" role="group" aria-label="銘柄を選ぶ">${main}</div><p class="pgl">データ・そのほか</p><div class="pg2" role="group" aria-label="データを選ぶ">${sub}<a class="pgs lnk" href="https://sekai-kabuka.com/commodity.html" target="_blank" rel="noopener" style="--c:#0b57a4"><span>価格 ↗</span></a></div>${lead}<div id="pane" class="pane">${paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>'}</div>`}
 function paintPane(scroll){const el=$('pane');if(!el)return;el.innerHTML=paneHtml()||'<p class="pghint">ボタンを押すと、ここに詳しい材料が開きます。</p>';
-  document.querySelectorAll('.pgb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===PANE));
+  document.querySelectorAll('.pgb[data-pane],.pgs[data-pane]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===PANE));
   applySub();
   if(scroll&&PANE)el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function srcBest(src,base){const b=ymd(base);if(!b||!src)return null;let best=null;
