@@ -582,6 +582,17 @@ ol.buys>li>.dday{display:flex;width:fit-content}
 .clipg ul{list-style:none;margin:6px 0 0;padding:0}.clipg li{padding:10px 0;border-top:1px dashed var(--line)}.clipg li:first-child{border-top:0}
 .clipm{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin-bottom:4px}.clipk{font-weight:800}.clipg li.u .clipk{color:var(--red)}.clipg li.d .clipk{color:#1f5fa8}
 .clipx{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:12px;padding:2px 10px;color:var(--mute);cursor:pointer}
+.wkh{font-size:18px;font-weight:900;margin:16px 2px 10px;border-left:5px solid var(--ink);padding-left:8px}
+.wkc .cmh{display:flex;align-items:center;gap:10px}.wkc .cmh h2{margin:0}.wkhl{font-size:16px;line-height:1.65;margin:8px 0}
+.wkd{margin-top:8px}.wkd summary{cursor:pointer;font-weight:800;color:var(--link);font-size:14px}
+.wkday{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 2px rgb(0 0 0/.05)}
+.wkdh{display:flex;align-items:baseline;gap:8px;width:100%;background:none;border:0;padding:0 0 6px;border-bottom:2px solid var(--ink);cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.wkdh b{font-size:20px;font-weight:900}.wkdh span{font-size:13px;font-weight:800}.wkdh i{margin-left:auto;font-style:normal;font-size:12px;color:var(--link)}
+.wkday ul{list-style:none;margin:6px 0 0;padding:0}.wkday li{display:grid;grid-template-columns:4.6em 1fr;gap:6px;align-items:start;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px;line-height:1.6}.wkday li:last-child{border:0}
+.wkday li>b{color:#fff;background:var(--c);border-radius:6px;font-size:12px;text-align:center;padding:2px 0;margin-top:2px}
+.wkday li .wkmv{display:block;font-style:normal;margin-bottom:2px}.wkday li .mv{font-size:12px;white-space:nowrap}
+.wkday .lo{color:var(--mute);font-weight:500}.wkday .hi{font-weight:800}.wkday .mk{font-weight:900;padding:0 .15em;border-radius:3px;background:#fde8e6;color:#b3261e}.wkday .mk.d{background:#e6eefb;color:#1f5fa8}.wkday .mk.f{background:var(--line);color:var(--ink)}
+.wkhl .lo{color:var(--mute);font-weight:500}.wkhl .hi{font-weight:900}.wkhl .mk{font-weight:900;padding:0 .15em;border-radius:3px;background:#fde8e6;color:#b3261e}.wkhl .mk.d{background:#e6eefb;color:#1f5fa8}.wkhl .mk.f{background:var(--line)}
 </style>
 
 <header class="g" id="hdr"><div class="w hd">
@@ -897,8 +908,20 @@ function dayBody(p,latest){const items=p.items||[];CURP=p;
   return `<div class="ed">${hlBlock(items,p.title,p)}</div>
   ${chgBlock(p)}
   ${paneGrid('')}`}
-function weekBody(wk){const e=posts.find(p=>isW(p)&&wkey(p)===wk),D=dailyL().filter(p=>wkey(p)===wk);
-  return periodBody(e,D,{tag:'週のまとめ',label:wLabel(wk),title:wLabel(wk)+'の週のまとめ',u:'この週',arch:'この週の号'})}
+function weekBody(wk){const e=posts.find(p=>isW(p)&&wkey(p)===wk),D=dailyL().filter(p=>wkey(p)===wk).sort((x,y)=>(x.date||'').localeCompare(y.date||''));
+  const N=[];(e?.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name));D.forEach(p=>(p.items||[]).forEach(x=>N.includes(x.name)||N.push(x.name)));
+  const ord=accOrd(N.map(n=>({name:n}))).map(x=>x.name);const it=n=>(e?.items||[]).find(x=>x.name===n);
+  const plain=s=>String(s||'').replace(/\*\*/g,'');
+  const top=`<div class="ed"><div class="edmeta"><span class="latest">週のまとめ</span><span>${wLabel(wk)}</span></div><h1>${esc(e?.title||wLabel(wk)+'の週')}</h1>${e?.lead?`<p class="lead">${fmt(e.lead)}</p>`:''}</div>`;
+  const wsec=e?`<section class="wks"><h2 class="wkh">1週間のまとめ</h2>${ord.map(n=>{const x=it(n);if(!x)return '';
+    const buys=(x.buys||[]).map(r=>{const o=split(r,true);return `<li>${o.h?`<b class="h">${fmt(us(o.h))}</b>`:''}${fvHtml(o.t)}${srcHtml(o.src,x.refs||{})}</li>`}).join('');
+    const warns=(x.warns||[]).map(r=>{const o=split(r,'w');return `<li>${o.h?`<b class="h wh">${fmt(us(o.h))}</b>`:''}${fvHtml(o.t)}${srcHtml(o.src,x.refs||{})}</li>`}).join('');
+    return `<section class="cm wkc" id="c-${esc(n)}" style="--c:${hue(n)}"><div class="cmh">${ico(n,44)}<h2>${esc(n)}</h2>${x.move?mvHtml(x.move):''}</div>
+      ${x.hl?`<p class="wkhl">${hlK(x.hl)}</p>`:''}${x.summary?`<p class="sum"><span class="mlb">週の流れ</span>${fmt(x.summary)}</p>`:''}
+      ${buys||warns?`<details class="wkd"><summary>この週の主な材料を見る</summary><div class="cols"><div><h3>上昇材料</h3><ol class="buys">${buys||'<li>なし</li>'}</ol></div><div>${warns?`<div class="warn"><h3>下落材料</h3><ul>${warns}</ul></div>`:''}</div></div></details>`:''}</section>`}).join('')}</section>`:`<p class="pghint">この週のまとめ文はまだありません。下に日ごとのまとめを出しています。</p>`;
+  const days=D.length?`<section class="wkdays"><h2 class="wkh">日ごとのまとめ</h2>${D.map(p=>{const d=ymd(p.date),d2=p.date2?ymd(p.date2):null;
+    return `<div class="wkday"><button class="wkdh" data-open="${esc(p.id)}"><b>${md(p.date)}${d2?'〜'+d2.getDate():''}</b><span>${d?(d2?'土日':WD[d.getDay()]+'曜'):''}</span><i>この日の号を開く ›</i></button><ul>${accOrd(p.items||[]).map(x=>{const t=x.hl||plain(x.one||x.summary).split('。')[0]+'。';return `<li><b style="--c:${hue(x.name)}">${esc(x.name)}</b><span>${x.move&&x.move.dir?`<em class="wkmv">${mvHtml(x.move)}</em>`:''}${x.hl?hlK(x.hl):esc(t)}</span></li>`}).join('')}</ul></div>`}).join('')}</section>`:'';
+  return top+wsec+days}
 function monthBody(mk){const e=posts.find(p=>isM(p)&&mkey(p)===mk),D=dailyL().filter(p=>mkey(p)===mk);
   return periodBody(e,D,{tag:'月のまとめ',label:mLong(mk),title:mLabel(mk)+'のまとめ',u:'この月',arch:'この月の号'})}
 function periodBody(e,D,L){const N=[];
