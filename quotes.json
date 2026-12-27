@@ -180,6 +180,30 @@
    "cond": "イランについての発言。12/23には攻撃再開を『急ぐことはない』とも述べた",
    "src": "12/26 IANS（ガルフ・ニュース転載）",
    "url": "https://gulfnews.com/world/mena/iran-threatens-to-hit-us-ai-infrastructure-in-middle-east-1.500796436"
+  },
+  {
+   "id": "q20261228-price",
+   "d": "2026-12-24",
+   "item": "原油",
+   "side": "bull",
+   "q": "フーシ派がきょうサウジのエネルギー施設へのさらなる攻撃を主張し、ホルムズ周辺での船舶への攻撃も続いており、潜在的な供給リスクは残っている",
+   "who": "リチャード・プライス氏",
+   "org": "英国のエネルギー調査会社エネルギー・アスペクツのアナリスト。ロイター通信に",
+   "cond": "トランプ大統領が差し迫った軍事行動を否定し、値段に上乗せされていた分の一部がはがれたとも述べた",
+   "src": "12/25 ザ・ナショナル",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
+  },
+  {
+   "id": "q20261228-umair",
+   "d": "2026-12-21",
+   "item": "金",
+   "side": "bull",
+   "q": "長い目で見れば、中央銀行の需要が強いままなので、私は強気のままだ",
+   "who": "ムハンマド・ウマイル氏",
+   "org": "金融情報サイトFXエンパイアの上級アナリスト。週間の見通しの記事で",
+   "cond": "短期は『弱気』、3〜6か月は『おおむね中立』としている",
+   "src": "12/21 FXエンパイア",
+   "url": "https://www.fxempire.com/forecasts/article/gold-weekly-forecast-failed-rebound-puts-3500-back-in-focus-1654009"
   }
  ]
 }
