@@ -204,6 +204,18 @@
    "cond": "短期は『弱気』、3〜6か月は『おおむね中立』としている",
    "src": "12/21 FXエンパイア",
    "url": "https://www.fxempire.com/forecasts/article/gold-weekly-forecast-failed-rebound-puts-3500-back-in-focus-1654009"
+  },
+  {
+   "id": "q20261228-trumpchip",
+   "d": "2026-12-23",
+   "item": "米国株",
+   "side": "bear",
+   "q": "（法案は半導体株を）非常に大きく押し下げる可能性がある",
+   "who": "トランプ米大統領",
+   "org": "米国大統領。米紙ウォール・ストリート・ジャーナルの取材に",
+   "cond": "AI半導体の輸出規制を強める法案について。12/24には署名する考えを示した",
+   "src": "12/23 KUTV",
+   "url": "https://kutv.com/news/nation-world/chip-export-restrictions-could-trigger-trade-war-and-rattle-stocks-trump-warns-congress-president"
   }
  ]
 }
