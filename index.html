@@ -150,10 +150,7 @@ details.tip p{margin:8px 0 0;font-size:15px;line-height:1.8}
 .mkt .src{display:inline;margin:0 0 0 4px}
 .vid{margin:14px 0 18px;max-width:560px}
 .vid h3{margin:0 0 8px}
-.vidb,.vidf{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#111;cursor:pointer}
-.vidb img{width:100%;height:100%;object-fit:cover;display:block}
-.vidp{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgb(0 0 0/.72)}
-.vidp::after{content:"";position:absolute;left:25px;top:19px;border:solid transparent;border-width:13px 0 13px 20px;border-left-color:#fff}
+.vidf{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#111}
 .vidt{margin:8px 0 2px;font-weight:700;font-size:15px;line-height:1.6}
 .vids{margin:0;font-size:13px;line-height:1.7}
 @media(max-width:600px){.mkt dl{grid-template-columns:minmax(0,1fr)}.mkt dd{border-top:0;padding-top:0}}
@@ -1136,9 +1133,8 @@ function glossView(){
 document.addEventListener('input',e=>{if(e.target.id!=='gq')return;const q=e.target.value.trim().toLowerCase();let n=0;
   document.querySelectorAll('.gi').forEach(d=>{const h=!q||d.dataset.k.includes(q);d.hidden=!h;if(h)n++});$('gc').textContent=n+'語'});
 let VID=null;
-function vidHtml(name){const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);const v=VID&&Array.isArray(VID.items)&&VID.items.find(i=>i.name===name&&/^[\w-]{11}$/.test(i.yt||'')&&(!i.until||t<=i.until));if(!v)return '';
-  return `<div class="vid"><h3>解説動画</h3><button class="vidb" data-yt="${v.yt}" aria-label="${esc(v.title)}を再生"><img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy"><span class="vidp" aria-hidden="true"></span></button><p class="vidt">${esc(v.title)}</p><p class="vids">${esc(v.d)}配信・${esc(v.by)}　<a href="https://www.youtube.com/watch?v=${v.yt}" target="_blank" rel="noopener">YouTubeで見る ↗</a></p></div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('.vidb');if(!b)return;const f=document.createElement('iframe');f.className='vidf';f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&playsinline=1&rel=0`;f.title='解説動画';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f)});
+function vidHtml(name){const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10);const v=VID&&Array.isArray(VID.items)&&VID.items.find(i=>i.name===name&&/^video\/[\w-]+\.mp4$/.test(i.src||'')&&(!i.until||t<=i.until));if(!v)return '';
+  return `<div class="vid"><h3>解説動画</h3><video class="vidf" src="${v.src}" poster="${v.src.replace(/mp4$/,'jpg')}" controls playsinline preload="none" aria-label="${esc(v.title)}"></video><p class="vidt">${esc(v.title)}</p><p class="vids">${esc(v.by)}</p></div>`}
 (async()=>{try{const r=await fetch('video.json',{cache:'no-store'});VID=r.ok?await r.json():null}catch(e){VID=null}if(!VID)return;const v=viewName();if(v==='kabu')render();else if(v==='daily'&&(PANE==='日本株'||PANE==='米国株'))paintPane()})();
 function kabuView(){
   if(!KB||!Array.isArray(KB.items))return '<div class="empty"><b>データを読み込めなかった</b>時間をおいて開き直してくれ。</div>';
