@@ -216,6 +216,42 @@
    "cond": "AI半導体の輸出規制を強める法案について。12/24には署名する考えを示した",
    "src": "12/23 KUTV",
    "url": "https://kutv.com/news/nation-world/chip-export-restrictions-could-trigger-trade-war-and-rattle-stocks-trump-warns-congress-president"
+  },
+  {
+   "id": "q20261229-rystad",
+   "d": "2026-12-28",
+   "item": "原油",
+   "side": "bull",
+   "q": "タンカーへの攻撃が続いており、ホルムズ（海峡）は引き続き重要だ",
+   "who": "ジャニブ・シャー氏",
+   "org": "ノルウェーの調査会社ライスタッド・エナジーのアナリスト。ロイター通信に",
+   "cond": "米国とイランの直接協議の提案が伝わる中での発言",
+   "src": "12/28 ロイター（AOL転載）",
+   "url": "https://www.aol.com/articles/oil-falls-us-push-direct-022222000.html"
+  },
+  {
+   "id": "q20261229-sparta",
+   "d": "2026-12-28",
+   "item": "原油",
+   "side": "bull",
+   "q": "キューバへの攻撃は、予測できない地政学のリスクが続いていることを浮き彫りにしている",
+   "who": "ジューン・ゴー氏",
+   "org": "シンガポールの石油の調査会社スパルタ・コモディティーズのアナリスト。ロイター通信に",
+   "cond": "米軍のキューバ攻撃を受けて。キューバは主要な産油国ではなく、原油への影響は限られたとされる",
+   "src": "12/28 ロイター（AOL転載）",
+   "url": "https://www.aol.com/articles/oil-falls-us-push-direct-022222000.html"
+  },
+  {
+   "id": "q20261229-polleit",
+   "d": "2026-12-18",
+   "item": "金",
+   "side": "bull",
+   "q": "この不安が金をある程度支えている。投資家は実物資産で、高まるリスクに備えようとしている",
+   "who": "トルステン・ポライト氏",
+   "org": "ドイツのバイロイト大学の経済学の客員教授、投資情報誌「ブーム・アンド・バスト・レポート」発行人。キットコの取材に",
+   "cond": "ドルが21か月ぶりの高値を付けた局面での発言",
+   "src": "12/18 キットコ",
+   "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high"
   }
  ]
 }
