@@ -252,6 +252,18 @@
    "cond": "ドルが21か月ぶりの高値を付けた局面での発言",
    "src": "12/18 キットコ",
    "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high"
+  },
+  {
+   "id": "q20261229-bojopinion",
+   "d": "2026-12-28",
+   "item": "日本株",
+   "side": "bear",
+   "q": "円安進行で物価の一層の上振れが懸念され、今回利上げを見送るリスクは大きい",
+   "who": "日銀の政策委員（名前は伏せて公表）",
+   "org": "日本銀行の金融政策決定会合（12/17・18）の「主な意見」",
+   "cond": "一方で『消費の改善が見られるまで、もう少し様子を見てもよい』との慎重な意見もあった",
+   "src": "12/28 時事通信（ニッポンドットコム転載）",
+   "url": "https://www.nippon.com/ja/articles/-/59616"
   }
  ]
 }
