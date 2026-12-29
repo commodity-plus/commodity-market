@@ -264,6 +264,42 @@
    "cond": "一方で『消費の改善が見られるまで、もう少し様子を見てもよい』との慎重な意見もあった",
    "src": "12/28 時事通信（ニッポンドットコム転載）",
    "url": "https://www.nippon.com/ja/articles/-/59616"
+  },
+  {
+   "id": "q20261230-waterer-oil",
+   "d": "2026-12-29",
+   "item": "原油",
+   "side": "bull",
+   "q": "主要な産油国が関わる2つの紛争が解決していない",
+   "who": "ティム・ウォーターラー氏",
+   "org": "外為・CFD取引会社KCMトレードのチーフ・マーケット・アナリスト（ロイター通信に）",
+   "cond": "値段は『この事実にも支えられている』との文脈。米国のキューバ攻撃は市場が『おおむね聞き流した』とも述べた",
+   "src": "12/29 ロイター（ビジネス・レコーダー転載）",
+   "url": "https://www.brecorder.com/news/40455779/oil-edges-up-as-hormuz-attacks-stoke-supply-concern"
+  },
+  {
+   "id": "q20261230-sachdeva",
+   "d": "2026-12-29",
+   "item": "原油",
+   "side": "bull",
+   "q": "外交の行き詰まりは続く可能性がある。これが地政学のリスクの上乗せ分を復活させた",
+   "who": "スガンダ・サチデバ氏",
+   "org": "インドの調査会社SSウェルスストリートの創業者（ロイター通信に）",
+   "cond": "イランが条件付きでしか米国と交渉しないとしたことを受けた発言",
+   "src": "12/29 ロイター（ラフキン・デイリー・ニュース転載）",
+   "url": "https://lufkindailynews.com/news_reuters/business/oil-prices-steady-though-hormuz-tanker-attacks-revive-some-supply-concerns/article_db9c6d7c-4319-5f73-ae6f-8c5a9fc6b93c.html"
+  },
+  {
+   "id": "q20261230-waterer-gold",
+   "d": "2026-12-29",
+   "item": "金",
+   "side": "bull",
+   "q": "昨日の下げの後で、（ドルが一服するたびに）年末の押し目買いと安値を拾う買いが確かに入っている",
+   "who": "ティム・ウォーターラー氏",
+   "org": "外為・CFD取引会社KCMトレードのチーフ・マーケット・アナリスト（ロイター通信に）",
+   "cond": "同氏は『ドルか原油がもっと大きく下げない限り、金の目先の上値は抑えられて見える』とも述べた",
+   "src": "12/29 ロイター（ビジネスデイ転載）",
+   "url": "https://www.businessday.co.za/markets/2026-12-29-gold-rises-on-bargain-hunting-fed-minutes-in-focus/"
   }
  ]
 }
