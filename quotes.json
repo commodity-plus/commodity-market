@@ -360,6 +360,78 @@
    "cond": "天候の要因は『弱気と呼ぶに十分値する』とも指摘。2週間で約80セント下げた後の見方",
    "src": "12/31 ロイター（ビジネス・レコーダー転載）",
    "url": "https://www.brecorder.com/news/40456098/us-natural-gas-futures-hit-two-month-low-as-mild-weather-weighs"
+  },
+  {
+   "id": "q20270101-hansen",
+   "d": "2026-12-31",
+   "item": "原油",
+   "side": "bull",
+   "q": "2027年は大きな地政学的な不確実性とともに始まる可能性が高く、それが値段を支える可能性がある",
+   "who": "オーレ・ハンセン氏",
+   "org": "デンマークの投資銀行サクソバンク、商品戦略の責任者（ロイター通信に）",
+   "cond": "",
+   "src": "12/31 ロイター（ビジネス・レコーダー転載）",
+   "url": "https://www.brecorder.com/news/40456135/oil-surges-7-as-trump-weighs-resuming-iran-strikes"
+  },
+  {
+   "id": "q20270101-sachdeva",
+   "d": "2026-12-31",
+   "item": "原油",
+   "side": "bull",
+   "q": "原油価格は、少なくとも2027年の最初の6カ月間は地政学的なリスクの上乗せ分を抱え続ける可能性がある",
+   "who": "プリヤンカ・サチデバ氏",
+   "org": "シンガポールの証券会社フィリップ・ノバのアナリスト（ロイター通信に）",
+   "cond": "『最大の課題は、ホルムズ海峡を通る輸送の混乱が解決していないことだ』とも指摘",
+   "src": "12/31 ロイター（ビジネス・レコーダー転載）",
+   "url": "https://www.brecorder.com/news/40456135/oil-surges-7-as-trump-weighs-resuming-iran-strikes"
+  },
+  {
+   "id": "q20270101-flynn",
+   "d": "2026-12-31",
+   "item": "天然ガス",
+   "side": "bull",
+   "q": "救いの一つは、伸び続け、広がり続けているLNG輸出の話だ",
+   "who": "フィル・フリン氏",
+   "org": "米シカゴの先物会社プライス・フューチャーズ・グループ、上級アナリスト（ロイター通信に）",
+   "cond": "『来年は、市場の需給がより釣り合う地点に達するだろう』とも。一方で生産が使用量を上回っているとも指摘",
+   "src": "12/31 ロイター（BOEレポート転載）",
+   "url": "https://boereport.com/2026/12/31/us-natural-gas-futures-set-to-end-2026-on-a-low-note-as-oversupply-weaker-demand-weigh/"
+  },
+  {
+   "id": "q20270101-hambro",
+   "d": "2026-12-31",
+   "item": "金",
+   "side": "bull",
+   "q": "小売店の新年のセールに行くようなものだ",
+   "who": "エビー・ハンブロ氏",
+   "org": "米資産運用大手ブラックロック、テーマ・セクター投資の世界責任者（ブルームバーグ通信に）",
+   "cond": "年間で約18%下げた金について。米国の債務の膨張や中央銀行の買いといった需要の支えは崩れていないとの見方",
+   "src": "12/31 ビジネス・トゥデイ（ブルームバーグ引用）",
+   "url": "https://www.businesstoday.in/personal-finance/story/golds-worst-year-since-2013-silvers-worst-since-1981-can-precious-metals-stage-a-comeback-in-2027-576605-2026-12-31"
+  },
+  {
+   "id": "q20270101-singh",
+   "d": "2026-12-31",
+   "item": "金",
+   "side": "bull",
+   "q": "我々の基本の見通しは金が4,000〜4,300ドルだ",
+   "who": "プラティーク・シン氏",
+   "org": "インドのネット証券ポケットフル、最高経営責任者",
+   "cond": "『2027年は、前半は米国の金利が値段の重しとなり、後半に回復する、2つの局面の年になるとみている』",
+   "src": "12/31 ビジネス・トゥデイ（ブルームバーグ引用）",
+   "url": "https://www.businesstoday.in/personal-finance/story/golds-worst-year-since-2013-silvers-worst-since-1981-can-precious-metals-stage-a-comeback-in-2027-576605-2026-12-31"
+  },
+  {
+   "id": "q20270101-sood",
+   "d": "2026-12-12",
+   "item": "砂糖",
+   "side": "bull",
+   "q": "このような集中的な買いは、国際価格にかなりの上昇圧力をかける可能性がある",
+   "who": "ゴパル・K・スード氏",
+   "org": "インドの農産物商社KNアグリ・リソーシズ会長（チニマンディの座談会）",
+   "cond": "インドが約400万トンの輸入を短い期間に集中させた場合。ブラジルの財政が安定していれば粗糖は18〜18.5セント前後で落ち着くとの見方",
+   "src": "12/12 チニマンディ",
+   "url": "https://www.chinimandi.com/brazils-weak-real-drives-sugar-prices-delayed-indian-imports-may-push-prices-higher-in-2027-experts-warn/"
   }
  ]
 }
