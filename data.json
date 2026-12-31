@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "stocks": [
   {
    "id": "ng",
@@ -7,16 +7,9 @@
    "title": "米国の天然ガス在庫（EIA週間統計）",
    "unit": "億立方フィート",
    "hue": "var(--gas)",
-   "note": "前週からの増減。マイナスは取り崩し。予想は investing.com の市場予想。12/18週は今冬初めて1,000億立方フィートを超える取り崩しで、総量は3兆6,550億立方フィート。5年平均を2,270億立方フィート上回る。",
-   "next": "12/31(木) 10:30 ET※（日本時間 1/1(金) 0:30。公式の予定表に年末の変更の記載なし）",
+   "note": "前週からの増減。マイナスは取り崩し。予想は investing.com の市場予想（12/25週はMTニューズワイヤーズの集計）。12/25週は790億立方フィートの取り崩しと予想の940億を下回り、総量は3兆5,760億立方フィート。5年平均を2,600億立方フィート上回る。",
+   "next": "1/7(木) 10:30 ET※（日本時間 1/8(金) 0:30。未確定）",
    "rows": [
-    {
-     "rel": "11/05(木)",
-     "wk": "10/30",
-     "a": 770,
-     "f": 810,
-     "p": 800
-    },
     {
      "rel": "11/13(金)",
      "wk": "11/6",
@@ -69,25 +62,29 @@
      "f": -1000,
      "p": -550,
      "lv": "3兆6,550億"
+    },
+    {
+     "rel": "12/31(木)",
+     "wk": "12/25",
+     "a": -790,
+     "f": -940,
+     "p": -1010,
+     "lv": "3兆5,760億"
     }
    ],
-   "check": "12/18週の結果−1,010億・総量3兆6,550億はNGIとinvesting.comの記事で一致。予想−1,000億と前回−550億は investing.com の12/23の記事。5年平均との差+2,270億はNGIとウォール・ストリート・ジャーナルを引く記事で確認。",
+   "check": "12/25週の結果−790億・予想−940億・前回−1,010億はMTニューズワイヤーズ（スクワークニュース転載）の12/31の記事。総量3兆5,760億と5年平均との差+2,600億はNGIの12/31の記事（3兆6,550億−790億とも一致）。investing.com の予想は未確認（読み込めず）。",
    "sources": [
     {
-     "label": "investing.com 12/23 天然ガス在庫（結果・予想・前回）",
-     "url": "https://www.investing.com/news/economic-indicators/natural-gas-storage-dips-below-forecast-signals-rising-demand-93CH-5102674"
+     "label": "MTニューズワイヤーズ 12/31 天然ガス在庫（結果・予想）",
+     "url": "https://squawknews.com/news/1174912-us-natural-gas-stocks-posts-smaller-decrease-than-expected-in-week-ended-dec-25"
     },
     {
      "label": "EIA 週間天然ガス在庫統計（元の発表）",
      "url": "https://ir.eia.gov/ngs/ngs.html"
     },
     {
-     "label": "照合：12/18週の在庫（NGI）",
-     "url": "https://naturalgasintel.com/news/natural-gas-bulls-find-no-gift-in-winters-biggest-storage-draw/"
-    },
-    {
-     "label": "照合：5年平均との差（ウォール・ストリート・ジャーナルの転載）",
-     "url": "https://www.archynewsy.com/natural-gas-futures-settle-lower-first-triple-digit-storage-draw/"
+     "label": "照合：12/25週の総量と5年平均との差（NGI）",
+     "url": "https://naturalgasintel.com/news/storage-miss-sparks-no-new-years-eve-fireworks-for-natural-gas-futures/"
     }
    ]
   },
@@ -418,7 +415,7 @@
     "id": "iran",
     "name": "イラン戦争",
     "hue": "var(--red)",
-    "now": "イランは米国との協議を拒んだまま、湾岸での船舶への攻撃が続く。12/30にはフーシ派がサウジの紅海側のエネルギー施設への攻撃を主張し、ホルムズ海峡を通らない輸出路にも危険が広がった。",
+    "now": "米国がイランへの大規模攻撃の再開を検討していると報じられ、イランは全面戦争への備えを表明した。フーシ派はサウジの紅海側の施設への攻撃を続け、12月はホルムズ海峡で22隻が被弾した。",
     "ev": [
      {
       "d": "2026-02-28",
@@ -721,6 +718,13 @@
       "tag": "供給不安",
       "src": "アルジャジーラ（12/30）、ブルームバーグ（リグゾーン転載、12/30）",
       "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports"
+     },
+     {
+      "d": "2026-12-31",
+      "t": "米紙ニューヨーク・タイムズが、トランプ米大統領がイランへの大規模攻撃の再開を検討していると報道。大統領は『まだ決めていない』と述べ、イラン外相は『脅しによって屈服や降伏を強いられる国ではない』と表明。フーシ派はサウジへの攻撃強化を主張。WTIは4.51ドル高の80.87ドルと約6%急伸",
+      "tag": "供給不安",
+      "src": "ロイター（ビジネス・レコーダー転載、12/31）、グローバル・オイルショック（12/31）",
+      "url": "https://www.brecorder.com/news/40456135/oil-surges-7-as-trump-weighs-resuming-iran-strikes"
      }
     ]
    },
@@ -728,7 +732,7 @@
     "id": "ru",
     "name": "ロシア・ウクライナ戦争",
     "hue": "var(--gas)",
-    "now": "クリスマス停戦は12/25夜に終わり、直後にロシアがキーウをミサイル攻撃した。トランプ米大統領は12/29、年末年始の停戦が12/31午前0時1分（モスクワ時間）に始まると発表した。停戦が守られるかどうかが、ロシアの製油所や港への攻撃の行方を左右する。",
+    "now": "年末年始の2日間の停戦が12/31に発効したが、ロシアはウクライナ側の違反が420件あったと非難している。停戦が保たれるかが、ロシアの製油所や港への攻撃の行方を左右する。",
     "ev": [
      {
       "d": "2026-04-05",
@@ -814,6 +818,13 @@
       "tag": "緊張緩和",
       "src": "みんかぶ（12/30）",
       "url": "https://fx.minkabu.jp/news/388359"
+     },
+     {
+      "d": "2026-12-31",
+      "t": "捕虜の交換の後、ロシアとウクライナの2日間の年末年始の停戦が発効。ロシア国防省はウクライナ側の違反が420件あったと非難",
+      "tag": "緊張緩和",
+      "src": "コーナーストーン・フューチャーズ（12/31）",
+      "url": "https://www.cornerstonefuturesllc.com/post/morning-highlights-brent-jumps-6-as-trump-weighs-a-return-to-major-strikes-gulf-exports-hit-a-war"
      }
     ]
    }
