@@ -432,6 +432,42 @@
    "cond": "インドが約400万トンの輸入を短い期間に集中させた場合。ブラジルの財政が安定していれば粗糖は18〜18.5セント前後で落ち着くとの見方",
    "src": "12/12 チニマンディ",
    "url": "https://www.chinimandi.com/brazils-weak-real-drives-sugar-prices-delayed-indian-imports-may-push-prices-higher-in-2027-experts-warn/"
+  },
+  {
+   "id": "q20270101-lakosbujas",
+   "d": "2026-12-31",
+   "item": "米国株",
+   "side": "bear",
+   "q": "金融政策は依然として、我々の株式の見通しにとって最大のリスクだ",
+   "who": "ドブラフコ・ラコスブジャス氏",
+   "org": "米大手銀行JPモルガン、チーフストラテジスト",
+   "cond": "2027年末のS&P500の目標を最近7,700に引き下げ",
+   "src": "12/31 ヤフー・ファイナンス",
+   "url": "https://finance.yahoo.com/markets/article/wall-street-sees-sp-500-rising-in-2027--but-split-on-how-high-it-can-go-154527870.html"
+  },
+  {
+   "id": "q20270101-higashino",
+   "d": "2026-12-22",
+   "item": "日本株",
+   "side": "bear",
+   "q": "7万円に近づくにつれて戻り売り圧力が強まり、その後は夏場にかけて調整局面に入る",
+   "who": "東野幸利氏",
+   "org": "DZHフィナンシャルリサーチ、チーフストラテジスト（マネックス証券のコラム）",
+   "cond": "2月まではAI・半導体株の反発で戻り高値を試す可能性があるとした上での見方。2027年を「前半辛抱、後半逆襲」とする",
+   "src": "12/22 マネックス証券",
+   "url": "https://media.monex.co.jp/articles/-/30760"
+  },
+  {
+   "id": "q20270101-innes",
+   "d": "2026-12-31",
+   "item": "米国株",
+   "side": "bear",
+   "q": "ワシントンは事実上、自国の技術的な野心を支える主要な原材料の一つを高くしている",
+   "who": "スティーブン・イネス氏",
+   "org": "SPIアセット・マネジメント（AFP通信に）",
+   "cond": "精錬銅の輸入への15%の関税について",
+   "src": "12/31 AFP（ブライトバート転載）",
+   "url": "https://www.breitbart.com/news/stocks-struggle-as-rocky-year-ends-oil-surges-on-iran-worries/"
   }
  ]
 }
