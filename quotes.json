@@ -468,6 +468,30 @@
    "cond": "精錬銅の輸入への15%の関税について",
    "src": "12/31 AFP（ブライトバート転載）",
    "url": "https://www.breitbart.com/news/stocks-struggle-as-rocky-year-ends-oil-surges-on-iran-worries/"
+  },
+  {
+   "id": "q20270102-galipeau",
+   "d": "2026-12-28",
+   "item": "米国株",
+   "side": "bear",
+   "q": "FRBがこれを壊しうる",
+   "who": "クリス・ガリポー氏",
+   "org": "米資産運用大手フランクリン・テンプルトンの研究部門で市場戦略の責任者。ロイター通信に",
+   "cond": "株の上昇相場について。市場は2027年前半に2回の利上げを見込む",
+   "src": "12/28 ロイター（ザ・スタンダード転載）",
+   "url": "https://www.thestandard.com.hk/finance/article/352517/US-stock-bull-market-under-pressure-as-2027-kicks-off"
+  },
+  {
+   "id": "q20270102-kirk",
+   "d": "2026-12-19",
+   "item": "日本株",
+   "side": "bear",
+   "q": "2027年は日本株市場にとって移行の年になるとみている",
+   "who": "ブルース・カーク氏",
+   "org": "米大手証券ゴールドマン・サックスの日本株の首席ストラテジスト",
+   "cond": "",
+   "src": "12/19 IBタイムズ",
+   "url": "https://www.ibtimes.com.au/japanese-stocks-watch-2027-nikkei-outlook-1881003"
   }
  ]
 }
